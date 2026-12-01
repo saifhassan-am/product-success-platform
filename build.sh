@@ -19,6 +19,7 @@ touch "$OUT/.nojekyll"
 
 # Overview page and shared files
 cp site/index.html site/site.css site/favicon.svg site/console.jpg "$OUT/"
+cp -R site/shots "$OUT/"
 
 # Spec
 php site/prepare-spec.php SPEC.md > "$TMP/spec.md"

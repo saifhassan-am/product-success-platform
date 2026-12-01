@@ -26,7 +26,7 @@
   <main class="home" id="content">
     <h1>Product Success Platform</h1>
     <p class="lede">Know which stage every customer site is at in every Thrive product, and give support a short daily list of customers they can help move forward.</p>
-    <p class="status">Draft for review. Updated November 27, 2026.</p>
+    <p class="status">Draft for review. Updated December 1, 2026.</p>
 
     <div class="choices">
       <a class="choice" href="spec/">
@@ -35,7 +35,11 @@
       </a>
       <a class="choice" href="demo/">
         <h2>Open the demo</h2>
-        <p>The redesigned console: Customers, an Insights Overview with a page for releases, PHP, WordPress, languages, features and integrations (with how much goes through each service, and whether it's working), Activations, and the deactivation question. Invented data; it runs in your browser.</p>
+        <p>The working console: Customers, an Insights Overview with a page per topic, the Period control, integration volume, Activations and the deactivation question. Invented data; it runs in your browser.</p>
+      </a>
+      <a class="choice" href="screens/">
+        <h2>Browse the screens</h2>
+        <p>Every console page as hand-built HTML/CSS, with the same look, words and behaviour, for designers and engineers to build from.</p>
       </a>
     </div>
 
@@ -43,6 +47,110 @@
       <a href="demo/" aria-label="Open the demo"><img src="console.jpg" alt="The Insights Overview: a sidebar, what needs attention, then one card per topic with a headline number and View all" width="1280" height="800"></a>
       <figcaption>The Insights Overview: what needs a decision now, then one card per topic, each with a page of its own.</figcaption>
     </figure>
+
+    <section class="gallery" aria-labelledby="gallery-title">
+      <h2 id="gallery-title">Every page</h2>
+      <p class="muted">Each picture opens that page as a hand-built screen. <strong>Demo</strong> opens the same view in the working console.</p>
+      <h3 class="gallery-group">Support</h3>
+      <ul class="tiles">
+        <li class="tile">
+          <a class="tile-shot" href="screens/customers.html?product=tl"><img src="shots/customers.jpg" alt="Customers: the main measure, health counts and who is in the data" width="800" height="500" loading="lazy"></a>
+          <h4>Customers</h4>
+          <p>Who is stuck, ranked by who is likely to respond, with health and the stage funnel.</p>
+          <p class="tile-links"><a href="screens/customers.html?product=tl">Screen</a><a href="demo/#/customers?product=tl">Demo</a></p>
+        </li>
+        <li class="tile">
+          <a class="tile-shot" href="screens/customers.html?product=tl"><img src="shots/site-detail.jpg" alt="A site&#x27;s detail panel open over the worklist" width="800" height="500" loading="lazy"></a>
+          <h4>Site detail</h4>
+          <p>Select a site: its journey, what&#x27;s in the way, a message to start from, and logging a contact.</p>
+          <p class="tile-links"><a href="screens/customers.html?product=tl">Screen</a><a href="demo/#/customers?product=tl">Demo</a></p>
+        </li>
+      </ul>
+      <h3 class="gallery-group">Product insights</h3>
+      <ul class="tiles">
+        <li class="tile">
+          <a class="tile-shot" href="screens/overview.html"><img src="shots/overview.jpg" alt="The Insights Overview: Needs attention, then a card per topic" width="800" height="500" loading="lazy"></a>
+          <h4>Overview</h4>
+          <p>What needs a decision now, then one card per topic.</p>
+          <p class="tile-links"><a href="screens/overview.html">Screen</a><a href="demo/#/insights">Demo</a></p>
+        </li>
+        <li class="tile">
+          <a class="tile-shot" href="screens/releases.html?product=tl&amp;tab=adoption"><img src="shots/releases.jpg" alt="Releases: the adoption chart, one line per recent release" width="800" height="500" loading="lazy"></a>
+          <h4>Releases</h4>
+          <p>Which release sites are on, how fast new releases spread, and the release check.</p>
+          <p class="tile-links"><a href="screens/releases.html?product=tl&amp;tab=adoption">Screen</a><a href="demo/#/insights/releases?product=tl&amp;tab=adoption">Demo</a></p>
+        </li>
+        <li class="tile">
+          <a class="tile-shot" href="screens/php.html?product=all&amp;tab=whatif"><img src="shots/php.jpg" alt="PHP: the what-if check for raising the minimum versions" width="800" height="500" loading="lazy"></a>
+          <h4>PHP</h4>
+          <p>Versions with php.net&#x27;s status, and what raising the minimum would cost.</p>
+          <p class="tile-links"><a href="screens/php.html?product=all&amp;tab=whatif">Screen</a><a href="demo/#/insights/php?product=all&amp;tab=whatif">Demo</a></p>
+        </li>
+        <li class="tile">
+          <a class="tile-shot" href="screens/wordpress.html?product=all&amp;tab=byproduct"><img src="shots/wordpress.jpg" alt="WordPress: version bars for each product on one scale" width="800" height="500" loading="lazy"></a>
+          <h4>WordPress</h4>
+          <p>Versions per product, side by side on one scale.</p>
+          <p class="tile-links"><a href="screens/wordpress.html?product=all&amp;tab=byproduct">Screen</a><a href="demo/#/insights/wordpress?product=all&amp;tab=byproduct">Demo</a></p>
+        </li>
+        <li class="tile">
+          <a class="tile-shot" href="screens/languages.html?product=all"><img src="shots/languages.jpg" alt="Languages: dashboard and site language shares with translation gaps" width="800" height="500" loading="lazy"></a>
+          <h4>Languages</h4>
+          <p>Dashboard and site languages, and where translations fall short.</p>
+          <p class="tile-links"><a href="screens/languages.html?product=all">Screen</a><a href="demo/#/insights/languages?product=all">Demo</a></p>
+        </li>
+        <li class="tile">
+          <a class="tile-shot" href="screens/features.html?product=tl"><img src="shots/features.jpg" alt="Features: set up now and in use, one table per group, with the Period control" width="800" height="500" loading="lazy"></a>
+          <h4>Features</h4>
+          <p>What sites have set up and what&#x27;s in use, for the period you choose.</p>
+          <p class="tile-links"><a href="screens/features.html?product=tl">Screen</a><a href="demo/#/insights/features?product=tl">Demo</a></p>
+        </li>
+        <li class="tile">
+          <a class="tile-shot" href="screens/feature.html?key=popup&amp;product=tl&amp;period=12"><img src="shots/feature.jpg" alt="Popup&#x27;s page: tiles for set up and in use over the last 12 weeks" width="800" height="500" loading="lazy"></a>
+          <h4>A feature</h4>
+          <p>One feature over the period: in use, items per site, and what it is used alongside.</p>
+          <p class="tile-links"><a href="screens/feature.html?key=popup&amp;product=tl&amp;period=12">Screen</a><a href="demo/#/insights/features/popup?product=tl&amp;period=12">Demo</a></p>
+        </li>
+        <li class="tile">
+          <a class="tile-shot" href="screens/integrations.html?product=tl"><img src="shots/integrations.jpg" alt="Integrations: sites using each service, share of volume and failing sites" width="800" height="500" loading="lazy"></a>
+          <h4>Integrations</h4>
+          <p>Sites using each service next to its share of volume, and where it&#x27;s failing.</p>
+          <p class="tile-links"><a href="screens/integrations.html?product=tl">Screen</a><a href="demo/#/insights/integrations?product=tl">Demo</a></p>
+        </li>
+        <li class="tile">
+          <a class="tile-shot" href="screens/integration.html?key=mailchimp&amp;product=tl&amp;period=4"><img src="shots/integration-working.jpg" alt="Mailchimp&#x27;s page: failing on about 10 sites last week, with the 12-week strip" width="800" height="500" loading="lazy"></a>
+          <h4>Is it working?</h4>
+          <p>Sites where a service is failing, last week and over the 12 weeks before.</p>
+          <p class="tile-links"><a href="screens/integration.html?key=mailchimp&amp;product=tl&amp;period=4">Screen</a><a href="demo/#/insights/integrations/mailchimp?product=tl&amp;period=4">Demo</a></p>
+        </li>
+        <li class="tile">
+          <a class="tile-shot" href="screens/integration.html?key=klaviyo&amp;product=tl"><img src="shots/integration-retirement.jpg" alt="Klaviyo&#x27;s retirement check: not a candidate, because of its share of volume" width="800" height="500" loading="lazy"></a>
+          <h4>The retirement check</h4>
+          <p>A candidate to retire only when all three hold, with what usage can&#x27;t see.</p>
+          <p class="tile-links"><a href="screens/integration.html?key=klaviyo&amp;product=tl">Screen</a><a href="demo/#/insights/integrations/klaviyo?product=tl">Demo</a></p>
+        </li>
+        <li class="tile">
+          <a class="tile-shot" href="screens/onboarding.html?product=tl"><img src="shots/onboarding.jpg" alt="Onboarding: first value within 30 days, by release at activation" width="800" height="500" loading="lazy"></a>
+          <h4>Onboarding</h4>
+          <p>Where new sites fail to reach first value, and for whom.</p>
+          <p class="tile-links"><a href="screens/onboarding.html?product=tl">Screen</a><a href="demo/#/insights/onboarding?product=tl">Demo</a></p>
+        </li>
+      </ul>
+      <h3 class="gallery-group">Activations</h3>
+      <ul class="tiles">
+        <li class="tile">
+          <a class="tile-shot" href="screens/activations.html?product=all&amp;weeks=12"><img src="shots/activations.jpg" alt="Activations: tiles for the period, then activations and deactivations by week" width="800" height="500" loading="lazy"></a>
+          <h4>Activations</h4>
+          <p>Switches on and off week by week, every product compared, and why people leave.</p>
+          <p class="tile-links"><a href="screens/activations.html?product=all&amp;weeks=12">Screen</a><a href="demo/#/activations?product=all&amp;weeks=12">Demo</a></p>
+        </li>
+        <li class="tile">
+          <a class="tile-shot" href="screens/deactivation-question.html"><img src="shots/deactivation-question.jpg" alt="The deactivation question open over the WordPress Plugins screen" width="800" height="500" loading="lazy"></a>
+          <h4>The deactivation question</h4>
+          <p>One optional question when someone switches a product off. Skipping takes one click.</p>
+          <p class="tile-links"><a href="screens/deactivation-question.html">Screen</a><a href="demo/survey.html">Demo</a></p>
+        </li>
+      </ul>
+    </section>
 
     <ul class="points">
       <li><strong>One ladder for every product</strong><span>Activated, Built, Live, First value, Adopted. A site's stage is the furthest it has got, so it never goes backwards.</span></li>
