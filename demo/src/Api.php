@@ -20,7 +20,9 @@ final class Api
     private static function route(string $method, string $path): void
     {
         $product = Http::query('product', 'tl');
-        if (!Products::exists($product)) {
+        // The Activations page and the published views also take "all", to cover every product.
+        $allowAll = (str_starts_with($path, '/api/v1/console/activations') || str_starts_with($path, '/api/v1/console/views/')) && $product === 'all';
+        if (!$allowAll && !Products::exists($product)) {
             throw new InvalidArgumentException("Unknown product '$product'.");
         }
 
@@ -61,6 +63,22 @@ final class Api
             header('Content-Type: text/csv; charset=utf-8');
             header('Content-Disposition: attachment; filename="product-success-' . $product . '-' . $view . '-' . gmdate('Y-m-d') . '.csv"');
             echo $csv;
+            return;
+        }
+        if ($method === 'GET' && $path === '/api/v1/console/insights') {
+            Http::json(Insights::bundle($product, Http::query('segment')));
+            return;
+        }
+        if ($method === 'GET' && preg_match('#^/api/v1/console/views/([^/]+)$#', $path, $m)) {
+            Http::json(Views::get($m[1], ['period' => Http::query('period', ''), 'product' => Http::query('product', ''), 'segment' => Http::query('segment', '')]));
+            return;
+        }
+        if ($method === 'GET' && $path === '/api/v1/console/activations') {
+            Http::json(Activations::bundle($product, (int) Http::query('weeks', '12')));
+            return;
+        }
+        if (preg_match('#^/api/v1/console/activations/comments/(\d+)/remove$#', $path, $m) && $method === 'POST') {
+            Http::json(Activations::removeComment((int) $m[1], $role));
             return;
         }
         if ($method === 'GET' && $path === '/api/v1/console/access-log') {

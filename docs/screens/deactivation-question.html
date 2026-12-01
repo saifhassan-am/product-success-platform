@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Deactivation question (demo)</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --page: #f0f0f1; --surface: #ffffff; --surface-2: #f6f7f7; --ink: #1d2327; --ink-2: #50575e; --ink-3: #646970;
+      --border: #dcdcde; --border-strong: #8c8f94; --link: #2271b1; --accent: #2a78d6; --accent-wash: rgba(42, 120, 214, 0.08);
+      --demo: #fff8e5; --demo-border: #f0c33c; --scrim: rgba(0, 0, 0, 0.55); --focus: 0 0 0 3px rgba(42, 120, 214, 0.4);
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --page: #101010; --surface: #1c1c1b; --surface-2: #242423; --ink: #f0efec; --ink-2: #c3c2b7; --ink-3: #a3a29a;
+        --border: #34342f; --border-strong: #6b6a65; --link: #86b6ef; --accent: #3987e5; --accent-wash: rgba(57, 135, 229, 0.14);
+        --demo: #2b2412; --demo-border: #8a6d1d;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 14px/1.45 var(--font); background: var(--page); color: var(--ink); }
+    [hidden] { display: none !important; }
+    button, select, textarea, input { font: inherit; color: inherit; }
+    :focus-visible { outline: none; box-shadow: var(--focus); }
+    .demo-bar { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; padding: 10px 16px; background: var(--demo); border-bottom: 1px solid var(--demo-border); font-size: 13px; }
+    .demo-bar strong { margin-right: 4px; }
+    .demo-bar label { display: inline-flex; gap: 6px; align-items: center; }
+    .demo-bar select { padding: 3px 6px; border: 1px solid var(--border-strong); border-radius: 4px; background: var(--surface); }
+    .demo-bar a { color: var(--link); }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 22px 16px 60px; }
+    h1 { font-size: 23px; font-weight: 400; margin: 0 0 14px; }
+    .notice { background: var(--surface); border-left: 4px solid #00a32a; padding: 10px 12px; margin: 0 0 14px; box-shadow: 0 1px 1px rgba(0,0,0,0.04); }
+    .notice h2 { font-size: 13px; margin: 0 0 4px; }
+    .notice ul { margin: 4px 0 0; padding-left: 18px; color: var(--ink-2); font-size: 13px; }
+    table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { font-weight: 600; font-size: 13px; }
+    tr.inactive td { background: var(--surface-2); }
+    tr.inactive .plugin-name { font-weight: 400; }
+    .plugin-name { font-weight: 600; }
+    .row-actions { font-size: 13px; margin-top: 4px; color: var(--ink-3); }
+    .row-actions button { all: unset; cursor: pointer; color: var(--link); }
+    .row-actions button:hover { text-decoration: underline; }
+    .row-actions button:focus-visible { box-shadow: var(--focus); border-radius: 2px; }
+    .desc { color: var(--ink-2); font-size: 13px; }
+
+    .scrim { position: fixed; inset: 0; background: var(--scrim); display: grid; place-items: center; padding: 16px; z-index: 10; }
+    .dialog { width: min(560px, 100%); max-height: calc(100vh - 32px); overflow: auto; background: var(--surface); border-radius: 10px; box-shadow: 0 10px 40px rgba(0,0,0,0.3); }
+    .dialog header { display: flex; align-items: flex-start; gap: 12px; padding: 18px 20px 0; }
+    .dialog h2 { font-size: 17px; margin: 0; flex: 1; }
+    .close { all: unset; cursor: pointer; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 6px; color: var(--ink-3); font-size: 20px; line-height: 1; }
+    .close:hover { background: var(--surface-2); }
+    .close:focus-visible { box-shadow: var(--focus); }
+    .body { padding: 6px 20px 4px; }
+    .lead { margin: 0 0 12px; color: var(--ink-2); }
+    fieldset { border: 0; margin: 0; padding: 0; }
+    legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .reasons { display: grid; gap: 2px; }
+    .reason { display: flex; gap: 10px; align-items: flex-start; padding: 6px 8px; border-radius: 6px; cursor: pointer; }
+    .reason:hover { background: var(--surface-2); }
+    .reason input { margin: 3px 0 0; accent-color: var(--accent); }
+    .reason:has(input:checked) { background: var(--accent-wash); }
+    .follow { margin: 4px 0 6px 34px; display: grid; gap: 4px; font-size: 13px; color: var(--ink-2); }
+    .follow select { padding: 5px 8px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--surface); max-width: 280px; }
+    .more { display: grid; gap: 4px; margin: 12px 0 0; font-size: 13px; color: var(--ink-2); }
+    .more textarea { width: 100%; min-height: 70px; resize: vertical; padding: 8px 10px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--surface); }
+    .more .counter { justify-self: end; font-size: 12px; color: var(--ink-3); }
+    .contact { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0 0; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; }
+    .contact input { margin-top: 3px; accent-color: var(--accent); }
+    .contact small { display: block; color: var(--ink-3); font-size: 12px; }
+    .privacy { margin: 12px 0 0; font-size: 12.5px; color: var(--ink-3); }
+    .dialog footer { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; padding: 14px 20px 18px; border-top: 1px solid var(--border); margin-top: 14px; }
+    /* Skip and Send look the same, so nobody is pushed into answering. */
+    .btn { padding: 7px 14px; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--surface); cursor: pointer; font-weight: 600; }
+    .btn:hover:not(:disabled) { background: var(--surface-2); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .note { margin-top: 18px; font-size: 12.5px; color: var(--ink-3); }
+    @media (max-width: 560px) { .dialog footer { flex-direction: column-reverse; } .btn { width: 100%; } .follow { margin-left: 8px; } }
+  </style>
+</head>
+<body>
+  <div class="demo-bar" role="region" aria-label="Demo controls">
+    <span><strong>Demo:</strong>the question a person sees when they deactivate a Thrive product. Nothing here is sent anywhere.</span>
+    <label>This site is
+      <select id="tier">
+        <option value="none">not opted in</option>
+        <option value="anonymous">sharing product data</option>
+        <option value="identified">on Help me succeed</option>
+      </select>
+    </label>
+    <a href="index.html">Back to the console</a>
+  </div>
+
+  <main class="wrap" id="view">
+    <h1>Plugins</h1>
+    <div class="notice" id="done" hidden role="status">
+      <h2 id="done-title">Plugin deactivated.</h2>
+      <ul id="done-list"></ul>
+    </div>
+    <table aria-label="Installed plugins">
+      <thead><tr><th scope="col">Plugin</th><th scope="col">Description</th></tr></thead>
+      <!-- The default screen, so it reads without JavaScript; the script redraws these rows and wires the buttons. -->
+      <tbody id="plugins">
+        <tr><td><div class="plugin-name">Thrive Leads</div><div class="row-actions"><button type="button" aria-label="Deactivate Thrive Leads">Deactivate</button></div></td><td class="desc">Build and show opt-in forms, popups and more. Version 11.5.</td></tr>
+        <tr><td><div class="plugin-name">Thrive Quiz Builder</div><div class="row-actions"><button type="button" aria-label="Deactivate Thrive Quiz Builder">Deactivate</button></div></td><td class="desc">Quizzes and surveys that segment your audience. Version 11.4.</td></tr>
+        <tr><td><div class="plugin-name">Thrive Apprentice</div><div class="row-actions"><button type="button" aria-label="Deactivate Thrive Apprentice">Deactivate</button></div></td><td class="desc">Online courses and memberships. Version 11.4.</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Bulk deactivation, WP-CLI and other plugins switching a product off never show the question. Neither do local and staging sites, or a site that answered or skipped it in the last 30 days (except after "It's temporary").</p>
+  </main>
+
+  <div class="scrim" id="scrim" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="q-title" id="dialog">
+      <header>
+        <h2 id="q-title"></h2>
+        <button type="button" class="close" id="cancel" aria-label="Cancel and keep it on">×</button>
+      </header>
+      <div class="body">
+        <p class="lead">Why are you deactivating it? It's optional, and it helps us fix the right things.</p>
+        <fieldset>
+          <legend>Why are you deactivating it?</legend>
+          <div class="reasons" id="reasons"></div>
+        </fieldset>
+        <div class="more" id="more" hidden>
+          <label for="comment" id="comment-label">Tell us more (optional)</label>
+          <textarea id="comment" maxlength="500" placeholder="Please don't include names, links or contact details."></textarea>
+          <span class="counter" id="counter" aria-live="polite">0 / 500</span>
+        </div>
+        <label class="contact" id="contact" hidden>
+          <input type="checkbox" id="contact-me">
+          <span>Ask Thrive support to contact me about this
+            <small>We'll reply to your Thrive account's email. The ticket includes this site's address, the product and release, and your answer. Nothing else.</small></span>
+        </label>
+        <p class="privacy" id="privacy"></p>
+      </div>
+      <footer>
+        <button type="button" class="btn" id="skip">Skip and deactivate</button>
+        <button type="button" class="btn" id="send" disabled>Send and deactivate</button>
+      </footer>
+    </div>
+  </div>
+
+  <script src="assets/pages/deactivation-question.js"></script>
+</body>
+</html>

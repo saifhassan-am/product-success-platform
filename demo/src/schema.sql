@@ -31,6 +31,7 @@ CREATE TABLE IF NOT EXISTS site_profiles (
     wp_version         TEXT,
     db_version         TEXT,
     locale             TEXT,
+    admin_locale       TEXT, -- dashboard language of the admin who used the product most recently
     multisite          INTEGER,
     environment        TEXT,
     theme              TEXT,
@@ -85,7 +86,46 @@ CREATE TABLE IF NOT EXISTS site_products (
     last_value_at       TEXT,
     value_weeks         TEXT NOT NULL DEFAULT '{}', -- {"2026-W45": 3, ...}, last 8 weeks
     metrics             TEXT NOT NULL DEFAULT '{}', -- latest heartbeat counts
+    features            TEXT NOT NULL DEFAULT '{}', -- latest feature catalog counts: {"exit_intent": {"count": 2, "in_use": true}}
+    integrations        TEXT NOT NULL DEFAULT '{}', -- latest: {"connected": ["mailchimp"], "used": ["mailchimp"]}
+    auto_updates        INTEGER,                    -- WordPress auto-updates turned on for this plugin
     PRIMARY KEY (install_id, product)
+);
+
+-- Releases customers can install. Betas never appear here.
+CREATE TABLE IF NOT EXISTS releases (
+    product      TEXT NOT NULL,
+    version      TEXT NOT NULL,
+    released_at  TEXT NOT NULL,
+    PRIMARY KEY (product, version)
+);
+
+-- Weekly totals for trends: how many sites had each value that week, never which
+-- sites. Written by a weekly job from the latest records, so no per-site history exists.
+CREATE TABLE IF NOT EXISTS weekly_totals (
+    week     TEXT NOT NULL,    -- ISO week, e.g. 2026-W46
+    product  TEXT NOT NULL,
+    metric   TEXT NOT NULL,    -- active | release | consent | switch_* (Activations page)
+    value    TEXT NOT NULL DEFAULT '',
+    sites    INTEGER NOT NULL,
+    PRIMARY KEY (week, product, metric, value)
+);
+
+-- Answers to the deactivation question. Anonymous: no install ID, site address,
+-- account, IP address or time of day, so an answer can't be matched to a site's
+-- deactivation. A skip is a row with no reason, and only opted-in sites send one.
+-- Comments are cleaned of emails, links, phone numbers and license keys when they
+-- arrive, and deleted after 12 months; the totals stay.
+CREATE TABLE IF NOT EXISTS deactivation_answers (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    week         TEXT NOT NULL,     -- ISO week the answer arrived
+    product      TEXT NOT NULL,
+    version      TEXT NOT NULL,     -- release, two numbers
+    reason       TEXT,              -- null when the person skipped
+    follow_up    TEXT,              -- a name from the fixed list, for clashes and switching
+    comment      TEXT,              -- null once removed by a reader
+    first_week   INTEGER NOT NULL,  -- within 7 days of activating the product
+    opted_in     INTEGER NOT NULL   -- the site shares product data (yes or no)
 );
 
 -- Pilot randomization, by account, at the moment an account first enters the day's list.
@@ -128,4 +168,46 @@ CREATE TABLE IF NOT EXISTS withdrawals (
     id          INTEGER PRIMARY KEY AUTOINCREMENT,
     tier        TEXT NOT NULL,
     created_at  TEXT NOT NULL
+);
+
+-- Integration volume (iteration 5): everything Leads or Quiz Builder sends to a service
+-- (leads, sign-ups, tags, emails sent through it). Counts only, never who.
+-- Each site's latest 28-day volume per service, overwritten on every report. No history.
+CREATE TABLE IF NOT EXISTS site_volume (
+    install_id  TEXT NOT NULL,
+    product     TEXT NOT NULL,
+    service     TEXT NOT NULL,
+    sent_28d    INTEGER NOT NULL,
+    sent_12w    INTEGER NOT NULL DEFAULT 0,
+    sent_26w    INTEGER NOT NULL DEFAULT 0,
+    sent_52w    INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (install_id, product, service)
+);
+
+-- Weekly totals per service, written by the Wednesday job from each site's latest
+-- 7-day report. Never names a site. failing_sites: sites where more than half of what
+-- was sent to the service failed. top_kind: the most common kind of failure.
+CREATE TABLE IF NOT EXISTS volume_totals (
+    week           TEXT NOT NULL,
+    product        TEXT NOT NULL,
+    service        TEXT NOT NULL,
+    sending_sites  INTEGER NOT NULL,
+    failing_sites  INTEGER NOT NULL,
+    sent           INTEGER NOT NULL,
+    failed         INTEGER NOT NULL,
+    top_kind       TEXT,
+    PRIMARY KEY (week, product, service)
+);
+
+-- Date filters (iteration 6). For each feature it has set up (last real visitor activity)
+-- and each service it used on a live form, a site reports only the shortest period that
+-- holds its last use: 4, 12, 26 or 52 weeks. Never a date. Older or never: no row.
+-- Overwritten on every report; no history.
+CREATE TABLE IF NOT EXISTS site_last_used (
+    install_id  TEXT NOT NULL,
+    product     TEXT NOT NULL,
+    kind        TEXT NOT NULL,   -- feature | service
+    item        TEXT NOT NULL,
+    period      INTEGER NOT NULL,
+    PRIMARY KEY (install_id, product, kind, item)
 );

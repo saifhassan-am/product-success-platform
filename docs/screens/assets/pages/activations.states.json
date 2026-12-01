@@ -1,0 +1,16 @@
+[
+  { "name": "All products, last 12 weeks (default)", "ref": "_reference/index.html#/activations?product=all&weeks=12", "screen": "activations.html?product=all&weeks=12" },
+  { "name": "All products, last 4 weeks", "ref": "_reference/index.html#/activations?product=all&weeks=4", "screen": "activations.html?product=all&weeks=4" },
+  { "name": "All products, last 26 weeks", "ref": "_reference/index.html#/activations?product=all&weeks=26", "screen": "activations.html?product=all&weeks=26" },
+  { "name": "All products, last 12 months", "ref": "_reference/index.html#/activations?product=all&weeks=52", "screen": "activations.html?product=all&weeks=52" },
+  { "name": "Thrive Leads, 12 weeks", "ref": "_reference/index.html#/activations?product=tl&weeks=12", "screen": "activations.html?product=tl&weeks=12" },
+  { "name": "Thrive Apprentice, 12 weeks", "ref": "_reference/index.html#/activations?product=ta&weeks=12", "screen": "activations.html?product=ta&weeks=12" },
+  { "name": "Quiz Builder, 12 weeks", "ref": "_reference/index.html#/activations?product=tqb&weeks=12", "screen": "activations.html?product=tqb&weeks=12" },
+  { "name": "Chart switched to table", "ref": "_reference/index.html#/activations?product=all&weeks=12&view=table", "screen": "activations.html?product=all&weeks=12&view=table" },
+  { "name": "Reasons, first week", "ref": "_reference/index.html#/activations?product=all&weeks=12&band=first_week", "screen": "activations.html?product=all&weeks=12&band=first_week" },
+  { "name": "Reasons, later", "ref": "_reference/index.html#/activations?product=all&weeks=12&band=later", "screen": "activations.html?product=all&weeks=12&band=later" },
+  { "name": "Reasons as a table", "ref": "_reference/index.html#/activations?product=all&weeks=12&reasons=table", "screen": "activations.html?product=all&weeks=12&reasons=table" },
+  { "name": "Comments filtered to Clashes with a theme or plugin", "ref": "_reference/index.html#/activations?product=all&weeks=12&reason=conflict", "screen": "activations.html?product=all&weeks=12&reason=conflict" },
+  { "name": "Thrive Leads, first week, comments for Too hard to use", "ref": "_reference/index.html#/activations?product=tl&weeks=12&band=first_week&reason=hard_to_use", "screen": "activations.html?product=tl&weeks=12&band=first_week&reason=hard_to_use" },
+  { "name": "Comparison table sorted by Product", "ref": "_reference/index.html#/activations?product=all&weeks=12&sort=name&dir=asc", "screen": "activations.html?product=all&weeks=12&sort=name&dir=asc" }
+]

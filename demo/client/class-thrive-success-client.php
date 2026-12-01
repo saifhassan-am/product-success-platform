@@ -194,13 +194,16 @@ final class Thrive_Success_Client
     {
         $theme = (string) wp_get_theme()->get('Name');
         $profile = [
-            'php_version' => (string) apply_filters('thrive_success_php_version', PHP_VERSION),
-            'wp_version' => (string) get_bloginfo('version'),
-            'db_version' => (string) apply_filters('thrive_success_db_version', isset($GLOBALS['wpdb']) ? $GLOBALS['wpdb']->db_version() : ''),
+            // Two numbers only (8.3, not 8.3.27): patch levels don't change any decision.
+            'php_version' => self::two_numbers((string) apply_filters('thrive_success_php_version', PHP_VERSION)),
+            'wp_version' => self::two_numbers((string) get_bloginfo('version')),
+            'db_version' => self::two_numbers((string) apply_filters('thrive_success_db_version', isset($GLOBALS['wpdb']) ? $GLOBALS['wpdb']->db_version() : '')),
             'locale' => get_locale(),
+            'admin_locale' => self::dashboard_language(),
             'multisite' => is_multisite(),
             'environment' => self::environment(),
-            'theme' => $theme,
+            // A fixed list: custom theme names often carry the business's name.
+            'theme' => in_array($theme, self::KNOWN_THEMES, true) ? $theme : 'Custom or other',
             'ttb_active' => $theme === 'Thrive Theme Builder',
             'thrive_products' => array_map(fn($p) => $p['version'], self::$products),
             'dashboard_version' => self::VERSION,
@@ -212,6 +215,33 @@ final class Thrive_Success_Client
             $profile['site_url'] = home_url();
         }
         return $profile;
+    }
+
+    private const KNOWN_THEMES = ['Thrive Theme Builder', 'Astra', 'GeneratePress', 'Kadence', 'Divi', 'Twenty Twenty-Five', 'Hello Elementor'];
+
+    /** "8.3.27" becomes "8.3"; "10.11.9-MariaDB" becomes "10.11-MariaDB". */
+    private static function two_numbers(string $version): string
+    {
+        return (string) preg_replace('/^(\D*\d+\.\d+)[\d.]*/', '$1', $version);
+    }
+
+    /** The language most of the site's administrators use in the dashboard; ties go to the site language. */
+    private static function dashboard_language(): string
+    {
+        $site = get_locale();
+        if (!function_exists('get_users')) {
+            return $site;
+        }
+        $counts = [];
+        foreach (get_users(['role' => 'administrator', 'fields' => 'ID', 'number' => 50]) as $id) {
+            $locale = get_user_meta($id, 'locale', true) ?: $site;
+            $counts[$locale] = ($counts[$locale] ?? 0) + 1;
+        }
+        if (!$counts) {
+            return $site;
+        }
+        $top = max($counts);
+        return ($counts[$site] ?? 0) === $top ? $site : (string) array_search($top, $counts, true);
     }
 
     public static function maybe_send_profile(): void

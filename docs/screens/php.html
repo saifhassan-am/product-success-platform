@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PHP · Product Success</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <link rel="stylesheet" href="assets/pages/php.css">
+</head>
+<body>
+  <a class="skip" href="#view">Skip to the page</a>
+
+  <div class="topbar">
+    <button type="button" class="btn" id="nav-toggle" aria-controls="sidebar" aria-expanded="false">Menu</button>
+    <span class="brand-name">Product Success</span>
+    <span class="demo-badge">Demo data</span>
+  </div>
+
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Console">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Product Success</span>
+      </div>
+
+      <nav class="nav" aria-label="Pages">
+        <div class="nav-group">
+          <h2 class="nav-heading">Support</h2>
+          <a class="nav-link" href="customers.html">Customers</a>
+        </div>
+        <div class="nav-group">
+          <h2 class="nav-heading">Product insights</h2>
+          <!-- Put aria-current="page" on this page's link. Detail pages mark their parent (Languages for language.html). -->
+          <a class="nav-link" href="overview.html">Overview</a>
+          <a class="nav-link" href="releases.html">Releases</a>
+          <a class="nav-link" href="php.html" aria-current="page">PHP</a>
+          <a class="nav-link" href="wordpress.html">WordPress</a>
+          <a class="nav-link" href="languages.html">Languages</a>
+          <a class="nav-link" href="features.html">Features</a>
+          <a class="nav-link" href="integrations.html">Integrations</a>
+          <a class="nav-link" href="onboarding.html">Onboarding</a>
+          <a class="nav-link" href="activations.html">Activations</a>
+        </div>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="segmented" role="group" aria-label="Viewing as">
+          <button type="button" data-role="support" aria-pressed="true">Support</button>
+          <button type="button" data-role="pm" aria-pressed="false">Product</button>
+        </div>
+        <label class="switch" title="Refresh every few seconds, for watching the simulator">
+          <input type="checkbox" id="live">
+          <span>Live</span>
+        </label>
+        <button type="button" class="btn" id="open-access-log">Access log</button>
+        <p class="demo-note"><span class="demo-badge" title="Every person, site and number here is invented">Demo data</span></p>
+      </div>
+    </aside>
+
+    <main id="view" tabindex="-1" aria-live="off">
+      <div class="page">
+        <header class="page-header">
+          <nav aria-label="Breadcrumb"><ol class="crumbs">
+            <li><a href="overview.html">Insights</a></li>
+            <li><span aria-current="page">PHP</span></li>
+          </ol></nav>
+          <h1 tabindex="-1">PHP</h1>
+          <p class="page-purpose">Which PHP versions sites run, which ones still get security fixes, and what happens if we raise the minimum.</p>
+        </header>
+
+        <div class="filter-bar" role="group" aria-label="Filters">
+          <label class="field" data-region="product"><!-- region:product --><span>Product</span><select data-fk="filter-product" data-param="product"><option value="all" selected="">All products</option><option value="tl">Thrive Leads</option><option value="ta">Thrive Apprentice</option><option value="tqb">Thrive Quiz Builder</option></select><!-- /region:product --></label>
+          <label class="field" data-region="segment"><!-- region:segment --><span>Segment</span><select data-fk="filter-segment" data-param="segment" disabled=""><option value="" selected="">All active sites</option></select><span class="field-reason">Segments are per product.</span><!-- /region:segment --></label>
+          <div class="filter-actions">
+            <button type="button" class="btn" data-fk="copy-link" data-action="copy-link">Copy link</button>
+            <button type="button" class="btn" data-fk="export-table" data-action="export">Export table</button>
+          </div>
+          <p class="filter-note" data-region="note" hidden><!-- region:note --><!-- /region:note --></p>
+        </div>
+
+        <div data-region="coverage"><!-- region:coverage -->
+          <div class="coverage">
+            <div class="coverage-line"><span><strong>Based on about 480 opted-in production sites.</strong> Opted-in sites run newer PHP and update faster than the rest, so read these as a best case.</span><button type="button" class="define-btn" data-define="sample" aria-label="How is &quot;Sample&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button><button type="button" class="coverage-toggle" aria-expanded="false" aria-controls="coverage-funnel">Who's in the data</button></div>
+            <div class="coverage-funnel" id="coverage-funnel" hidden="">
+              <p>Of about 1,380 sites asked, 11% shared product data, 28% chose Help me succeed and 61% said no thanks.</p>
+              <p>73% of the sites in this data chose Help me succeed; the rest share anonymous product data only.</p>
+              <p>There is no census yet, so every number comes from opted-in sites.</p>
+            </div>
+          </div>
+        <!-- /region:coverage --></div>
+
+        <div class="tabs" role="tablist" aria-label="PHP sections" data-param="tab">
+          <button type="button" role="tab" class="tab" id="tab-versions" data-fk="tab-versions" data-value="versions" aria-selected="true" aria-controls="tab-panel-versions" tabindex="0">Versions</button>
+          <button type="button" role="tab" class="tab" id="tab-whatif" data-fk="tab-whatif" data-value="whatif" aria-selected="false" aria-controls="tab-panel-whatif" tabindex="-1">What if we raise the minimum?</button>
+          <button type="button" role="tab" class="tab" id="tab-byproduct" data-fk="tab-byproduct" data-value="byproduct" aria-selected="false" aria-controls="tab-panel-byproduct" tabindex="-1">By product</button>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="tab-panel-versions" aria-labelledby="tab-versions" tabindex="0" data-region="versions"><!-- region:versions -->
+          <div class="tiles">
+            <div class="tile">
+              <div class="tile-label"><span>On PHP with no security fixes</span><button type="button" class="define-btn" data-define="unsupported_php" aria-label="How is &quot;Unsupported PHP&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></div>
+              <div class="tile-value">19%</div>
+              <div class="tile-note">Share of sites in this view</div>
+            </div>
+            <div class="tile">
+              <div class="tile-label"><span>Today's minimum PHP</span></div>
+              <div class="tile-value">8.1</div>
+              <div class="tile-note">What the plugins require now</div>
+            </div>
+            <div class="tile">
+              <div class="tile-label"><span>Sites in this view</span><button type="button" class="define-btn" data-define="active_site" aria-label="How is &quot;Active site&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></div>
+              <div class="tile-value">About 480</div>
+              <div class="tile-note">Rounded, opted-in sites</div>
+            </div>
+          </div>
+          <div class="callout"><span class="callout-text">PHP 8.2 loses security fixes on Dec 31, 2026. Sites on unsupported PHP go from 19% to 44%.</span><a href="php.html?product=all&amp;tab=whatif">See what a higher minimum would do →</a></div>
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Which PHP versions are sites on?<button type="button" class="define-btn" data-define="php_support_status" aria-label="How is &quot;PHP support status&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></h2>
+                <p class="card-sub">Share of active sites, newest version first.</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <ul class="bars">
+                <li>
+                  <div class="bar-row" data-tip="[&quot;7%&quot;,&quot;PHP 8.5: 35 sites&quot;]">
+                    <div class="bar-name"><span>PHP 8.5</span><span class="bar-sub" title="Active support; security fixes until Dec 2029"><span class="status status-good"><span class="status-icon" aria-hidden="true">✓</span>Active support</span></span></div>
+                    <div class="bar-track" aria-hidden="true">
+                      <div class="bar-fill" style="width: 23.333333333333332%">
+                      </div>
+                    </div>
+                    <div class="bar-value">7%<small>35</small></div>
+                  </div>
+                </li>
+                <li>
+                  <div class="bar-row" data-tip="[&quot;19%&quot;,&quot;PHP 8.4: 90 sites&quot;]">
+                    <div class="bar-name"><span>PHP 8.4</span><span class="bar-sub" title="Active support; security fixes until Dec 2028"><span class="status status-good"><span class="status-icon" aria-hidden="true">✓</span>Active support</span></span></div>
+                    <div class="bar-track" aria-hidden="true">
+                      <div class="bar-fill" style="width: 63.33333333333333%">
+                      </div>
+                    </div>
+                    <div class="bar-value">19%<small>90</small></div>
+                  </div>
+                </li>
+                <li>
+                  <div class="bar-row" data-tip="[&quot;30%&quot;,&quot;PHP 8.3: 145 sites&quot;]">
+                    <div class="bar-name"><span>PHP 8.3</span><span class="bar-sub" title="Security fixes only, until Dec 31, 2027"><span class="status status-warning"><span class="status-icon" aria-hidden="true">!</span>Security fixes only</span></span></div>
+                    <div class="bar-track" aria-hidden="true">
+                      <div class="bar-fill" style="width: 100%">
+                      </div>
+                    </div>
+                    <div class="bar-value">30%<small>145</small></div>
+                  </div>
+                </li>
+                <li>
+                  <div class="bar-row" data-tip="[&quot;25%&quot;,&quot;PHP 8.2: 120 sites&quot;]">
+                    <div class="bar-name"><span>PHP 8.2</span><span class="bar-sub" title="Security fixes only, until Dec 31, 2026"><span class="status status-warning"><span class="status-icon" aria-hidden="true">!</span>Security fixes only</span></span></div>
+                    <div class="bar-track" aria-hidden="true">
+                      <div class="bar-fill" style="width: 83.33333333333334%">
+                      </div>
+                    </div>
+                    <div class="bar-value">25%<small>120</small></div>
+                  </div>
+                </li>
+                <li>
+                  <div class="bar-row" data-tip="[&quot;18%&quot;,&quot;PHP 8.1: 85 sites&quot;]">
+                    <div class="bar-name"><span>PHP 8.1</span><span class="badge">Today's minimum</span><span class="bar-sub" title="End of life since Dec 31, 2025"><span class="status status-critical"><span class="status-icon" aria-hidden="true">×</span>End of life</span></span></div>
+                    <div class="bar-track" aria-hidden="true">
+                      <div class="bar-fill" style="width: 60%">
+                      </div>
+                    </div>
+                    <div class="bar-value">18%<small>85</small></div>
+                  </div>
+                </li>
+                <li>
+                  <div class="bar-row is-hidden is-other">
+                    <div class="bar-name"><span>Other versions</span></div>
+                    <div class="bar-track" aria-hidden="true">
+                    </div>
+                    <div class="bar-value">fewer than 10</div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </section>
+        <!-- /region:versions --></div>
+        <div class="tab-panel" role="tabpanel" id="tab-panel-whatif" aria-labelledby="tab-whatif" tabindex="0" hidden data-region="whatif"><!-- region:whatif -->
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">What if we raise the minimum?<button type="button" class="define-btn" data-define="what_if" aria-label="How is &quot;The what-if check&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></h2>
+                <p class="card-sub">Pick the lowest PHP and WordPress versions the plugins would still support. Showing All products.</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="whatif-controls"><label class="field"><span>Minimum PHP</span><select data-fk="minphp" data-param="minphp" data-replace=""><option value="8.1">8.1 (today's minimum)</option><option value="8.2" selected="">8.2</option><option value="8.3">8.3</option><option value="8.4">8.4</option></select></label><label class="field"><span>Minimum WordPress</span><select data-fk="minwp" data-param="minwp" data-replace=""><option value="6.5">6.5 (today's minimum)</option><option value="6.8" selected="">6.8</option><option value="6.9">6.9</option><option value="7.0">7.0</option></select></label></div>
+              <div class="whatif-result" aria-live="polite">
+                <p class="whatif-big">22%</p>
+                <p><strong>About 105 active sites</strong> would stop getting updates for at least one Thrive plugin.</p>
+                <p class="muted">Across all three products: about 105 sites. About 70 Help me succeed accounts are among them, and we could tell them in advance.<button type="button" class="define-btn" data-define="help_me_succeed" aria-label="How is &quot;Help me succeed&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></p>
+              </div>
+              <p class="muted small">Worked out ahead of time for every pair, so nothing is added up on this page. Opt-in sites only, which understates old PHP. A census would fix that.</p>
+            </div>
+          </section>
+        <!-- /region:whatif --></div>
+        <div class="tab-panel" role="tabpanel" id="tab-panel-byproduct" aria-labelledby="tab-byproduct" tabindex="0" hidden data-region="byproduct"><!-- region:byproduct -->
+          <p class="muted topic-note">Every product on the same scale, so bar lengths compare across products.</p>
+          <div class="card-grid topic-multiples">
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Which PHP versions do Thrive Leads sites run?</h2>
+                  <p class="card-sub">About 410 active sites.</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <ul class="bars">
+                  <li>
+                    <div class="bar-row" data-tip="[&quot;7%&quot;,&quot;PHP 8.5: 30 sites&quot;]">
+                      <div class="bar-name"><span>PHP 8.5</span><span class="bar-sub" title="Active support; security fixes until Dec 2029"><span class="status status-good"><span class="status-icon" aria-hidden="true">✓</span>Active support</span></span></div>
+                      <div class="bar-track" aria-hidden="true">
+                        <div class="bar-fill" style="width: 17.5%">
+                        </div>
+                      </div>
+                      <div class="bar-value">7%<small>30</small></div>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="bar-row" data-tip="[&quot;20%&quot;,&quot;PHP 8.4: 85 sites&quot;]">
+                      <div class="bar-name"><span>PHP 8.4</span><span class="bar-sub" title="Active support; security fixes until Dec 2028"><span class="status status-good"><span class="status-icon" aria-hidden="true">✓</span>Active support</span></span></div>
+                      <div class="bar-track" aria-hidden="true">
+                        <div class="bar-fill" style="width: 50%">
+                        </div>
+                      </div>
+                      <div class="bar-value">20%<small>85</small></div>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="bar-row" data-tip="[&quot;29%&quot;,&quot;PHP 8.3: 120 sites&quot;]">
+                      <div class="bar-name"><span>PHP 8.3</span><span class="bar-sub" title="Security fixes only, until Dec 31, 2027"><span class="status status-warning"><span class="status-icon" aria-hidden="true">!</span>Security fixes only</span></span></div>
+                      <div class="bar-track" aria-hidden="true">
+                        <div class="bar-fill" style="width: 72.5%">
+                        </div>
+                      </div>
+                      <div class="bar-value">29%<small>120</small></div>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="bar-row" data-tip="[&quot;26%&quot;,&quot;PHP 8.2: 105 sites&quot;]">
+                      <div class="bar-name"><span>PHP 8.2</span><span class="bar-sub" title="Security fixes only, until Dec 31, 2026"><span class="status status-warning"><span class="status-icon" aria-hidden="true">!</span>Security fixes only</span></span></div>
+                      <div class="bar-track" aria-hidden="true">
+                        <div class="bar-fill" style="width: 65%">
+                        </div>
+                      </div>
+                      <div class="bar-value">26%<small>105</small></div>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="bar-row" data-tip="[&quot;17%&quot;,&quot;PHP 8.1: 70 sites&quot;]">
+                      <div class="bar-name"><span>PHP 8.1</span><span class="bar-sub" title="End of life since Dec 31, 2025"><span class="status status-critical"><span class="status-icon" aria-hidden="true">×</span>End of life</span></span></div>
+                      <div class="bar-track" aria-hidden="true">
+                        <div class="bar-fill" style="width: 42.5%">
+                        </div>
+                      </div>
+                      <div class="bar-value">17%<small>70</small></div>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="bar-row is-hidden is-other">
+                      <div class="bar-name"><span>Other versions</span></div>
+                      <div class="bar-track" aria-hidden="true">
+                      </div>
+                      <div class="bar-value">fewer than 10</div>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </section>
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Which PHP versions do Thrive Apprentice sites run?</h2>
+                  <p class="card-sub">About 140 active sites.</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <ul class="bars">
+                  <li>
+                    <div class="bar-row is-hidden">
+                      <div class="bar-name"><span>PHP 8.5</span></div>
+                      <div class="bar-track" aria-hidden="true">
+                      </div>
+                      <div class="bar-value">fewer than 10</div>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="bar-row" data-tip="[&quot;19%&quot;,&quot;PHP 8.4: 25 sites&quot;]">
+                      <div class="bar-name"><span>PHP 8.4</span><span class="bar-sub" title="Active support; security fixes until Dec 2028"><span class="status status-good"><span class="status-icon" aria-hidden="true">✓</span>Active support</span></span></div>
+                      <div class="bar-track" aria-hidden="true">
+                        <div class="bar-fill" style="width: 47.5%">
+                        </div>
+                      </div>
+                      <div class="bar-value">19%<small>25</small></div>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="bar-row" data-tip="[&quot;32%&quot;,&quot;PHP 8.3: 45 sites&quot;]">
+                      <div class="bar-name"><span>PHP 8.3</span><span class="bar-sub" title="Security fixes only, until Dec 31, 2027"><span class="status status-warning"><span class="status-icon" aria-hidden="true">!</span>Security fixes only</span></span></div>
+                      <div class="bar-track" aria-hidden="true">
+                        <div class="bar-fill" style="width: 80%">
+                        </div>
+                      </div>
+                      <div class="bar-value">32%<small>45</small></div>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="bar-row" data-tip="[&quot;22%&quot;,&quot;PHP 8.2: 30 sites&quot;]">
+                      <div class="bar-name"><span>PHP 8.2</span><span class="bar-sub" title="Security fixes only, until Dec 31, 2026"><span class="status status-warning"><span class="status-icon" aria-hidden="true">!</span>Security fixes only</span></span></div>
+                      <div class="bar-track" aria-hidden="true">
+                        <div class="bar-fill" style="width: 55.00000000000001%">
+                        </div>
+                      </div>
+                      <div class="bar-value">22%<small>30</small></div>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="bar-row" data-tip="[&quot;16%&quot;,&quot;PHP 8.1: 20 sites&quot;]">
+                      <div class="bar-name"><span>PHP 8.1</span><span class="bar-sub" title="End of life since Dec 31, 2025"><span class="status status-critical"><span class="status-icon" aria-hidden="true">×</span>End of life</span></span></div>
+                      <div class="bar-track" aria-hidden="true">
+                        <div class="bar-fill" style="width: 40%">
+                        </div>
+                      </div>
+                      <div class="bar-value">16%<small>20</small></div>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="bar-row is-other" data-tip="[&quot;11%&quot;,&quot;Other versions: 15 sites&quot;]">
+                      <div class="bar-name"><span>Other versions</span></div>
+                      <div class="bar-track" aria-hidden="true">
+                        <div class="bar-fill is-other" style="width: 27.500000000000004%">
+                        </div>
+                      </div>
+                      <div class="bar-value">11%<small>15</small></div>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </section>
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Which PHP versions do Thrive Quiz Builder sites run?</h2>
+                  <p class="card-sub">About 115 active sites.</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <ul class="bars">
+                  <li>
+                    <div class="bar-row" data-tip="[&quot;9%&quot;,&quot;PHP 8.5: 10 sites&quot;]">
+                      <div class="bar-name"><span>PHP 8.5</span><span class="bar-sub" title="Active support; security fixes until Dec 2029"><span class="status status-good"><span class="status-icon" aria-hidden="true">✓</span>Active support</span></span></div>
+                      <div class="bar-track" aria-hidden="true">
+                        <div class="bar-fill" style="width: 22.5%">
+                        </div>
+                      </div>
+                      <div class="bar-value">9%<small>10</small></div>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="bar-row" data-tip="[&quot;14%&quot;,&quot;PHP 8.4: 15 sites&quot;]">
+                      <div class="bar-name"><span>PHP 8.4</span><span class="bar-sub" title="Active support; security fixes until Dec 2028"><span class="status status-good"><span class="status-icon" aria-hidden="true">✓</span>Active support</span></span></div>
+                      <div class="bar-track" aria-hidden="true">
+                        <div class="bar-fill" style="width: 35%">
+                        </div>
+                      </div>
+                      <div class="bar-value">14%<small>15</small></div>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="bar-row" data-tip="[&quot;38%&quot;,&quot;PHP 8.3: 45 sites&quot;]">
+                      <div class="bar-name"><span>PHP 8.3</span><span class="bar-sub" title="Security fixes only, until Dec 31, 2027"><span class="status status-warning"><span class="status-icon" aria-hidden="true">!</span>Security fixes only</span></span></div>
+                      <div class="bar-track" aria-hidden="true">
+                        <div class="bar-fill" style="width: 95%">
+                        </div>
+                      </div>
+                      <div class="bar-value">38%<small>45</small></div>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="bar-row" data-tip="[&quot;18%&quot;,&quot;PHP 8.2: 20 sites&quot;]">
+                      <div class="bar-name"><span>PHP 8.2</span><span class="bar-sub" title="Security fixes only, until Dec 31, 2026"><span class="status status-warning"><span class="status-icon" aria-hidden="true">!</span>Security fixes only</span></span></div>
+                      <div class="bar-track" aria-hidden="true">
+                        <div class="bar-fill" style="width: 45%">
+                        </div>
+                      </div>
+                      <div class="bar-value">18%<small>20</small></div>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="bar-row" data-tip="[&quot;19%&quot;,&quot;PHP 8.1: 20 sites&quot;]">
+                      <div class="bar-name"><span>PHP 8.1</span><span class="bar-sub" title="End of life since Dec 31, 2025"><span class="status status-critical"><span class="status-icon" aria-hidden="true">×</span>End of life</span></span></div>
+                      <div class="bar-track" aria-hidden="true">
+                        <div class="bar-fill" style="width: 47.5%">
+                        </div>
+                      </div>
+                      <div class="bar-value">19%<small>20</small></div>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="bar-row is-hidden is-other">
+                      <div class="bar-name"><span>Other versions</span></div>
+                      <div class="bar-track" aria-hidden="true">
+                      </div>
+                      <div class="bar-value">fewer than 10</div>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </section>
+          </div>
+        <!-- /region:byproduct --></div>
+      </div>
+    </main>
+  </div>
+
+  <div class="nav-scrim" id="nav-scrim" hidden></div>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-inner" id="drawer-body"></div>
+  </aside>
+
+  <div class="modal" id="access-log" role="dialog" aria-modal="true" aria-labelledby="access-log-title" hidden>
+    <div class="modal-card">
+      <div class="card-head">
+        <h2 class="card-title" id="access-log-title">Access log</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Close">&times;</button>
+      </div>
+      <p class="muted">Who looked at or exported personal data, newest first.</p>
+      <div class="table-wrap" id="access-log-body"></div>
+    </div>
+  </div>
+
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="assets/static-api.js"></script>
+  <script src="assets/glossary.js"></script>
+  <script src="assets/screens.js"></script>
+  <script src="assets/pages/php.js"></script>
+</body>
+</html>

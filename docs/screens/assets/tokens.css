@@ -1,0 +1,103 @@
+/* Product Success Console (demo): design system.
+   Calm and neutral. One accent (links, the current page, focus, one primary button).
+   Data colors are separate from the accent and never used for the interface.
+   Type scale: 12, 13, 14, 16, 20, 28. Weights: 400, 500, 600. Spacing: 4, 8, 12, 16, 20, 24, 32. */
+
+:root {
+  color-scheme: light;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #f1f2f5;
+  --surface-3: #e8eaee;
+  --border: #e3e5ea;
+  --border-strong: #c8ccd4;
+  --text: #15171c;
+  --text-2: #4a4f5c;
+  --text-3: #646a78;
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-soft: #eef0ff;
+  --accent-text: #3b33c4;
+  --on-accent: #ffffff;
+  --ring: rgba(79, 70, 229, 0.28);
+
+  /* Data colors: validated for color blindness. Single-series bars use series-1. */
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --ord-light: #86b6ef;
+  --ord-dark: #256abf;
+
+  /* Status colors: always with an icon and a label. */
+  --good: #0ca30c;
+  --warning: #fab219;
+  --serious: #ec835a;
+  --critical: #d03b3b;
+  --neutral: #898781;
+  --good-ink: #006300;
+  --critical-ink: #a42a2a;
+
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --sidebar-w: 232px;
+  --font: "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --shadow-pop: 0 8px 24px rgba(21, 23, 28, 0.14);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0e1014;
+    --surface: #16191f;
+    --surface-2: #1d2129;
+    --surface-3: #262b34;
+    --border: #272c35;
+    --border-strong: #3a404b;
+    --text: #e8eaee;
+    --text-2: #b3b8c3;
+    --text-3: #8f95a3;
+    --accent: #8b91f9;
+    --accent-hover: #a3a8fb;
+    --accent-soft: #252950;
+    --accent-text: #b4b8ff;
+    --on-accent: #0d0f1f;
+    --ring: rgba(139, 145, 249, 0.35);
+    --series-1: #3987e5;
+    --series-2: #d95926;
+    --series-3: #199e70;
+    --ord-light: #184f95;
+    --ord-dark: #6da7ec;
+    --good-ink: #4cc24c;
+    --critical-ink: #f08a8a;
+    --shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.5);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1014;
+  --surface: #16191f;
+  --surface-2: #1d2129;
+  --surface-3: #262b34;
+  --border: #272c35;
+  --border-strong: #3a404b;
+  --text: #e8eaee;
+  --text-2: #b3b8c3;
+  --text-3: #8f95a3;
+  --accent: #8b91f9;
+  --accent-hover: #a3a8fb;
+  --accent-soft: #252950;
+  --accent-text: #b4b8ff;
+  --on-accent: #0d0f1f;
+  --ring: rgba(139, 145, 249, 0.35);
+  --series-1: #3987e5;
+  --series-2: #d95926;
+  --series-3: #199e70;
+  --ord-light: #184f95;
+  --ord-dark: #6da7ec;
+  --good-ink: #4cc24c;
+  --critical-ink: #f08a8a;
+  --shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+

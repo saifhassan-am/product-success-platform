@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Languages · Product Success</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <link rel="stylesheet" href="assets/pages/languages.css">
+</head>
+<body>
+  <a class="skip" href="#view">Skip to the page</a>
+
+  <div class="topbar">
+    <button type="button" class="btn" id="nav-toggle" aria-controls="sidebar" aria-expanded="false">Menu</button>
+    <span class="brand-name">Product Success</span>
+    <span class="demo-badge">Demo data</span>
+  </div>
+
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Console">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Product Success</span>
+      </div>
+
+      <nav class="nav" aria-label="Pages">
+        <div class="nav-group">
+          <h2 class="nav-heading">Support</h2>
+          <a class="nav-link" href="customers.html">Customers</a>
+        </div>
+        <div class="nav-group">
+          <h2 class="nav-heading">Product insights</h2>
+          <a class="nav-link" href="overview.html">Overview</a>
+          <a class="nav-link" href="releases.html">Releases</a>
+          <a class="nav-link" href="php.html">PHP</a>
+          <a class="nav-link" href="wordpress.html">WordPress</a>
+          <a class="nav-link" href="languages.html" aria-current="page">Languages</a>
+          <a class="nav-link" href="features.html">Features</a>
+          <a class="nav-link" href="integrations.html">Integrations</a>
+          <a class="nav-link" href="onboarding.html">Onboarding</a>
+          <a class="nav-link" href="activations.html">Activations</a>
+        </div>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="segmented" role="group" aria-label="Viewing as">
+          <button type="button" data-role="support" aria-pressed="true">Support</button>
+          <button type="button" data-role="pm" aria-pressed="false">Product</button>
+        </div>
+        <label class="switch" title="Refresh every few seconds, for watching the simulator">
+          <input type="checkbox" id="live">
+          <span>Live</span>
+        </label>
+        <button type="button" class="btn" id="open-access-log">Access log</button>
+        <p class="demo-note"><span class="demo-badge" title="Every person, site and number here is invented">Demo data</span></p>
+      </div>
+    </aside>
+
+    <main id="view" tabindex="-1" aria-live="off">
+      <div class="page">
+        <header class="page-header">
+          <nav aria-label="Breadcrumb"><ol class="crumbs">
+            <li><a href="overview.html">Insights</a></li>
+            <li><span aria-current="page">Languages</span></li>
+          </ol></nav>
+          <h1 tabindex="-1">Languages</h1>
+          <p class="page-purpose">Which languages sites use, and how well each is translated.</p>
+        </header>
+
+        <div class="filter-bar" role="group" aria-label="Filters">
+          <label class="field">
+            <span>Product</span>
+            <select data-fk="filter-product" data-param="product">
+              <option value="all" selected>All products</option>
+              <option value="tl">Thrive Leads</option>
+              <option value="ta">Thrive Apprentice</option>
+              <option value="tqb">Thrive Quiz Builder</option>
+            </select>
+          </label>
+          <div class="filter-actions">
+            <button type="button" class="btn" data-fk="copy-link" data-action="copy-link">Copy link</button>
+            <button type="button" class="btn" data-fk="export-table" data-action="export">Export table</button>
+          </div>
+        </div>
+
+        <div data-region="coverage"><!-- region:coverage -->
+          <div class="coverage">
+            <div class="coverage-line"><span><strong>Based on about 480 opted-in production sites.</strong> Opted-in sites run newer PHP and update faster than the rest, so read these as a best case.</span><button type="button" class="define-btn" data-define="sample" aria-label="How is &quot;Sample&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button><button type="button" class="coverage-toggle" aria-expanded="false" aria-controls="coverage-funnel">Who's in the data</button></div>
+            <div class="coverage-funnel" id="coverage-funnel" hidden="">
+              <p>Of about 1,380 sites asked, 11% shared product data, 28% chose Help me succeed and 61% said no thanks.</p>
+              <p>73% of the sites in this data chose Help me succeed; the rest share anonymous product data only.</p>
+              <p>There is no census yet, so every number comes from opted-in sites.</p>
+            </div>
+          </div>
+        <!-- /region:coverage --></div>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Which languages do sites use, and are they translated?</h2>
+              <p class="card-sub" data-region="sub"><!-- region:sub -->25% of sites use a dashboard language other than English. Share of active sites.<!-- /region:sub --></p>
+            </div>
+          </div>
+          <div class="card-body" data-region="body"><!-- region:body -->
+            <p class="muted lang-explain"><strong>Dashboard language</strong>: what our screens must speak. <strong>Site language</strong>: what visitors see.</p>
+            <p class="muted lang-explain">Pick a product to see strings translated.</p>
+            <div class="table-wrap has-foot has-click">
+              <table>
+                <caption class="sr-only">Languages</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" aria-sort="none" data-sort-type="text"><span class="th-inner"><button type="button" class="sort" data-fk="sort-label">Language<span class="sort-mark" aria-hidden="true">↕</span></button></span></th>
+                    <th scope="col" class="num" aria-sort="descending" data-sort-type="number"><span class="th-inner"><button type="button" class="sort active" data-fk="sort-dashboard">As dashboard language<span class="sort-mark" aria-hidden="true">▼</span></button><button type="button" class="define-btn" data-define="dashboard_language" aria-label="How is &quot;Dashboard language&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></span></th>
+                    <th scope="col" class="num" aria-sort="none" data-sort-type="number"><span class="th-inner"><button type="button" class="sort" data-fk="sort-site">As site language<span class="sort-mark" aria-hidden="true">↕</span></button><button type="button" class="define-btn" data-define="site_language" aria-label="How is &quot;Site language&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></span></th>
+                    <th scope="col" class="num" aria-sort="none" data-sort-type="number"><span class="th-inner"><button type="button" class="sort" data-fk="sort-strings">Strings translated<span class="sort-mark" aria-hidden="true">↕</span></button><button type="button" class="define-btn" data-define="strings_translated" aria-label="How is &quot;Strings translated&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></span></th>
+                    <th scope="col" aria-sort="none" data-sort-type="number"><span class="th-inner"><button type="button" class="sort" data-fk="sort-gap">Translation gap<span class="sort-mark" aria-hidden="true">↕</span></button><button type="button" class="define-btn" data-define="translation_gap" aria-label="How is &quot;Translation gap&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="is-click">
+                    <th scope="row" data-sort="English"><a class="row-link" href="language.html?code=en&amp;product=all&amp;sort=dashboard&amp;dir=desc">English</a></th>
+                    <td class="num" data-sort="75">75%</td>
+                    <td class="num" data-sort="72">72%</td>
+                    <td class="num"><span class="muted">Pick a product</span></td>
+                    <td data-sort="0"><span class="muted">No gap</span></td>
+                  </tr>
+                  <tr class="is-click">
+                    <th scope="row" data-sort="Spanish"><a class="row-link" href="language.html?code=es&amp;product=all&amp;sort=dashboard&amp;dir=desc">Spanish</a></th>
+                    <td class="num" data-sort="7">7%</td>
+                    <td class="num" data-sort="6">6%</td>
+                    <td class="num"><span class="muted">Pick a product</span></td>
+                    <td data-sort="1"><span><span class="status status-warning"><span class="status-icon" aria-hidden="true">!</span>Translation gap</span><small class="muted lang-gap-in"> in Thrive Apprentice</small></span></td>
+                  </tr>
+                  <tr class="is-click">
+                    <th scope="row" data-sort="German"><a class="row-link" href="language.html?code=de&amp;product=all&amp;sort=dashboard&amp;dir=desc">German</a></th>
+                    <td class="num" data-sort="5">5%</td>
+                    <td class="num" data-sort="6">6%</td>
+                    <td class="num"><span class="muted">Pick a product</span></td>
+                    <td data-sort="0"><span class="muted">No gap</span></td>
+                  </tr>
+                  <tr class="is-click">
+                    <th scope="row" data-sort="French"><a class="row-link" href="language.html?code=fr&amp;product=all&amp;sort=dashboard&amp;dir=desc">French</a></th>
+                    <td class="num">fewer than 10</td>
+                    <td class="num">fewer than 10</td>
+                    <td class="num"><span class="muted">Pick a product</span></td>
+                    <td data-sort="0"><span class="muted">No gap</span></td>
+                  </tr>
+                  <tr class="is-click">
+                    <th scope="row" data-sort="Portuguese"><a class="row-link" href="language.html?code=pt&amp;product=all&amp;sort=dashboard&amp;dir=desc">Portuguese</a></th>
+                    <td class="num">fewer than 10</td>
+                    <td class="num">fewer than 10</td>
+                    <td class="num"><span class="muted">Pick a product</span></td>
+                    <td data-sort="1"><span><span class="status status-warning"><span class="status-icon" aria-hidden="true">!</span>Translation gap</span><small class="muted lang-gap-in"> in Thrive Leads</small></span></td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <th scope="row">Other languages</th>
+                    <td class="num">fewer than 10</td>
+                    <td class="num">fewer than 10</td>
+                    <td class="num">
+                    </td>
+                    <td>
+                    </td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+            <p class="muted small lang-explain">A translation gap is a language used as the dashboard language on at least 2% of sites, with under 80% of the product's strings translated. Strings translated comes from our translation files, not from sites. It measures coverage, not quality.</p>
+          <!-- /region:body --></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="nav-scrim" id="nav-scrim" hidden></div>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-inner" id="drawer-body"></div>
+  </aside>
+
+  <div class="modal" id="access-log" role="dialog" aria-modal="true" aria-labelledby="access-log-title" hidden>
+    <div class="modal-card">
+      <div class="card-head">
+        <h2 class="card-title" id="access-log-title">Access log</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Close">&times;</button>
+      </div>
+      <p class="muted">Who looked at or exported personal data, newest first.</p>
+      <div class="table-wrap" id="access-log-body"></div>
+    </div>
+  </div>
+
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="assets/static-api.js"></script>
+  <script src="assets/glossary.js"></script>
+  <script src="assets/screens.js"></script>
+  <script src="assets/pages/languages.js"></script>
+</body>
+</html>

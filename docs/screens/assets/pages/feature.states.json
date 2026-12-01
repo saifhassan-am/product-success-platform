@@ -1,0 +1,12 @@
+[
+  { "name": "Popup, Thrive Leads (default)", "ref": "_reference/index.html#/insights/features/popup?product=tl", "screen": "feature.html?key=popup&product=tl" },
+  { "name": "Popup, Last 12 weeks", "ref": "_reference/index.html#/insights/features/popup?product=tl&period=12", "screen": "feature.html?key=popup&product=tl&period=12" },
+  { "name": "Popup, coming back from a filtered list", "ref": "_reference/index.html#/insights/features/popup?product=tl&period=12&segment=php:8.3&q=pop&sort=set_up&dir=desc", "screen": "feature.html?key=popup&product=tl&period=12&segment=php:8.3&q=pop&sort=set_up&dir=desc" },
+  { "name": "Ribbon, Thrive Leads", "ref": "_reference/index.html#/insights/features/ribbon?product=tl", "screen": "feature.html?key=ribbon&product=tl" },
+  { "name": "A feature few sites set up (Post footer)", "ref": "_reference/index.html#/insights/features/post_footer?product=tl", "screen": "feature.html?key=post_footer&product=tl" },
+  { "name": "A feature with no use data (PHP insert)", "ref": "_reference/index.html#/insights/features/php_insert?product=tl", "screen": "feature.html?key=php_insert&product=tl" },
+  { "name": "Set up only (Login templates, Thrive Apprentice)", "ref": "_reference/index.html#/insights/features/login_templates?product=ta", "screen": "feature.html?key=login_templates&product=ta" },
+  { "name": "Quiz Builder feature", "ref": "_reference/index.html#/insights/features/type_personality?product=tqb", "screen": "feature.html?key=type_personality&product=tqb" },
+  { "name": "Feature not found", "ref": "_reference/index.html#/insights/features/nope?product=tl", "screen": "feature.html?key=nope&product=tl" },
+  { "name": "Feature not found in another product (Popup in Thrive Apprentice)", "ref": "_reference/index.html#/insights/features/popup?product=ta&period=12", "screen": "feature.html?key=popup&product=ta&period=12" }
+]

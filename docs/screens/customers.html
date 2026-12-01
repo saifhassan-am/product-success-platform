@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customers · Product Success</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <link rel="stylesheet" href="assets/pages/customers.css">
+</head>
+<body>
+  <a class="skip" href="#view">Skip to the page</a>
+
+  <div class="topbar">
+    <button type="button" class="btn" id="nav-toggle" aria-controls="sidebar" aria-expanded="false">Menu</button>
+    <span class="brand-name">Product Success</span>
+    <span class="demo-badge">Demo data</span>
+  </div>
+
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Console">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Product Success</span>
+      </div>
+
+      <nav class="nav" aria-label="Pages">
+        <div class="nav-group">
+          <h2 class="nav-heading">Support</h2>
+          <a class="nav-link" href="customers.html" aria-current="page">Customers</a>
+        </div>
+        <div class="nav-group">
+          <h2 class="nav-heading">Product insights</h2>
+          <a class="nav-link" href="overview.html">Overview</a>
+          <a class="nav-link" href="releases.html">Releases</a>
+          <a class="nav-link" href="php.html">PHP</a>
+          <a class="nav-link" href="wordpress.html">WordPress</a>
+          <a class="nav-link" href="languages.html">Languages</a>
+          <a class="nav-link" href="features.html">Features</a>
+          <a class="nav-link" href="integrations.html">Integrations</a>
+          <a class="nav-link" href="onboarding.html">Onboarding</a>
+          <a class="nav-link" href="activations.html">Activations</a>
+        </div>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="segmented" role="group" aria-label="Viewing as">
+          <button type="button" data-role="support" aria-pressed="true">Support</button>
+          <button type="button" data-role="pm" aria-pressed="false">Product</button>
+        </div>
+        <label class="switch" title="Refresh every few seconds, for watching the simulator">
+          <input type="checkbox" id="live">
+          <span>Live</span>
+        </label>
+        <button type="button" class="btn" id="open-access-log">Access log</button>
+        <p class="demo-note"><span class="demo-badge" title="Every person, site and number here is invented">Demo data</span></p>
+      </div>
+    </aside>
+
+    <main id="view" tabindex="-1" aria-live="off">
+      <div class="page">
+        <header class="page-header">
+          <h1 tabindex="-1">Customers</h1>
+          <p class="page-purpose">Sites that need a person to reach out, and where each one is stuck.</p>
+        </header>
+
+        <div data-region="role-note" hidden><!-- region:role-note --><!-- /region:role-note --></div>
+
+        <div class="filter-bar" role="group" aria-label="Filters">
+          <label class="field">
+            <span>Product</span>
+            <select data-fk="filter-product" data-param="product">
+              <option value="tl" selected>Thrive Leads</option>
+              <option value="ta">Thrive Apprentice</option>
+              <option value="tqb">Thrive Quiz Builder</option>
+            </select>
+          </label>
+          <div class="filter-actions">
+            <button type="button" class="btn" data-fk="copy-link" data-action="copy-link">Copy link</button>
+          </div>
+          <p class="filter-note" data-region="note" hidden><!-- region:note --><!-- /region:note --></p>
+        </div>
+
+        <div class="card-grid">
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Are new activations reaching First value?<button type="button" class="define-btn" data-define="first_value" aria-label="How is &quot;First value&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></h2>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="cu-hero" data-region="hero"><!-- region:hero -->
+                <div class="cu-hero-value num">26%</div>
+                <p class="cu-hero-sub">Of 227 new activations since launch, counted once 30 days have passed. This is the number product fixes and outreach should move.</p>
+              <!-- /region:hero --></div>
+            </div>
+          </section>
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">How healthy are the sites?</h2>
+                <p class="card-sub">Select a status to see those sites.</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <ul class="cu-health" data-region="health"><!-- region:health -->
+                <li><button type="button" class="cu-health-row" data-fk="health-active" data-cu-health="active" aria-label="Active: 378 sites. Show active sites."><span class="status status-good"><span class="status-icon" aria-hidden="true">✓</span>Active</span><span class="cu-count num">378</span></button></li>
+                <li><button type="button" class="cu-health-row" data-fk="health-slipping" data-cu-health="slipping" aria-label="Slipping: 34 sites. Show slipping sites."><span class="status status-warning"><span class="status-icon" aria-hidden="true">!</span>Slipping</span><span class="cu-count num">34</span></button></li>
+                <li><button type="button" class="cu-health-row" data-fk="health-quiet" data-cu-health="quiet" aria-label="Gone quiet: 13 sites. Show gone quiet sites."><span class="status status-neutral"><span class="status-icon" aria-hidden="true">…</span>Gone quiet</span><span class="cu-count num">13</span></button></li>
+                <li><button type="button" class="cu-health-row" data-fk="health-deactivated" data-cu-health="deactivated" aria-label="Deactivated: 26 sites. Show deactivated sites."><span class="status status-serious"><span class="status-icon" aria-hidden="true">‖</span>Deactivated</span><span class="cu-count num">26</span></button></li>
+                <li><button type="button" class="cu-health-row" data-fk="health-uninstalled" data-cu-health="uninstalled" aria-label="Uninstalled: 14 sites. Show uninstalled sites."><span class="status status-critical"><span class="status-icon" aria-hidden="true">×</span>Uninstalled</span><span class="cu-count num">14</span></button></li>
+              <!-- /region:health --></ul>
+            </div>
+          </section>
+        </div>
+
+        <section class="cu-who" aria-label="Who's in the data">
+          <h2 class="section-title">Who's in the data</h2>
+          <div data-region="tiles"><!-- region:tiles -->
+            <div class="tiles">
+              <div class="tile">
+                <div class="tile-label"><span>Sites sharing data</span></div>
+                <div class="tile-value">465</div>
+                <div class="tile-note">128 anonymous, 337 identified</div>
+              </div>
+              <div class="tile">
+                <div class="tile-label"><span>Accounts support can contact</span><button type="button" class="define-btn" data-define="help_me_succeed" aria-label="How is &quot;Help me succeed&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></div>
+                <div class="tile-value">237</div>
+                <div class="tile-note">Account holder said yes to 'Help me succeed'</div>
+              </div>
+              <div class="tile">
+                <div class="tile-label"><span>Staging and local sites</span></div>
+                <div class="tile-value">15</div>
+                <div class="tile-note">Left out of every number here</div>
+              </div>
+              <div class="tile">
+                <div class="tile-label"><span>Withdrew consent</span></div>
+                <div class="tile-value">6</div>
+                <div class="tile-note">Their data was deleted</div>
+              </div>
+            </div>
+          <!-- /region:tiles --></div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Where are sites on the way to First value?</h2>
+              <p class="card-sub">Sites that reached each stage. Select a stage to see who's stuck there.</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="view-toggle">
+              <div class="view-toggle-bar">
+                <div class="segmented" role="group" aria-label="Show funnel as">
+                  <button type="button" data-vt="chart" data-fk="vt-chart" aria-pressed="true">Chart</button>
+                  <button type="button" data-vt="table" data-fk="vt-table" aria-pressed="false">Table</button>
+                </div>
+              </div>
+              <div><div data-region="funnel"><!-- region:funnel -->
+                <ul class="cu-funnel">
+                  <li><button type="button" class="cu-funnel-row" data-fk="stage-1" data-cu-stage="1" aria-pressed="false" aria-label="Stage 1, Activated: 465 sites reached it. Show stuck sites at this stage."><span class="cu-stage-name"><strong>1. Activated</strong></span><div class="cu-track" data-tip="[&quot;465 sites&quot;,&quot;reached activated (activated)&quot;,&quot;70 are here now and still active&quot;,&quot;Typical time to move on: 1.2 days&quot;]">
+                      <div class="cu-fill" style="width: 100%">
+                      </div>
+                    </div><span class="cu-reached num">465</span><span class="cu-stage-meta">Starting point · <span class="cu-stuck">45 accounts stuck, can be contacted</span> · Stuck after 3 days (from 119 sites)</span></button></li>
+                  <li><button type="button" class="cu-funnel-row" data-fk="stage-2" data-cu-stage="2" aria-pressed="false" aria-label="Stage 2, Built: 377 sites reached it. Show stuck sites at this stage."><span class="cu-stage-name"><strong>2. Built</strong><span>First campaign created</span></span><div class="cu-track" data-tip="[&quot;377 sites&quot;,&quot;reached built (first campaign created)&quot;,&quot;64 are here now and still active&quot;,&quot;Typical time to move on: 2.9 days&quot;]">
+                      <div class="cu-fill" style="width: 81.0752688172043%">
+                      </div>
+                    </div><span class="cu-reached num">377</span><span class="cu-stage-meta">81% of the previous stage · <span class="cu-stuck">39 accounts stuck, can be contacted</span> · Stuck after 8 days (from 79 sites)</span></button></li>
+                  <li><button type="button" class="cu-funnel-row" data-fk="stage-3" data-cu-stage="3" aria-pressed="false" aria-label="Stage 3, Live: 297 sites reached it. Show stuck sites at this stage."><span class="cu-stage-name"><strong>3. Live</strong><span>First campaign live</span></span><div class="cu-track" data-tip="[&quot;297 sites&quot;,&quot;reached live (first campaign live)&quot;,&quot;106 are here now and still active&quot;,&quot;Typical time to move on: 4.6 days&quot;]">
+                      <div class="cu-fill" style="width: 63.87096774193548%">
+                      </div>
+                    </div><span class="cu-reached num">297</span><span class="cu-stage-meta">79% of the previous stage · <span class="cu-stuck">67 accounts stuck, can be contacted</span> · Stuck after 12 days (from 44 sites)</span></button></li>
+                  <li><button type="button" class="cu-funnel-row" data-fk="stage-4" data-cu-stage="4" aria-pressed="false" aria-label="Stage 4, First value: 182 sites reached it. Show stuck sites at this stage."><span class="cu-stage-name"><strong>4. First value</strong><span>First real leads</span></span><div class="cu-track" data-tip="[&quot;182 sites&quot;,&quot;reached first value (first real leads)&quot;,&quot;63 are here now and still active&quot;]">
+                      <div class="cu-fill" style="width: 39.13978494623656%">
+                      </div>
+                    </div><span class="cu-reached num">182</span><span class="cu-stage-meta">61% of the previous stage · <span class="cu-stuck">17 accounts stuck, can be contacted</span> · Stuck after 30 days (default until there is data)</span></button></li>
+                  <li><button type="button" class="cu-funnel-row" data-fk="stage-5" data-cu-stage="5" aria-pressed="false" aria-label="Stage 5, Adopted: 114 sites reached it. Show stuck sites at this stage."><span class="cu-stage-name"><strong>5. Adopted</strong><span>Leads every week</span></span><div class="cu-track" data-tip="[&quot;114 sites&quot;,&quot;reached adopted (leads every week)&quot;,&quot;109 are here now and still active&quot;]">
+                      <div class="cu-fill" style="width: 24.516129032258064%">
+                      </div>
+                    </div><span class="cu-reached num">114</span><span class="cu-stage-meta">63% of the previous stage · 109 getting results every week</span></button></li>
+                </ul>
+              <!-- /region:funnel --></div></div>
+              <div hidden><div data-region="funnel-table"><!-- region:funnel-table -->
+                <div class="table-wrap">
+                  <table>
+                    <caption class="sr-only">Sites by stage</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col"><span class="th-inner"><span>Stage</span></span></th>
+                        <th scope="col" class="num"><span class="th-inner"><span>Sites reached</span></span></th>
+                        <th scope="col" class="num"><span class="th-inner"><span>Here now</span></span></th>
+                        <th scope="col" class="num"><span class="th-inner"><span>From previous</span></span></th>
+                        <th scope="col" class="num"><span class="th-inner"><span>Accounts stuck, contactable</span></span></th>
+                        <th scope="col" class="num"><span class="th-inner"><span>Stuck after</span></span></th>
+                        <th scope="col" class="num"><span class="th-inner"><span>Typical days</span></span></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">1. Activated: Activated</th>
+                        <td class="num">465</td>
+                        <td class="num">70</td>
+                        <td class="num"><span class="cell-empty">n/a</span></td>
+                        <td class="num">45</td>
+                        <td class="num">3 days (data)</td>
+                        <td class="num">1.2</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">2. Built: First campaign created</th>
+                        <td class="num">377</td>
+                        <td class="num">64</td>
+                        <td class="num">81%</td>
+                        <td class="num">39</td>
+                        <td class="num">8 days (data)</td>
+                        <td class="num">2.9</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">3. Live: First campaign live</th>
+                        <td class="num">297</td>
+                        <td class="num">106</td>
+                        <td class="num">79%</td>
+                        <td class="num">67</td>
+                        <td class="num">12 days (data)</td>
+                        <td class="num">4.6</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">4. First value: First real leads</th>
+                        <td class="num">182</td>
+                        <td class="num">63</td>
+                        <td class="num">61%</td>
+                        <td class="num">17</td>
+                        <td class="num">30 days (default)</td>
+                        <td class="num"><span class="cell-empty">n/a</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">5. Adopted: Leads every week</th>
+                        <td class="num">114</td>
+                        <td class="num">109</td>
+                        <td class="num">63%</td>
+                        <td class="num"><span class="cell-empty">n/a</span></td>
+                        <td class="num"><span class="cell-empty">n/a</span></td>
+                        <td class="num"><span class="cell-empty">n/a</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              <!-- /region:funnel-table --></div></div>
+            </div>
+          </div>
+        </section>
+
+        <div data-region="pilot"><!-- region:pilot -->
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Does outreach move people from Live to First value?</h2>
+                <p class="card-sub">Pre-registered. Randomized by account, 50/50, both groups measured from the moment of assignment.</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="cu-pilot-grid">
+                <div class="stack">
+                  <div class="cu-meter-row"><span>Contact</span><div class="cu-meter" role="img" aria-label="Contact: 14 of 250 accounts"><span style="width: 5.6000000000000005%"></span></div><span class="num">14 of 250</span></div>
+                  <div class="cu-meter-row"><span>Holdout</span><div class="cu-meter" role="img" aria-label="Holdout: 16 of 250 accounts"><span style="width: 6.4%"></span></div><span class="num">16 of 250</span></div>
+                  <div class="stack">
+                    <div class="callout is-quiet"><span class="callout-text">Too early to read. The result is read once both groups reach 250 accounts with 30 days of follow-up. At the current pace (4.8 accounts a week), that's about 99 weeks away, around Nov 19, 2028.</span></div>
+                    <p class="cu-warn-text">At this pace the pilot is too slow to be useful. Invite already-connected customers to 'Help me succeed', or widen who's eligible.</p>
+                  </div>
+                </div>
+                <div class="stack">
+                  <ol class="cu-steps">
+                    <li>Accounts stuck at Live enter today's list.</li>
+                    <li>The first time, each is randomly put in Contact or Holdout.</li>
+                    <li>Holdout accounts still get full help if they reach out. Only proactive outreach is withheld.</li>
+                    <li>Outcome: reached First value within 30 days of assignment, whether or not the contact happened.</li>
+                  </ol><details class="cu-early"><summary>Early numbers (don't decide on these)</summary><div class="table-wrap">
+                    <table>
+                      <caption class="sr-only">Early pilot numbers</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col"><span class="th-inner"><span>Group</span></span></th>
+                          <th scope="col" class="num"><span class="th-inner"><span>Assigned</span></span></th>
+                          <th scope="col" class="num"><span class="th-inner"><span>Followed 30 days</span></span></th>
+                          <th scope="col" class="num"><span class="th-inner"><span>Reached First value</span></span></th>
+                          <th scope="col" class="num"><span class="th-inner"><span>Rate</span></span></th>
+                          <th scope="col" class="num"><span class="th-inner"><span>Actually contacted</span></span></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <th scope="row">Contact</th>
+                          <td class="num">14</td>
+                          <td class="num">8</td>
+                          <td class="num">5</td>
+                          <td class="num">63%</td>
+                          <td class="num">8</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">Holdout</th>
+                          <td class="num">16</td>
+                          <td class="num">3</td>
+                          <td class="num">0</td>
+                          <td class="num">0%</td>
+                          <td class="num"><span class="cell-empty">n/a</span></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p class="muted">With groups this small the gap is mostly noise. Reading it now is how pilots produce confident wrong answers.</p></details></div>
+              </div>
+            </div>
+          </section>
+        <!-- /region:pilot --></div>
+
+        <section class="card" id="worklist" aria-labelledby="worklist-title">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title" id="worklist-title">Which sites need a person?</h2>
+              <p class="card-sub" data-region="wl-sub"><!-- region:wl-sub -->The accounts most likely to respond today, one row per account. Accounts at the pilot stage are randomly assigned the first time they appear here.<!-- /region:wl-sub --></p>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn" data-fk="export-list">Export list</button>
+            </div>
+          </div>
+          <div data-region="tabs"><!-- region:tabs --><div class="tabs" role="tablist" aria-label="Worklist view"><button type="button" role="tab" class="tab" id="wl-today" data-fk="wl-today" data-value="today" aria-selected="true" aria-controls="wl-panel-today" tabindex="0">Today's focus (15)</button><button type="button" role="tab" class="tab" id="wl-stuck" data-fk="wl-stuck" data-value="stuck" aria-selected="false" aria-controls="wl-panel-stuck" tabindex="-1">All stuck</button><button type="button" role="tab" class="tab" id="wl-all" data-fk="wl-all" data-value="all" aria-selected="false" aria-controls="wl-panel-all" tabindex="-1">All opted-in sites</button></div><!-- /region:tabs --></div>
+          <div class="tab-panel" role="tabpanel" id="wl-panel-today" aria-labelledby="wl-today" tabindex="-1">
+            <div class="filter-bar" role="group" aria-label="Filters">
+              <label class="field" data-region="stage"><!-- region:stage --><span>Stage</span><select data-fk="wl-stage" data-param="stage"><option value="" selected="">Any stage</option><option value="1">1. Activated: Activated</option><option value="2">2. Built: First campaign created</option><option value="3">3. Live: First campaign live</option><option value="4">4. First value: First real leads</option><option value="5">5. Adopted: Leads every week</option></select><!-- /region:stage --></label>
+              <label class="field">
+                <span>Health</span>
+                <select data-fk="wl-health" data-param="health">
+                  <option value="" selected>Any health</option>
+                  <option value="active">Active</option>
+                  <option value="slipping">Slipping</option>
+                  <option value="quiet">Gone quiet</option>
+                  <option value="deactivated">Deactivated</option>
+                  <option value="uninstalled">Uninstalled</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Sort</span>
+                <select data-fk="wl-sort" data-param="sort">
+                  <option value="" selected>Priority</option>
+                  <option value="recent">Recently active</option>
+                </select>
+              </label>
+              <label class="field grow">
+                <span>Search</span>
+                <input type="search" id="cu-search" data-fk="wl-search" autocomplete="off" placeholder="Site, URL, name or email  ( / )" value="">
+              </label>
+              <button type="button" class="btn" data-fk="wl-clear" hidden>Clear filters</button>
+            </div>
+            <div data-region="wl-body"><!-- region:wl-body -->
+              <div class="table-wrap has-click cu-worklist">
+                <table>
+                  <caption class="sr-only">Worklist</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col"><span class="th-inner"><span>Priority</span></span></th>
+                      <th scope="col"><span class="th-inner"><span>Site</span></span></th>
+                      <th scope="col"><span class="th-inner"><span>Stage</span></span></th>
+                      <th scope="col"><span class="th-inner"><span>Time in stage</span></span></th>
+                      <th scope="col"><span class="th-inner"><span>Health</span></span></th>
+                      <th scope="col"><span class="th-inner"><span>Setup</span></span></th>
+                      <th scope="col"><span class="th-inner"><span>Pilot</span></span></th>
+                      <th scope="col"><span class="th-inner"><span>Next step</span></span></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="is-click" tabindex="0" aria-label="Brennan Garden Supply, stage 3 First campaign live. Open details." data-install="e3dbe741-9c01-422e-4f72-740b96f8e952">
+                      <td>
+                        <div><span class="cu-score num">95</span><div class="cu-reasons"><span class="chip">2× the usual time</span><span class="chip">Admin active today</span><span class="chip">Uses 2 Thrive products</span><span class="chip">Pilot transition</span></div>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="cu-site"><strong>Brennan Garden Supply</strong><div class="muted" title="https://brennangardensupply74.example">brennangardensupply74.example</div>
+                          <div class="muted" title="lena@brennangardensupply74.example">Lena Kaur · lena@brennangardensupply74.example</div>
+                        </div>
+                      </td>
+                      <td><span class="cu-stage"><span class="cu-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>3. First campaign live</span></td>
+                      <td>
+                        <div>
+                          <div class="nowrap">24 days</div>
+                          <div class="cu-overdue is-stuck">2× the usual</div>
+                        </div>
+                      </td>
+                      <td><span class="status status-good"><span class="status-icon" aria-hidden="true">✓</span>Active</span></td>
+                      <td>
+                        <div class="cu-env">PHP 8.3<span>WP 7.1</span></div>
+                      </td>
+                      <td><span class="badge">Contact</span></td>
+                      <td>
+                        <div>
+                          <div>Connect an email service</div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr class="is-click is-holdout" tabindex="0" aria-label="Blue Kitchen, stage 3 First campaign live. Open details." data-install="50d4ecfe-2594-4aee-4fbb-d2debea84422">
+                      <td>
+                        <div><span class="cu-score num">91</span><div class="cu-reasons"><span class="chip">3.3× the usual time</span><span class="chip">Admin active 6d ago</span><span class="chip">Agency, 11 sites</span><span class="chip">Pilot transition</span></div>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="cu-site"><strong>Blue Kitchen</strong><div class="muted" title="https://bluekitchen4.example">bluekitchen4.example</div>
+                          <div class="muted" title="lena@bravegrowth.example">Lena Mbeki · lena@bravegrowth.example</div>
+                          <div class="muted">+2 more stuck sites on this account</div>
+                        </div>
+                      </td>
+                      <td><span class="cu-stage"><span class="cu-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>3. First campaign live</span></td>
+                      <td>
+                        <div>
+                          <div class="nowrap">39 days</div>
+                          <div class="cu-overdue is-stuck">3.3× the usual</div>
+                        </div>
+                      </td>
+                      <td><span class="status status-good"><span class="status-icon" aria-hidden="true">✓</span>Active</span></td>
+                      <td>
+                        <div class="cu-env">PHP 8.4<span>WP 6.8</span></div>
+                      </td>
+                      <td><span class="badge">Holdout: don't contact</span></td>
+                      <td>
+                        <div>
+                          <div>Turn views into leads</div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr class="is-click" tabindex="0" aria-label="Patel Bike Shop, stage 3 First campaign live. Open details." data-install="c14f345b-553e-474d-43ac-d0b78754bafa">
+                      <td>
+                        <div><span class="cu-score num">91</span><div class="cu-reasons"><span class="chip">1.9× the usual time</span><span class="chip">Admin active 7d ago</span><span class="chip">Uses 3 Thrive products</span><span class="chip">Pilot transition</span></div>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="cu-site"><strong>Patel Bike Shop</strong><div class="muted" title="https://patelbikeshop39.example">patelbikeshop39.example</div>
+                          <div class="muted" title="liam@secondgardensupply28.example">Liam Walsh · liam@secondgardensupply28.example</div>
+                        </div>
+                      </td>
+                      <td><span class="cu-stage"><span class="cu-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>3. First campaign live</span></td>
+                      <td>
+                        <div>
+                          <div class="nowrap">23 days</div>
+                          <div class="cu-overdue is-stuck">1.9× the usual</div>
+                        </div>
+                      </td>
+                      <td><span class="status status-good"><span class="status-icon" aria-hidden="true">✓</span>Active</span></td>
+                      <td>
+                        <div class="cu-env"><span class="status status-warning"><span class="status-icon" aria-hidden="true">!</span>PHP 8.1</span><span>WP 7.1</span></div>
+                      </td>
+                      <td><span class="badge">Contact</span></td>
+                      <td>
+                        <div>
+                          <div>Turn views into leads</div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr class="is-click is-holdout" tabindex="0" aria-label="Olsen Yoga Studio, stage 3 First campaign live. Open details." data-install="9e14226c-5592-4cbc-9480-cc6e4e21e2c7">
+                      <td>
+                        <div><span class="cu-score num">90</span><div class="cu-reasons"><span class="chip">2.8× the usual time</span><span class="chip">Admin active 7d ago</span><span class="chip">Uses 3 Thrive products</span><span class="chip">Pilot transition</span></div>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="cu-site"><strong>Olsen Yoga Studio</strong><div class="muted" title="https://olsenyogastudio93.example">olsenyogastudio93.example</div>
+                          <div class="muted" title="zain@yilmazkitchen3.example">Zain Hughes · zain@yilmazkitchen3.example</div>
+                          <div class="muted">+1 more stuck site on this account</div>
+                        </div>
+                      </td>
+                      <td><span class="cu-stage"><span class="cu-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>3. First campaign live</span></td>
+                      <td>
+                        <div>
+                          <div class="nowrap">34 days</div>
+                          <div class="cu-overdue is-stuck">2.8× the usual</div>
+                        </div>
+                      </td>
+                      <td><span class="status status-good"><span class="status-icon" aria-hidden="true">✓</span>Active</span></td>
+                      <td>
+                        <div class="cu-env">PHP 8.3<span>WP 6.9</span></div>
+                      </td>
+                      <td><span class="badge">Holdout: don't contact</span></td>
+                      <td>
+                        <div>
+                          <div>Turn views into leads</div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr class="is-click is-holdout" tabindex="0" aria-label="Wild Skin Studio, stage 3 First campaign live. Open details." data-install="4eaf3907-85d6-4c2e-fedc-e58692098829">
+                      <td>
+                        <div><span class="cu-score num">90</span><div class="cu-reasons"><span class="chip">2.8× the usual time</span><span class="chip">Admin active 7d ago</span><span class="chip">Uses 2 Thrive products</span><span class="chip">Pilot transition</span></div>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="cu-site"><strong>Wild Skin Studio</strong><div class="muted" title="https://wildskinstudio54.example">wildskinstudio54.example</div>
+                          <div class="muted" title="xavier@nguyennutrition26.example">Xavier Ferreira · xavier@nguyennutrition26.example</div>
+                          <div class="muted">+1 more stuck site on this account</div>
+                        </div>
+                      </td>
+                      <td><span class="cu-stage"><span class="cu-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>3. First campaign live</span></td>
+                      <td>
+                        <div>
+                          <div class="nowrap" title="At least this long. Counted from when they opted in, because earlier dates are not used for timing.">34+ days</div>
+                          <div class="cu-overdue is-stuck">2.8× the usual</div>
+                        </div>
+                      </td>
+                      <td><span class="status status-good"><span class="status-icon" aria-hidden="true">✓</span>Active</span></td>
+                      <td>
+                        <div class="cu-env">PHP 8.4<span>WP 7.1</span></div>
+                      </td>
+                      <td><span class="badge">Holdout: don't contact</span></td>
+                      <td>
+                        <div>
+                          <div>Connect an email service</div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr class="is-click" tabindex="0" aria-label="Duarte Career Coach, stage 3 First campaign live. Open details." data-install="88836fe0-3c30-4d1f-f551-e1a866cf221f">
+                      <td>
+                        <div><span class="cu-score num">89</span><div class="cu-reasons"><span class="chip">2.9× the usual time</span><span class="chip">Admin active 7d ago</span><span class="chip">Uses 2 Thrive products</span><span class="chip">Pilot transition</span></div>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="cu-site"><strong>Duarte Career Coach</strong><div class="muted" title="https://duartecareercoach96.example">duartecareercoach96.example</div>
+                          <div class="muted" title="ines@littlecareercoach56.example">Ines Novak · ines@littlecareercoach56.example</div>
+                          <div class="muted">+1 more stuck site on this account</div>
+                        </div>
+                      </td>
+                      <td><span class="cu-stage"><span class="cu-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>3. First campaign live</span></td>
+                      <td>
+                        <div>
+                          <div class="nowrap" title="At least this long. Counted from when they opted in, because earlier dates are not used for timing.">35+ days</div>
+                          <div class="cu-overdue is-stuck">2.9× the usual</div>
+                        </div>
+                      </td>
+                      <td><span class="status status-good"><span class="status-icon" aria-hidden="true">✓</span>Active</span></td>
+                      <td>
+                        <div class="cu-env">PHP 8.3<span>WP 6.7</span></div>
+                      </td>
+                      <td><span class="badge">Contact</span></td>
+                      <td>
+                        <div>
+                          <div>Turn views into leads</div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr class="is-click" tabindex="0" aria-label="Maple Nutrition, stage 4 First real leads. Open details." data-install="b77aff7e-db42-42d2-69f4-a62af37709a0">
+                      <td>
+                        <div><span class="cu-score num">89</span><div class="cu-reasons"><span class="chip">2.1× the usual time</span><span class="chip">Admin active 7d ago</span><span class="chip">Agency, 7 sites</span></div>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="cu-site"><strong>Maple Nutrition</strong><div class="muted" title="https://maplenutrition50.example">maplenutrition50.example</div>
+                          <div class="muted" title="lena@littlestudio.example">Lena Mensah · lena@littlestudio.example</div>
+                          <div class="muted">+1 more stuck site on this account</div>
+                        </div>
+                      </td>
+                      <td><span class="cu-stage"><span class="cu-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>4. First real leads</span></td>
+                      <td>
+                        <div>
+                          <div class="nowrap">62 days</div>
+                          <div class="cu-overdue is-stuck">2.1× the usual</div>
+                        </div>
+                      </td>
+                      <td><span class="status status-good"><span class="status-icon" aria-hidden="true">✓</span>Active</span></td>
+                      <td>
+                        <div class="cu-env">PHP 8.2<span>WP 6.8</span></div>
+                      </td>
+                      <td><span class="cell-empty">n/a</span></td>
+                      <td>
+                        <div>
+                          <div>Help them make it a habit</div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr class="is-click is-holdout" tabindex="0" aria-label="North Kitchen, stage 3 First campaign live. Open details." data-install="3f1a3f2e-08ba-4352-9830-a25f0d6e070f">
+                      <td>
+                        <div><span class="cu-score num">88</span><div class="cu-reasons"><span class="chip">3.1× the usual time</span><span class="chip">Admin active 3d ago</span><span class="chip">Uses 3 Thrive products</span><span class="chip">Pilot transition</span></div>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="cu-site"><strong>North Kitchen</strong><div class="muted" title="https://northkitchen98.example">northkitchen98.example</div>
+                          <div class="muted" title="noor@northkitchen98.example">Noor Patel · noor@northkitchen98.example</div>
+                        </div>
+                      </td>
+                      <td><span class="cu-stage"><span class="cu-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>3. First campaign live</span></td>
+                      <td>
+                        <div>
+                          <div class="nowrap" title="At least this long. Counted from when they opted in, because earlier dates are not used for timing.">37+ days</div>
+                          <div class="cu-overdue is-stuck">3.1× the usual</div>
+                        </div>
+                      </td>
+                      <td><span class="status status-good"><span class="status-icon" aria-hidden="true">✓</span>Active</span></td>
+                      <td>
+                        <div class="cu-env">PHP 8.5<span>WP 6.8</span></div>
+                      </td>
+                      <td><span class="badge">Holdout: don't contact</span></td>
+                      <td>
+                        <div>
+                          <div>Turn views into leads</div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr class="is-click" tabindex="0" aria-label="Lindqvist Music School, stage 3 First campaign live. Open details." data-install="6c20c633-9b55-4f95-3d43-9ff2aa01dc60">
+                      <td>
+                        <div><span class="cu-score num">88</span><div class="cu-reasons"><span class="chip">3.8× the usual time</span><span class="chip">Admin active 5d ago</span><span class="chip">Agency, 6 sites</span><span class="chip">Pilot transition</span></div>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="cu-site"><strong>Lindqvist Music School</strong><div class="muted" title="https://lindqvistmusicschool95.example">lindqvistmusicschool95.example</div>
+                          <div class="muted" title="kofi@northdigital.example">Kofi Okafor · kofi@northdigital.example</div>
+                          <div class="muted">+1 more stuck site on this account</div>
+                        </div>
+                      </td>
+                      <td><span class="cu-stage"><span class="cu-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>3. First campaign live</span></td>
+                      <td>
+                        <div>
+                          <div class="nowrap" title="At least this long. Counted from when they opted in, because earlier dates are not used for timing.">46+ days</div>
+                          <div class="cu-overdue is-stuck">3.8× the usual</div>
+                        </div>
+                      </td>
+                      <td><span class="status status-good"><span class="status-icon" aria-hidden="true">✓</span>Active</span></td>
+                      <td>
+                        <div class="cu-env">PHP 8.2<span>WP 7.0</span></div>
+                      </td>
+                      <td><span class="badge">Contact</span></td>
+                      <td>
+                        <div>
+                          <div>Connect an email service</div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr class="is-click is-holdout" tabindex="0" aria-label="Simple Podcast, stage 3 First campaign live. Open details." data-install="575990b8-b7e0-408a-d0dd-24ec4043f28c">
+                      <td>
+                        <div><span class="cu-score num">86</span><div class="cu-reasons"><span class="chip">1.8× the usual time</span><span class="chip">Admin active yesterday</span><span class="chip">Uses 3 Thrive products</span><span class="chip">Pilot transition</span></div>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="cu-site"><strong>Simple Podcast</strong><div class="muted" title="https://simplepodcast64.example">simplepodcast64.example</div>
+                          <div class="muted" title="gabe@simplepodcast64.example">Gabe Mensah · gabe@simplepodcast64.example</div>
+                        </div>
+                      </td>
+                      <td><span class="cu-stage"><span class="cu-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>3. First campaign live</span></td>
+                      <td>
+                        <div>
+                          <div class="nowrap" title="At least this long. Counted from when they opted in, because earlier dates are not used for timing.">22+ days</div>
+                          <div class="cu-overdue is-stuck">1.8× the usual</div>
+                        </div>
+                      </td>
+                      <td><span class="status status-good"><span class="status-icon" aria-hidden="true">✓</span>Active</span></td>
+                      <td>
+                        <div class="cu-env">PHP 8.2<span>WP 7.1</span></div>
+                      </td>
+                      <td><span class="badge">Holdout: don't contact</span></td>
+                      <td>
+                        <div>
+                          <div>Turn views into leads</div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr class="is-click" tabindex="0" aria-label="Hidden Wellness, stage 2 First campaign created. Open details." data-install="ac840c28-3887-4239-cb9a-33c8355f56d8">
+                      <td>
+                        <div><span class="cu-score num">86</span><div class="cu-reasons"><span class="chip">2.6× the usual time</span><span class="chip">Admin active 4d ago</span><span class="chip">Agency, 10 sites</span></div>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="cu-site"><strong>Hidden Wellness</strong><div class="muted" title="https://hiddenwellness73.example">hiddenwellness73.example</div>
+                          <div class="muted" title="elena@northweb.example">Elena Walsh · elena@northweb.example</div>
+                          <div class="muted">+3 more stuck sites on this account</div>
+                        </div>
+                      </td>
+                      <td><span class="cu-stage"><span class="cu-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>2. First campaign created</span></td>
+                      <td>
+                        <div>
+                          <div class="nowrap">21 days</div>
+                          <div class="cu-overdue is-stuck">2.6× the usual</div>
+                        </div>
+                      </td>
+                      <td><span class="status status-good"><span class="status-icon" aria-hidden="true">✓</span>Active</span></td>
+                      <td>
+                        <div class="cu-env">PHP 8.2<span>WP 6.9</span></div>
+                      </td>
+                      <td><span class="cell-empty">n/a</span></td>
+                      <td>
+                        <div>
+                          <div>Get the campaign in front of real visitors</div>
+                          <div class="muted">Last contact 7d ago</div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr class="is-click is-holdout" tabindex="0" aria-label="North Law Office, stage 3 First campaign live. Open details." data-install="893407a3-56f6-49a0-4478-07480aee5f61">
+                      <td>
+                        <div><span class="cu-score num">86</span><div class="cu-reasons"><span class="chip">3.3× the usual time</span><span class="chip">Admin active 6d ago</span><span class="chip">Uses 2 Thrive products</span><span class="chip">Pilot transition</span></div>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="cu-site"><strong>North Law Office</strong><div class="muted" title="https://northlawoffice50.example">northlawoffice50.example</div>
+                          <div class="muted" title="yuki@northlawoffice50.example">Yuki Lopez · yuki@northlawoffice50.example</div>
+                        </div>
+                      </td>
+                      <td><span class="cu-stage"><span class="cu-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>3. First campaign live</span></td>
+                      <td>
+                        <div>
+                          <div class="nowrap">39 days</div>
+                          <div class="cu-overdue is-stuck">3.3× the usual</div>
+                        </div>
+                      </td>
+                      <td><span class="status status-good"><span class="status-icon" aria-hidden="true">✓</span>Active</span></td>
+                      <td>
+                        <div class="cu-env"><span class="status status-warning"><span class="status-icon" aria-hidden="true">!</span>PHP 8.1</span><span>WP 7.1</span></div>
+                      </td>
+                      <td><span class="badge">Holdout: don't contact</span></td>
+                      <td>
+                        <div>
+                          <div>Connect an email service</div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr class="is-click" tabindex="0" aria-label="Costa Music School, stage 3 First campaign live. Open details." data-install="4e7d323e-7821-4cc5-4b68-a14acacfd9e4">
+                      <td>
+                        <div><span class="cu-score num">86</span><div class="cu-reasons"><span class="chip">3.4× the usual time</span><span class="chip">Admin active 7d ago</span><span class="chip">Uses 2 Thrive products</span><span class="chip">Pilot transition</span></div>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="cu-site"><strong>Costa Music School</strong><div class="muted" title="https://costamusicschool15.example">costamusicschool15.example</div>
+                          <div class="muted" title="wren@costamusicschool15.example">Wren Walsh · wren@costamusicschool15.example</div>
+                        </div>
+                      </td>
+                      <td><span class="cu-stage"><span class="cu-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>3. First campaign live</span></td>
+                      <td>
+                        <div>
+                          <div class="nowrap">41 days</div>
+                          <div class="cu-overdue is-stuck">3.4× the usual</div>
+                        </div>
+                      </td>
+                      <td><span class="status status-good"><span class="status-icon" aria-hidden="true">✓</span>Active</span></td>
+                      <td>
+                        <div class="cu-env">PHP 8.3<span>WP 6.7</span></div>
+                      </td>
+                      <td><span class="badge">Contact</span></td>
+                      <td>
+                        <div>
+                          <div>Connect an email service</div>
+                          <div class="muted">Last contact 4w ago</div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr class="is-click" tabindex="0" aria-label="Bright Pet Care, stage 2 First campaign created. Open details." data-install="3066d239-027c-43cb-13d3-bb40f95d28e8">
+                      <td>
+                        <div><span class="cu-score num">83</span><div class="cu-reasons"><span class="chip">2.3× the usual time</span><span class="chip">Admin active 3d ago</span><span class="chip">Uses 3 Thrive products</span></div>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="cu-site"><strong>Bright Pet Care</strong><div class="muted" title="https://brightpetcare70.example">brightpetcare70.example</div>
+                          <div class="muted" title="carmen@brightpetcare70.example">Carmen Mensah · carmen@brightpetcare70.example</div>
+                        </div>
+                      </td>
+                      <td><span class="cu-stage"><span class="cu-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>2. First campaign created</span></td>
+                      <td>
+                        <div>
+                          <div class="nowrap">18 days</div>
+                          <div class="cu-overdue is-stuck">2.3× the usual</div>
+                        </div>
+                      </td>
+                      <td><span class="status status-good"><span class="status-icon" aria-hidden="true">✓</span>Active</span></td>
+                      <td>
+                        <div class="cu-env">PHP 8.3<span>WP 7.1</span></div>
+                      </td>
+                      <td><span class="cell-empty">n/a</span></td>
+                      <td>
+                        <div>
+                          <div>Get the campaign in front of real visitors</div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr class="is-click" tabindex="0" aria-label="Rooted Skin Studio, stage 3 First campaign live. Open details." data-install="cb5cdf45-96c4-40a4-417f-390114e33b6c">
+                      <td>
+                        <div><span class="cu-score num">82</span><div class="cu-reasons"><span class="chip">4× the usual time</span><span class="chip">Admin active today</span><span class="chip">Uses 2 Thrive products</span><span class="chip">Pilot transition</span></div>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="cu-site"><strong>Rooted Skin Studio</strong><div class="muted" title="https://rootedskinstudio43.example">rootedskinstudio43.example</div>
+                          <div class="muted" title="chidi@maplepetcare85.example">Chidi Lindqvist · chidi@maplepetcare85.example</div>
+                        </div>
+                      </td>
+                      <td><span class="cu-stage"><span class="cu-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>3. First campaign live</span></td>
+                      <td>
+                        <div>
+                          <div class="nowrap">48 days</div>
+                          <div class="cu-overdue is-stuck">4× the usual</div>
+                        </div>
+                      </td>
+                      <td><span class="status status-good"><span class="status-icon" aria-hidden="true">✓</span>Active</span></td>
+                      <td>
+                        <div class="cu-env">PHP 8.4<span>WP 6.9</span></div>
+                      </td>
+                      <td><span class="badge">Contact</span></td>
+                      <td>
+                        <div>
+                          <div>Turn views into leads</div>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            <!-- /region:wl-body --></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="nav-scrim" id="nav-scrim" hidden></div>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-inner" id="drawer-body"></div>
+  </aside>
+
+  <div class="modal" id="access-log" role="dialog" aria-modal="true" aria-labelledby="access-log-title" hidden>
+    <div class="modal-card">
+      <div class="card-head">
+        <h2 class="card-title" id="access-log-title">Access log</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Close">&times;</button>
+      </div>
+      <p class="muted">Who looked at or exported personal data, newest first.</p>
+      <div class="table-wrap" id="access-log-body"></div>
+    </div>
+  </div>
+
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="assets/static-api.js"></script>
+  <script src="assets/glossary.js"></script>
+  <script src="assets/screens.js"></script>
+  <script src="assets/pages/customers.js"></script>
+</body>
+</html>

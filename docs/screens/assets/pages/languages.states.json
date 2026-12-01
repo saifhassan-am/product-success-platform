@@ -1,0 +1,7 @@
+[
+  { "name": "All products, default", "ref": "_reference/index.html#/insights/languages?product=all", "screen": "languages.html?product=all" },
+  { "name": "Thrive Leads", "ref": "_reference/index.html#/insights/languages?product=tl", "screen": "languages.html?product=tl" },
+  { "name": "Thrive Apprentice", "ref": "_reference/index.html#/insights/languages?product=ta", "screen": "languages.html?product=ta" },
+  { "name": "Sorted by language, A to Z", "ref": "_reference/index.html#/insights/languages?product=all&sort=label&dir=asc", "screen": "languages.html?product=all&sort=label&dir=asc" },
+  { "name": "Thrive Leads, sorted by strings translated", "ref": "_reference/index.html#/insights/languages?product=tl&sort=strings&dir=desc", "screen": "languages.html?product=tl&sort=strings&dir=desc" }
+]

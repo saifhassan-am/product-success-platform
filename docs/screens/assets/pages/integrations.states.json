@@ -1,0 +1,13 @@
+[
+  { "name": "Thrive Leads, default (12 months)", "ref": "_reference/index.html#/insights/integrations?product=tl", "screen": "integrations.html?product=tl" },
+  { "name": "Thrive Leads, last 4 weeks", "ref": "_reference/index.html#/insights/integrations?product=tl&period=4", "screen": "integrations.html?product=tl&period=4" },
+  { "name": "Thrive Leads, last 12 weeks", "ref": "_reference/index.html#/insights/integrations?product=tl&period=12", "screen": "integrations.html?product=tl&period=12" },
+  { "name": "Thrive Leads, last 26 weeks", "ref": "_reference/index.html#/insights/integrations?product=tl&period=26", "screen": "integrations.html?product=tl&period=26" },
+  { "name": "Thrive Leads, last 12 months (explicit)", "ref": "_reference/index.html#/insights/integrations?product=tl&period=52", "screen": "integrations.html?product=tl&period=52" },
+  { "name": "Thrive Leads, one segment (volume hidden)", "ref": "_reference/index.html#/insights/integrations?product=tl&segment=release%3A11.5", "screen": "integrations.html?product=tl&segment=release%3A11.5" },
+  { "name": "Thrive Leads, sorted by share of volume", "ref": "_reference/index.html#/insights/integrations?product=tl&sort=volume&dir=desc", "screen": "integrations.html?product=tl&sort=volume&dir=desc" },
+  { "name": "Thrive Leads, sorted by share of volume, lowest first", "ref": "_reference/index.html#/insights/integrations?product=tl&sort=volume&dir=asc", "screen": "integrations.html?product=tl&sort=volume&dir=asc" },
+  { "name": "Thrive Leads, sorted by service name", "ref": "_reference/index.html#/insights/integrations?product=tl&sort=name&dir=asc", "screen": "integrations.html?product=tl&sort=name&dir=asc" },
+  { "name": "Thrive Apprentice (no volume)", "ref": "_reference/index.html#/insights/integrations?product=ta", "screen": "integrations.html?product=ta" },
+  { "name": "Quiz Builder", "ref": "_reference/index.html#/insights/integrations?product=tqb", "screen": "integrations.html?product=tqb" }
+]

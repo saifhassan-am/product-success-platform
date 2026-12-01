@@ -29,6 +29,10 @@ final class StageEngine
                 self::setLifecycle($installId, $product, 'deactivated', $occurred);
                 break;
 
+            case 'deactivation_answer':
+                // Shown on the site's timeline only; it never changes stage or health.
+                return;
+
             case 'plugin_uninstalled':
                 self::setLifecycle($installId, $product, 'uninstalled', $occurred);
                 break;
@@ -47,6 +51,9 @@ final class StageEngine
             case 'backfill':
                 // Only a running product can report its state, so it is active.
                 self::setLifecycle($installId, $product, 'active', $occurred);
+                if (!empty($props['version'])) {
+                    Db::run('UPDATE site_products SET plugin_version = COALESCE(plugin_version, ?) WHERE install_id = ? AND product = ?', [(string) $props['version'], $installId, $product]);
+                }
                 foreach ((array) ($props['milestones'] ?? []) as $milestone => $date) {
                     $at = Time::ts(is_string($date) ? $date : null);
                     self::milestone($installId, $product, (string) $milestone, $at ?? $occurred, $received, 'backfill', false);
@@ -69,6 +76,23 @@ final class StageEngine
         self::recompute($installId, $product);
     }
 
+    /**
+     * Keeps only catalog features, as counts and yes/no. Unknown keys are dropped
+     * here rather than rejected, so an older server never breaks a newer plugin.
+     */
+    private static function cleanFeatures(string $product, array $features): array
+    {
+        $catalog = Products::features($product);
+        $out = [];
+        foreach ($features as $key => $f) {
+            if (!isset($catalog[$key]) || !is_array($f)) {
+                continue;
+            }
+            $out[$key] = ['count' => min(10000, max(0, (int) ($f['count'] ?? 0))), 'in_use' => !empty($f['in_use'])];
+        }
+        return $out;
+    }
+
     private static function heartbeat(string $installId, string $product, int $occurred, int $received, array $props): void
     {
         $row = Db::one('SELECT value_weeks, last_heartbeat_at FROM site_products WHERE install_id = ? AND product = ?', [$installId, $product]);
@@ -86,6 +110,17 @@ final class StageEngine
             'UPDATE site_products SET last_heartbeat_at = :hb, value_weeks = :w, metrics = :m WHERE install_id = :i AND product = :p',
             [':hb' => Time::iso($lastHeartbeat), ':w' => json_encode($weeks), ':m' => json_encode((object) ($props['metrics'] ?? [])), ':i' => $installId, ':p' => $product]
         );
+        // Feature and integration snapshots: the latest heartbeat wins, like the profile.
+        if (isset($props['features']) && is_array($props['features'])) {
+            Db::run('UPDATE site_products SET features = ? WHERE install_id = ? AND product = ?', [json_encode((object) self::cleanFeatures($product, $props['features'])), $installId, $product]);
+        }
+        if (array_key_exists('auto_updates', $props)) {
+            Db::run('UPDATE site_products SET auto_updates = ? WHERE install_id = ? AND product = ?', [$props['auto_updates'] ? 1 : 0, $installId, $product]);
+        }
+        if (isset($props['integrations']) && is_array($props['integrations'])) {
+            $names = fn($list) => array_values(array_unique(array_filter(array_map('strval', (array) $list), fn($n) => preg_match('/^[a-z0-9_-]{1,40}$/', $n))));
+            Db::run('UPDATE site_products SET integrations = ? WHERE install_id = ? AND product = ?', [json_encode(['connected' => $names($props['integrations']['connected'] ?? []), 'used' => $names($props['integrations']['used'] ?? [])]), $installId, $product]);
+        }
         // Decided in PHP: SQLite compares a bound '0' as text, which is always "greater" than 0.
         if ($value > 0) {
             Db::run(

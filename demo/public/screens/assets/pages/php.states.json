@@ -1,0 +1,12 @@
+[
+  {"name": "All products, Versions (default)", "ref": "_reference/index.html#/insights/php?product=all", "screen": "php.html?product=all"},
+  {"name": "All products, What if", "ref": "_reference/index.html#/insights/php?product=all&tab=whatif", "screen": "php.html?product=all&tab=whatif"},
+  {"name": "All products, By product", "ref": "_reference/index.html#/insights/php?product=all&tab=byproduct", "screen": "php.html?product=all&tab=byproduct"},
+  {"name": "Thrive Leads, Versions", "ref": "_reference/index.html#/insights/php?product=tl", "screen": "php.html?product=tl"},
+  {"name": "Thrive Leads, What if", "ref": "_reference/index.html#/insights/php?product=tl&tab=whatif", "screen": "php.html?product=tl&tab=whatif"},
+  {"name": "Thrive Leads, What if, PHP 8.1 and WordPress 6.5", "ref": "_reference/index.html#/insights/php?product=tl&tab=whatif&minphp=8.1&minwp=6.5", "screen": "php.html?product=tl&tab=whatif&minphp=8.1&minwp=6.5"},
+  {"name": "All products, What if, PHP 8.3 and WordPress 6.9", "ref": "_reference/index.html#/insights/php?product=all&tab=whatif&minphp=8.3&minwp=6.9", "screen": "php.html?product=all&tab=whatif&minphp=8.3&minwp=6.9"},
+  {"name": "Thrive Apprentice, Versions", "ref": "_reference/index.html#/insights/php?product=ta", "screen": "php.html?product=ta"},
+  {"name": "Thrive Leads, segment On 11.5", "ref": "_reference/index.html#/insights/php?product=tl&segment=release%3A11.5", "screen": "php.html?product=tl&segment=release%3A11.5"},
+  {"name": "Thrive Leads, By product", "ref": "_reference/index.html#/insights/php?product=tl&tab=byproduct", "screen": "php.html?product=tl&tab=byproduct"}
+]

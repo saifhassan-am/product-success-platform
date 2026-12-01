@@ -1,0 +1,7 @@
+[
+  { "name": "Default", "ref": "_reference/index.html#/insights", "screen": "overview.html" },
+  { "name": "Features: Thrive Apprentice", "ref": "_reference/index.html#/insights?features_product=ta", "screen": "overview.html?features_product=ta" },
+  { "name": "Features: Quiz Builder", "ref": "_reference/index.html#/insights?features_product=tqb", "screen": "overview.html?features_product=tqb" },
+  { "name": "Integrations: Thrive Apprentice", "ref": "_reference/index.html#/insights?integrations_product=ta", "screen": "overview.html?integrations_product=ta" },
+  { "name": "Integrations: Quiz Builder", "ref": "_reference/index.html#/insights?integrations_product=tqb", "screen": "overview.html?integrations_product=tqb" }
+]

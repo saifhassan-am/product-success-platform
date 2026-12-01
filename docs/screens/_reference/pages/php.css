@@ -1,0 +1,15 @@
+/* Shared by the PHP and WordPress pages. */
+.whatif-controls { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 20px; }
+.whatif-result { padding: 16px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 12px; }
+.whatif-result p { margin: 0 0 8px; }
+.whatif-result p:last-child { margin-bottom: 0; }
+.whatif-big { font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.whatif-big.is-hidden { font-size: 16px; color: var(--text-2); font-weight: 500; }
+.topic-note { margin: 0 0 16px; }
+.topic-multiples { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+/* Small multiples: label and value on one line, the bar full width underneath. */
+.topic-multiples .bar-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name value" "track track"; padding: 8px; }
+.topic-multiples .bar-name { grid-area: name; }
+.topic-multiples .bar-value { grid-area: value; }
+.topic-multiples .bar-track { grid-area: track; }
+.topic-multiples .bar-value small { display: inline; margin-left: 6px; }

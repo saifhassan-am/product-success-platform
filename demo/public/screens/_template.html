@@ -1,0 +1,116 @@
+<!doctype html>
+<!--
+  TEMPLATE for a screen. Copy this file to <name>.html and fill in the marked parts.
+  Everything outside "PAGE CONTENT" is the shell and is the same on every screen. Do not change it,
+  except the title and which nav link has aria-current="page".
+
+  The pieces of a screen, top to bottom:
+    1. <title>               "<Page name> · Product Success"
+    2. CSS                   tokens, base, components (always, in this order), then the page's own file
+    3. nav                   the link of this page gets aria-current="page"
+    4. PAGE CONTENT          the markup of the default screen, written by hand, inside <div class="page">
+    5. scripts               static-api, glossary, screens, then the page's own script
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page name · Product Success</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <link rel="stylesheet" href="assets/pages/PAGE.css">
+</head>
+<body>
+  <a class="skip" href="#view">Skip to the page</a>
+
+  <div class="topbar">
+    <button type="button" class="btn" id="nav-toggle" aria-controls="sidebar" aria-expanded="false">Menu</button>
+    <span class="brand-name">Product Success</span>
+    <span class="demo-badge">Demo data</span>
+  </div>
+
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Console">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Product Success</span>
+      </div>
+
+      <nav class="nav" aria-label="Pages">
+        <div class="nav-group">
+          <h2 class="nav-heading">Support</h2>
+          <a class="nav-link" href="customers.html">Customers</a>
+        </div>
+        <div class="nav-group">
+          <h2 class="nav-heading">Product insights</h2>
+          <!-- Put aria-current="page" on this page's link. Detail pages mark their parent (Languages for language.html). -->
+          <a class="nav-link" href="overview.html">Overview</a>
+          <a class="nav-link" href="releases.html">Releases</a>
+          <a class="nav-link" href="php.html">PHP</a>
+          <a class="nav-link" href="wordpress.html">WordPress</a>
+          <a class="nav-link" href="languages.html">Languages</a>
+          <a class="nav-link" href="features.html">Features</a>
+          <a class="nav-link" href="integrations.html">Integrations</a>
+          <a class="nav-link" href="onboarding.html">Onboarding</a>
+          <a class="nav-link" href="activations.html">Activations</a>
+        </div>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="segmented" role="group" aria-label="Viewing as">
+          <button type="button" data-role="support" aria-pressed="true">Support</button>
+          <button type="button" data-role="pm" aria-pressed="false">Product</button>
+        </div>
+        <label class="switch" title="Refresh every few seconds, for watching the simulator">
+          <input type="checkbox" id="live">
+          <span>Live</span>
+        </label>
+        <button type="button" class="btn" id="open-access-log">Access log</button>
+        <p class="demo-note"><span class="demo-badge" title="Every person, site and number here is invented">Demo data</span></p>
+      </div>
+    </aside>
+
+    <main id="view" tabindex="-1" aria-live="off">
+      <div class="page">
+        <!-- ==================== PAGE CONTENT ====================
+             Write the default screen here, by hand: header, filter bar, cards, copy.
+             Anything filled from data goes in an element with data-region="name". Inside it, put an
+             HTML comment "region:name" first and an HTML comment "/region:name" last (see onboarding.html).
+             Never edit between those two comments; run `node demo/bin/bake-screens.mjs` instead.
+             Keep the region element's own tag, class and attributes by hand: they are not re-baked.
+        -->
+      </div>
+    </main>
+  </div>
+
+  <div class="nav-scrim" id="nav-scrim" hidden></div>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-inner" id="drawer-body"></div>
+  </aside>
+
+  <div class="modal" id="access-log" role="dialog" aria-modal="true" aria-labelledby="access-log-title" hidden>
+    <div class="modal-card">
+      <div class="card-head">
+        <h2 class="card-title" id="access-log-title">Access log</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Close">&times;</button>
+      </div>
+      <p class="muted">Who looked at or exported personal data, newest first.</p>
+      <div class="table-wrap" id="access-log-body"></div>
+    </div>
+  </div>
+
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="assets/static-api.js"></script>
+  <script src="assets/glossary.js"></script>
+  <script src="assets/screens.js"></script>
+  <script src="assets/pages/PAGE.js"></script>
+</body>
+</html>

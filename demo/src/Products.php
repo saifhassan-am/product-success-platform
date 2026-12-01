@@ -14,6 +14,40 @@ final class Products
         5 => 'Adopted',
     ];
 
+    /** Email services, by the name a site reports. Names only, never credentials. */
+    public const ESP_NAMES = [
+        'mailchimp' => 'Mailchimp', 'activecampaign' => 'ActiveCampaign', 'kit' => 'Kit (ConvertKit)', 'aweber' => 'AWeber',
+        'mailerlite' => 'MailerLite', 'getresponse' => 'GetResponse', 'brevo' => 'Brevo', 'drip' => 'Drip',
+        'fluentcrm' => 'FluentCRM', 'hubspot' => 'HubSpot', 'constantcontact' => 'Constant Contact', 'klaviyo' => 'Klaviyo',
+    ];
+
+    /**
+     * The deactivation question: eleven reasons, the same for every product, so products
+     * compare. "temporary" is always first and "other" always last; the nine between them
+     * are shown in a random order for each person. [label in the question, short label]
+     */
+    public const DEACTIVATION_REASONS = [
+        'temporary' => ["It's temporary. I'm troubleshooting or testing something.", 'Temporary, troubleshooting or testing'],
+        'not_working' => ["I couldn't get it working.", "Couldn't get it working"],
+        'hard_to_use' => ["It's too hard to use.", 'Too hard to use'],
+        'broke_after_update' => ['It stopped working after an update.', 'Stopped working after an update'],
+        'conflict' => ['It clashes with my theme or another plugin.', 'Clashes with a theme or plugin'],
+        'slow' => ['It slowed my site down.', 'Slowed the site down'],
+        'missing' => ["It's missing something I need.", 'Missing something they need'],
+        'switching' => ["I'm switching to another tool.", 'Switching to another tool'],
+        'price' => ["It's too expensive, or my license ended.", 'Too expensive, or license ended'],
+        'not_needed' => ["I don't need it anymore. The project or site is finished.", "Don't need it anymore"],
+        'other' => ['Something else.', 'Something else'],
+    ];
+    /** The five problem reasons. On Help me succeed sites they offer "Ask Thrive support to contact me about this." */
+    public const PROBLEM_REASONS = ['not_working', 'hard_to_use', 'broke_after_update', 'conflict', 'slow'];
+    /** "Which one?" after "It clashes with my theme or another plugin." A fixed list, never free text. */
+    public const CONFLICT_NAMES = [
+        'divi' => 'Divi', 'elementor' => 'Elementor', 'astra' => 'Astra', 'generatepress' => 'GeneratePress', 'kadence' => 'Kadence',
+        'wp-rocket' => 'WP Rocket', 'litespeed-cache' => 'LiteSpeed Cache', 'autoptimize' => 'Autoptimize', 'woocommerce' => 'WooCommerce',
+        'thrive' => 'Another Thrive product', 'else' => 'Something else',
+    ];
+
     /** The one transition the pilot is pre-registered on. */
     public const PILOT = ['product' => 'tl', 'from_stage' => 3];
 
@@ -22,6 +56,9 @@ final class Products
         return [
             'tl' => [
                 'code' => 'tl',
+                // "Which one?" after "I'm switching to another tool." The product owner reviews it each quarter.
+                'switching_to' => ['optinmonster' => 'OptinMonster', 'convertbox' => 'ConvertBox', 'bloom' => 'Bloom', 'convert-pro' => 'Convert Pro', 'elementor-popups' => 'Elementor popups', 'popup-maker' => 'Popup Maker', 'esp-forms' => "My email service's own forms", 'else' => 'Something else'],
+                'requires' => ['php' => '8.1', 'wp' => '6.5'], // from the plugin header; null where not checked
                 'name' => 'Thrive Leads',
                 'wave' => 'Pilot',
                 'object' => 'campaign',
@@ -42,9 +79,36 @@ final class Products
                 'value_metric' => 'leads_7d',
                 'value_label' => 'new leads',
                 'thresholds' => [1 => 3, 2 => 7, 3 => 14, 4 => 30],
+                // First catalog. The Leads owner signs it off before anything is collected.
+                'catalog_status' => 'First catalog, pending owner sign-off',
+                'in_use' => 'Set up on a form that real visitors saw in the last 28 days',
+                'features' => [
+                    'Form types' => [
+                        'popup' => 'Popup', 'ribbon' => 'Ribbon', 'slide_in' => 'Slide-in', 'in_content' => 'In-content',
+                        'post_footer' => 'Post footer', 'widget' => 'Widget', 'full_screen' => 'Full screen', 'scroll_mat' => 'Scroll mat',
+                        'php_insert' => 'PHP insert',
+                    ],
+                    'Triggers' => [
+                        'trigger_page_load' => 'Page load', 'trigger_time' => 'Time on page', 'trigger_scroll' => 'Scroll percentage',
+                        'trigger_exit_intent' => 'Exit intent', 'trigger_click' => 'Click', 'trigger_element' => 'Element comes into view',
+                    ],
+                    'Tools' => [
+                        'thriveboxes' => 'ThriveBoxes', 'shortcodes' => 'Shortcode forms', 'content_lock' => 'Content lock',
+                        'one_click' => 'One-click signup links', 'ab_tests' => 'A/B tests', 'already_subscribed' => 'Already-subscribed state',
+                        'asset_delivery' => 'Asset Delivery', 'captcha' => 'reCAPTCHA or Turnstile',
+                    ],
+                ],
+                'integrations' => [
+                    'label' => 'Email services',
+                    'used_label' => 'Used by a live form',
+                    'names' => self::ESP_NAMES,
+                ],
             ],
             'ta' => [
                 'code' => 'ta',
+                // "Which one?" after "I'm switching to another tool." The product owner reviews it each quarter.
+                'switching_to' => ['learndash' => 'LearnDash', 'lifterlms' => 'LifterLMS', 'tutor' => 'Tutor LMS', 'memberpress' => 'MemberPress', 'hosted' => 'A hosted course platform', 'else' => 'Something else'],
+                'requires' => ['php' => '8.1', 'wp' => null], // from the plugin header; null where not checked
                 'name' => 'Thrive Apprentice',
                 'wave' => 'Wave 2',
                 'object' => 'course',
@@ -65,9 +129,32 @@ final class Products
                 'value_metric' => 'enrollments_7d',
                 'value_label' => 'enrollments',
                 'thresholds' => [1 => 5, 2 => 14, 3 => 21, 4 => 30],
+                'catalog_status' => 'Proposed, follows the Apprentice stage sign-off',
+                'set_up_only' => ['login_templates'],
+                'in_use' => 'Set up on a course with student activity in the last 28 days',
+                'features' => [
+                    'Content' => [
+                        'video_lessons' => 'Video lessons', 'drip' => 'Drip schedule', 'assessments' => 'Assessments',
+                        'certificates' => 'Certificates', 'tqb_quizzes' => 'Quizzes from Quiz Builder', 'course_bundles' => 'Course bundles',
+                    ],
+                    'Access' => [
+                        'protected_content' => 'Protected content', 'free_preview' => 'Free preview lessons', 'login_templates' => 'Custom login page',
+                    ],
+                ],
+                'integrations' => [
+                    'label' => 'Payment and membership',
+                    'used_label' => 'Used by a published course',
+                    'names' => [
+                        'stripe' => 'Stripe', 'woocommerce' => 'WooCommerce', 'thrivecart' => 'ThriveCart', 'sendowl' => 'SendOwl',
+                        'membermouse' => 'MemberMouse', 'wishlist' => 'WishList Member',
+                    ],
+                ],
             ],
             'tqb' => [
                 'code' => 'tqb',
+                // "Which one?" after "I'm switching to another tool." The product owner reviews it each quarter.
+                'switching_to' => ['interact' => 'Interact', 'typeform' => 'Typeform', 'formidable' => 'Formidable Forms', 'wpforms' => 'WPForms', 'qsm' => 'Quiz and Survey Master', 'else' => 'Something else'],
+                'requires' => ['php' => '8.1', 'wp' => null], // from the plugin header; null where not checked
                 'name' => 'Thrive Quiz Builder',
                 'wave' => 'Wave 2',
                 'object' => 'quiz',
@@ -88,6 +175,31 @@ final class Products
                 'value_metric' => 'completions_7d',
                 'value_label' => 'quiz completions',
                 'thresholds' => [1 => 3, 2 => 7, 3 => 14, 4 => 30],
+                'catalog_status' => 'First catalog, pending owner sign-off',
+                'in_use' => 'Set up on a quiz that real visitors took in the last 28 days',
+                'set_up_only' => ['skip_optin'],
+                'features' => [
+                    'Quiz types' => [
+                        'type_personality' => 'Personality', 'type_number' => 'Number', 'type_percentage' => 'Percentage',
+                        'type_right_wrong' => 'Right/wrong', 'type_survey' => 'Survey',
+                    ],
+                    'Structure' => [
+                        'optin_gate' => 'Opt-in gate', 'splash' => 'Splash page', 'results_redirect' => 'Results as a redirect',
+                        'dynamic_results' => 'Dynamic results', 'branching' => 'Branching',
+                    ],
+                    'Questions' => [
+                        'image_answers' => 'Image answers', 'multi_answer' => 'Multiple answers', 'open_ended' => 'Open-ended questions',
+                        'video_audio' => 'Video or audio questions', 'answer_feedback' => 'Answer feedback', 'progress_bar' => 'Progress bar',
+                    ],
+                    'Tools' => [
+                        'social_badge' => 'Social share badge', 'ab_tests' => 'A/B tests', 'skip_optin' => 'Skip opt-in for logged-in users',
+                    ],
+                ],
+                'integrations' => [
+                    'label' => 'Email service on the opt-in gate',
+                    'used_label' => 'Used by a live quiz',
+                    'names' => self::ESP_NAMES,
+                ],
             ],
         ];
     }
@@ -99,6 +211,18 @@ final class Products
             throw new InvalidArgumentException("Unknown product: $code");
         }
         return $all[$code];
+    }
+
+    /** The product's feature catalog, flattened: key => [name, group]. */
+    public static function features(string $code): array
+    {
+        $out = [];
+        foreach (self::get($code)['features'] ?? [] as $group => $items) {
+            foreach ($items as $key => $name) {
+                $out[$key] = ['name' => $name, 'group' => $group];
+            }
+        }
+        return $out;
     }
 
     public static function exists(string $code): bool

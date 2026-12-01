@@ -1,0 +1,5 @@
+.lang-explain { margin: 0 0 12px; }
+.lang-gap-in { margin-left: 4px; }
+.lang-split { display: grid; gap: 24px 32px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.lang-h { font-size: 14px; font-weight: 600; margin: 0 0 8px; display: flex; align-items: center; gap: 4px; }
+.lang-back { align-self: flex-start; font-size: 13px; }

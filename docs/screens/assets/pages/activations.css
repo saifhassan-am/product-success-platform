@@ -1,0 +1,38 @@
+/* Activations page. Uses the shared tokens and components; this file only adds what is specific to the page. */
+
+/* Six tiles: three across, in two rows, from tablet width up. */
+@media (min-width: 600px) {
+  .act-tiles.tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .act-tiles .tile:nth-child(3n+1) { border-left: 0; margin-left: 0; }
+  .act-tiles .tile:nth-child(n+4) { border-top: 1px solid var(--border); }
+}
+
+.coverage p { max-width: 90ch; }
+
+/* Comparison table */
+.act-pick { padding: 0; min-height: 32px; font-weight: 500; text-align: left; }
+.act-pick[aria-pressed="true"] { color: var(--text); font-weight: 600; text-decoration: underline; }
+.act-showing { font-weight: 400; color: var(--text-3); text-decoration: none; display: inline-block; }
+td small.range, td .range { display: block; font-size: 12px; color: var(--text-3); }
+
+/* Reasons and comments */
+.act-note { font-size: 13px; }
+.act-comments { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.act-comments li { display: grid; gap: 4px; padding-top: 16px; border-top: 1px solid var(--border); }
+.act-comments li:first-child { padding-top: 0; border-top: 0; }
+.act-comments blockquote { margin: 0; overflow-wrap: anywhere; }
+.act-comment-meta { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 4px 12px; font-size: 12px; color: var(--text-3); }
+.act-remove { min-height: 32px; padding: 0 4px; color: var(--text-2); }
+
+/* Comparison table: fits at desktop widths; scrolls inside the card below 900px. */
+#act-compare table { min-width: 0; }
+#act-compare th, #act-compare td { padding: 8px 6px; font-size: 13px; }
+#act-compare th { white-space: normal; vertical-align: bottom; line-height: 1.3; }
+#act-compare th .sort { white-space: normal; text-align: left; line-height: 1.3; }
+#act-compare tbody th, #act-compare tfoot th { white-space: nowrap; }
+#act-compare td small { font-size: 12px; white-space: nowrap; }
+#act-compare td { min-width: 0; }
+@media (max-width: 899px) { #act-compare table { min-width: 880px; } }
+
+/* Product names line up with the numbers in their row. */
+#act-compare tbody th, #act-compare tfoot th { vertical-align: top; }

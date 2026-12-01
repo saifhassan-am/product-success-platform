@@ -1,0 +1,8 @@
+[
+  {"name": "All products, Versions (default)", "ref": "_reference/index.html#/insights/wordpress?product=all", "screen": "wordpress.html?product=all"},
+  {"name": "All products, What if", "ref": "_reference/index.html#/insights/wordpress?product=all&tab=whatif", "screen": "wordpress.html?product=all&tab=whatif"},
+  {"name": "All products, By product", "ref": "_reference/index.html#/insights/wordpress?product=all&tab=byproduct", "screen": "wordpress.html?product=all&tab=byproduct"},
+  {"name": "Thrive Leads, Versions", "ref": "_reference/index.html#/insights/wordpress?product=tl", "screen": "wordpress.html?product=tl"},
+  {"name": "Thrive Quiz Builder, What if, PHP 8.1 and WordPress 6.5", "ref": "_reference/index.html#/insights/wordpress?product=tqb&tab=whatif&minphp=8.1&minwp=6.5", "screen": "wordpress.html?product=tqb&tab=whatif&minphp=8.1&minwp=6.5"},
+  {"name": "Thrive Leads, segment On 11.5", "ref": "_reference/index.html#/insights/wordpress?product=tl&segment=release%3A11.5", "screen": "wordpress.html?product=tl&segment=release%3A11.5"}
+]

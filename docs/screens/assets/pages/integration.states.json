@@ -1,0 +1,14 @@
+[
+  { "name": "Mailchimp, default", "ref": "_reference/index.html#/insights/integrations/mailchimp?product=tl", "screen": "integration.html?key=mailchimp&product=tl" },
+  { "name": "Mailchimp, last 4 weeks", "ref": "_reference/index.html#/insights/integrations/mailchimp?product=tl&period=4", "screen": "integration.html?key=mailchimp&product=tl&period=4" },
+  { "name": "Mailchimp, opened from a sorted list", "ref": "_reference/index.html#/insights/integrations/mailchimp?period=26&product=tl&segment=php%3A8.3&sort=volume&dir=asc", "screen": "integration.html?key=mailchimp&period=26&product=tl&segment=php%3A8.3&sort=volume&dir=asc" },
+  { "name": "Klaviyo (not a candidate, fewer than 10)", "ref": "_reference/index.html#/insights/integrations/klaviyo?product=tl", "screen": "integration.html?key=klaviyo&product=tl" },
+  { "name": "Drip (a candidate to retire)", "ref": "_reference/index.html#/insights/integrations/drip?product=tl", "screen": "integration.html?key=drip&product=tl" },
+  { "name": "AWeber (Hidden share of volume)", "ref": "_reference/index.html#/insights/integrations/aweber?product=tl", "screen": "integration.html?key=aweber&product=tl" },
+  { "name": "ActiveCampaign (used alongside, volume concentration)", "ref": "_reference/index.html#/insights/integrations/activecampaign?product=tl", "screen": "integration.html?key=activecampaign&product=tl" },
+  { "name": "Thrive Apprentice, Stripe", "ref": "_reference/index.html#/insights/integrations/stripe?product=ta", "screen": "integration.html?key=stripe&product=ta" },
+  { "name": "Thrive Apprentice, MemberMouse (candidate)", "ref": "_reference/index.html#/insights/integrations/membermouse?product=ta", "screen": "integration.html?key=membermouse&product=ta" },
+  { "name": "Quiz Builder, Mailchimp", "ref": "_reference/index.html#/insights/integrations/mailchimp?product=tqb", "screen": "integration.html?key=mailchimp&product=tqb" },
+  { "name": "Quiz Builder, HubSpot (candidate)", "ref": "_reference/index.html#/insights/integrations/hubspot?product=tqb", "screen": "integration.html?key=hubspot&product=tqb" },
+  { "name": "Integration not found", "ref": "_reference/index.html#/insights/integrations/nope?product=tl", "screen": "integration.html?key=nope&product=tl" }
+]

@@ -24,16 +24,17 @@ $head = implode("\n  ", [
 ]);
 $replace('#(<meta name="viewport"[^>]*>)#', "$1\n  $head");
 $replace('#\s*<label class="switch".*?</label>#s', '');
-$replace('#(<main>)#', <<<'HTML'
+// The router redraws everything inside <main>, so the note lives in the sidebar footer instead.
+$replace('#(<p class="demo-note">.*?</p>)#s', <<<'HTML'
 $1
-    <p class="snapshot-note" role="note">
-      <span><strong>Browser-only copy</strong> with demo data from <span id="snapshot-date">the last build</span>. Contacts you log stay in this tab until you reload.</span>
-      <span class="links">
-        <a href="../spec/">Read the spec</a>
-        <a href="https://github.com/saifhassan-am/product-success-platform/tree/main/demo#run-it">Run it locally for Live mode</a>
-      </span>
-    </p>
+        <p class="snapshot-note" role="note">
+          <span><strong>Browser-only copy,</strong> data from <span id="snapshot-date">the last build</span>. Contacts you log and comments you remove stay in this tab until you reload.</span>
+          <span class="links">
+            <a href="../spec/">Read the spec</a>
+            <a href="https://github.com/saifhassan-am/product-success-platform/tree/main/demo#run-it">Run it locally</a>
+          </span>
+        </p>
 HTML);
-$replace('#(\s*)(<script src="app.js"></script>)#', '$1<script src="static-api.js"></script>$1$2');
+$replace('#(\s*)(<script src="core.js"></script>)#', '$1<script src="static-api.js"></script>$1$2');
 
 echo $html;

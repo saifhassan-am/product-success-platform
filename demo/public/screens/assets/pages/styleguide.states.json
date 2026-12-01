@@ -1,0 +1,5 @@
+[
+  { "name": "Versions", "ref": "_reference/index.html#/_styleguide", "screen": "styleguide.html" },
+  { "name": "Adoption", "ref": "_reference/index.html#/_styleguide?tab=adoption", "screen": "styleguide.html?tab=adoption" },
+  { "name": "States", "ref": "_reference/index.html#/_styleguide?tab=states", "screen": "styleguide.html?tab=states" }
+]

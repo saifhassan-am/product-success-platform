@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Releases · Product Success</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <link rel="stylesheet" href="assets/pages/releases.css">
+</head>
+<body>
+  <a class="skip" href="#view">Skip to the page</a>
+
+  <div class="topbar">
+    <button type="button" class="btn" id="nav-toggle" aria-controls="sidebar" aria-expanded="false">Menu</button>
+    <span class="brand-name">Product Success</span>
+    <span class="demo-badge">Demo data</span>
+  </div>
+
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Console">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Product Success</span>
+      </div>
+
+      <nav class="nav" aria-label="Pages">
+        <div class="nav-group">
+          <h2 class="nav-heading">Support</h2>
+          <a class="nav-link" href="customers.html">Customers</a>
+        </div>
+        <div class="nav-group">
+          <h2 class="nav-heading">Product insights</h2>
+          <!-- Put aria-current="page" on this page's link. Detail pages mark their parent (Languages for language.html). -->
+          <a class="nav-link" href="overview.html">Overview</a>
+          <a class="nav-link" href="releases.html" aria-current="page">Releases</a>
+          <a class="nav-link" href="php.html">PHP</a>
+          <a class="nav-link" href="wordpress.html">WordPress</a>
+          <a class="nav-link" href="languages.html">Languages</a>
+          <a class="nav-link" href="features.html">Features</a>
+          <a class="nav-link" href="integrations.html">Integrations</a>
+          <a class="nav-link" href="onboarding.html">Onboarding</a>
+          <a class="nav-link" href="activations.html">Activations</a>
+        </div>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="segmented" role="group" aria-label="Viewing as">
+          <button type="button" data-role="support" aria-pressed="true">Support</button>
+          <button type="button" data-role="pm" aria-pressed="false">Product</button>
+        </div>
+        <label class="switch" title="Refresh every few seconds, for watching the simulator">
+          <input type="checkbox" id="live">
+          <span>Live</span>
+        </label>
+        <button type="button" class="btn" id="open-access-log">Access log</button>
+        <p class="demo-note"><span class="demo-badge" title="Every person, site and number here is invented">Demo data</span></p>
+      </div>
+    </aside>
+
+    <main id="view" tabindex="-1" aria-live="off">
+      <div class="page">
+        <header class="page-header">
+          <nav aria-label="Breadcrumb"><ol class="crumbs">
+            <li><a href="overview.html">Insights</a></li>
+            <li><span aria-current="page">Releases</span></li>
+          </ol></nav>
+          <h1 tabindex="-1">Releases</h1>
+          <p class="page-purpose">Which release sites are on, how fast new ones are adopted, and whether one hurt anyone.</p>
+        </header>
+
+        <div class="filter-bar" role="group" aria-label="Filters">
+          <label class="field">
+            <span>Product</span>
+            <select data-fk="filter-product" data-param="product">
+              <option value="tl" selected>Thrive Leads</option>
+              <option value="ta">Thrive Apprentice</option>
+              <option value="tqb">Thrive Quiz Builder</option>
+            </select>
+          </label>
+          <label class="field" data-region="segment"><!-- region:segment --><span>Segment</span><select data-fk="filter-segment" data-param="segment"><option value="" selected="">All active sites</option><optgroup label="Release"><option value="release:11.5">On 11.5 (245)</option><option value="release:11.4">On 11.4 (115)</option></optgroup><optgroup label="PHP"><option value="php:8.3">PHP 8.3 (120)</option><option value="php:8.2">PHP 8.2 (105)</option><option value="php:8.4">PHP 8.4 (85)</option><option value="php:8.1">PHP 8.1 (70)</option></optgroup><optgroup label="Site language"><option value="language:en">Site in English (295)</option></optgroup><optgroup label="Dashboard language"><option value="dashboard_language:en">Dashboard in English (300)</option></optgroup><optgroup label="Theme"><option value="theme_group:other">Using another theme (215)</option><option value="theme_group:ttb">Using Thrive Theme Builder (195)</option></optgroup><optgroup label="Started"><option value="started:established">Started earlier (260)</option><option value="started:new">Started in the last 90 days (155)</option></optgroup></select><!-- /region:segment --></label>
+          <div class="filter-actions">
+            <button type="button" class="btn" data-fk="copy-link" data-action="copy-link">Copy link</button>
+            <button type="button" class="btn" data-fk="export-table" data-action="export">Export table</button>
+          </div>
+          <p class="filter-note" data-region="note" hidden><!-- region:note --><!-- /region:note --></p>
+        </div>
+
+        <div data-region="coverage"><!-- region:coverage -->
+          <div class="coverage">
+            <div class="coverage-line"><span><strong>Based on about 410 opted-in production sites.</strong> Opted-in sites run newer PHP and update faster than the rest, so read these as a best case.</span><button type="button" class="define-btn" data-define="sample" aria-label="How is &quot;Sample&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button><button type="button" class="coverage-toggle" aria-expanded="false" aria-controls="coverage-funnel">Who's in the data</button></div>
+            <div class="coverage-funnel" id="coverage-funnel" hidden="">
+              <p>Of about 1,380 sites asked, 11% shared product data, 28% chose Help me succeed and 61% said no thanks.</p>
+              <p>73% of the sites in this data chose Help me succeed; the rest share anonymous product data only.</p>
+              <p>There is no census yet, so every number comes from opted-in sites.</p>
+            </div>
+          </div>
+        <!-- /region:coverage --></div>
+        <p class="muted rel-note" data-region="segnote" hidden><!-- region:segnote --><!-- /region:segnote --></p>
+
+        <div class="tabs" role="tablist" aria-label="Releases views" data-param="tab">
+          <button type="button" role="tab" class="tab" id="tab-versions" data-fk="tab-versions" data-value="versions" aria-selected="true" aria-controls="tab-panel-versions" tabindex="0">Versions</button>
+          <button type="button" role="tab" class="tab" id="tab-adoption" data-fk="tab-adoption" data-value="adoption" aria-selected="false" aria-controls="tab-panel-adoption" tabindex="-1">Adoption</button>
+          <button type="button" role="tab" class="tab" id="tab-check" data-fk="tab-check" data-value="check" aria-selected="false" aria-controls="tab-panel-check" tabindex="-1">Release check</button>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="tab-panel-versions" aria-labelledby="tab-versions" tabindex="0">
+          <div class="stack rel-panel" data-region="versions"><!-- region:versions -->
+            <div class="tiles">
+              <div class="tile">
+                <div class="tile-label"><span>On the latest release</span><button type="button" class="define-btn" data-define="latest_release" aria-label="How is &quot;Latest release&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></div>
+                <div class="tile-value">59%</div>
+                <div class="tile-note">Release 11.5</div>
+              </div>
+              <div class="tile">
+                <div class="tile-label"><span>Active sites</span><button type="button" class="define-btn" data-define="active_site" aria-label="How is &quot;Active site&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></div>
+                <div class="tile-value">410</div>
+                <div class="tile-note">Rounded to the nearest 5</div>
+              </div>
+              <div class="tile">
+                <div class="tile-label"><span>Auto-updates on</span><button type="button" class="define-btn" data-define="auto_updates" aria-label="How is &quot;Auto-updates&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></div>
+                <div class="tile-value">33%</div>
+                <div class="tile-note">Of sites that report it</div>
+              </div>
+            </div>
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Which Thrive Leads release are sites on?<button type="button" class="define-btn" data-define="releases_behind" aria-label="How is &quot;Releases behind&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></h2>
+                  <p class="card-sub">Share of active sites. 11.4.1 counts as 11.4.</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <ul class="bars">
+                  <li>
+                    <div class="bar-row" data-tip="[&quot;59%&quot;,&quot;11.5: 245 sites&quot;]">
+                      <div class="bar-name"><span>11.5</span><span class="badge">Latest</span><span class="bar-sub">Released Nov 10</span></div>
+                      <div class="bar-track" aria-hidden="true">
+                        <div class="bar-fill" style="width: 98.33333333333333%">
+                        </div>
+                      </div>
+                      <div class="bar-value">59%<small>245</small></div>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="bar-row" data-tip="[&quot;27%&quot;,&quot;11.4: 115 sites&quot;]">
+                      <div class="bar-name"><span>11.4</span><span class="badge">1 behind</span><span class="bar-sub">Released Oct 13</span></div>
+                      <div class="bar-track" aria-hidden="true">
+                        <div class="bar-fill" style="width: 45%">
+                        </div>
+                      </div>
+                      <div class="bar-value">27%<small>115</small></div>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="bar-row" data-tip="[&quot;8%&quot;,&quot;11.3: 35 sites&quot;]">
+                      <div class="bar-name"><span>11.3</span><span class="badge">2 behind</span><span class="bar-sub">Released Sep 1</span></div>
+                      <div class="bar-track" aria-hidden="true">
+                        <div class="bar-fill" style="width: 13.333333333333334%">
+                        </div>
+                      </div>
+                      <div class="bar-value">8%<small>35</small></div>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="bar-row is-other" data-tip="[&quot;5%&quot;,&quot;Older or other: 20 sites&quot;]">
+                      <div class="bar-name"><span>Older or other</span></div>
+                      <div class="bar-track" aria-hidden="true">
+                        <div class="bar-fill is-other" style="width: 8.333333333333332%">
+                        </div>
+                      </div>
+                      <div class="bar-value">5%<small>20</small></div>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </section>
+          <!-- /region:versions --></div>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="tab-panel-adoption" aria-labelledby="tab-adoption" tabindex="0" hidden>
+          <div class="stack rel-panel" data-region="adoption"><!-- region:adoption -->
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">How fast are new releases adopted?</h2>
+                  <p class="card-sub">Share of Thrive Leads sites on each release or newer, by weeks since it shipped. Always all active sites.</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="view-toggle">
+                  <div class="view-toggle-bar">
+                    <div class="segmented" role="group" aria-label="Show as"><button type="button" data-vt="chart" data-fk="vt-chart" aria-pressed="true">Chart</button><button type="button" data-vt="table" data-fk="vt-table" aria-pressed="false">Table</button></div>
+                  </div>
+                  <div class="chart" data-chart="line" data-spec="{&quot;series&quot;:[{&quot;name&quot;:&quot;11.5&quot;,&quot;legend&quot;:&quot;11.5, released Nov 10&quot;,&quot;points&quot;:[{&quot;x&quot;:0,&quot;y&quot;:0,&quot;yt&quot;:&quot;0%&quot;,&quot;tt&quot;:&quot;0.0 weeks after release&quot;,&quot;live&quot;:false,&quot;noTip&quot;:true},{&quot;x&quot;:0.78,&quot;y&quot;:40,&quot;yt&quot;:&quot;40%&quot;,&quot;tt&quot;:&quot;0.8 weeks after release&quot;,&quot;live&quot;:false,&quot;noTip&quot;:false},{&quot;x&quot;:1.78,&quot;y&quot;:54,&quot;yt&quot;:&quot;54%&quot;,&quot;tt&quot;:&quot;1.8 weeks after release&quot;,&quot;live&quot;:false,&quot;noTip&quot;:false},{&quot;x&quot;:2.34,&quot;y&quot;:59,&quot;yt&quot;:&quot;59%&quot;,&quot;tt&quot;:&quot;2.3 weeks after release&quot;,&quot;live&quot;:true,&quot;noTip&quot;:false}]},{&quot;name&quot;:&quot;11.4&quot;,&quot;legend&quot;:&quot;11.4, released Oct 13&quot;,&quot;points&quot;:[{&quot;x&quot;:0,&quot;y&quot;:0,&quot;yt&quot;:&quot;0%&quot;,&quot;tt&quot;:&quot;0.0 weeks after release&quot;,&quot;live&quot;:false,&quot;noTip&quot;:true},{&quot;x&quot;:0.78,&quot;y&quot;:41,&quot;yt&quot;:&quot;41%&quot;,&quot;tt&quot;:&quot;0.8 weeks after release&quot;,&quot;live&quot;:false,&quot;noTip&quot;:false},{&quot;x&quot;:1.78,&quot;y&quot;:54,&quot;yt&quot;:&quot;54%&quot;,&quot;tt&quot;:&quot;1.8 weeks after release&quot;,&quot;live&quot;:false,&quot;noTip&quot;:false},{&quot;x&quot;:2.78,&quot;y&quot;:68,&quot;yt&quot;:&quot;68%&quot;,&quot;tt&quot;:&quot;2.8 weeks after release&quot;,&quot;live&quot;:false,&quot;noTip&quot;:false},{&quot;x&quot;:3.78,&quot;y&quot;:73,&quot;yt&quot;:&quot;73%&quot;,&quot;tt&quot;:&quot;3.8 weeks after release&quot;,&quot;live&quot;:false,&quot;noTip&quot;:false},{&quot;x&quot;:4.78,&quot;y&quot;:80,&quot;yt&quot;:&quot;80%&quot;,&quot;tt&quot;:&quot;4.8 weeks after release&quot;,&quot;live&quot;:false,&quot;noTip&quot;:false},{&quot;x&quot;:5.78,&quot;y&quot;:84,&quot;yt&quot;:&quot;84%&quot;,&quot;tt&quot;:&quot;5.8 weeks after release&quot;,&quot;live&quot;:false,&quot;noTip&quot;:false},{&quot;x&quot;:6.34,&quot;y&quot;:86,&quot;yt&quot;:&quot;86%&quot;,&quot;tt&quot;:&quot;6.3 weeks after release&quot;,&quot;live&quot;:true,&quot;noTip&quot;:false}]},{&quot;name&quot;:&quot;11.3&quot;,&quot;legend&quot;:&quot;11.3, released Sep 1&quot;,&quot;points&quot;:[{&quot;x&quot;:0,&quot;y&quot;:0,&quot;yt&quot;:&quot;0%&quot;,&quot;tt&quot;:&quot;0.0 weeks after release&quot;,&quot;live&quot;:false,&quot;noTip&quot;:true},{&quot;x&quot;:0.78,&quot;y&quot;:45,&quot;yt&quot;:&quot;45%&quot;,&quot;tt&quot;:&quot;0.8 weeks after release&quot;,&quot;live&quot;:false,&quot;noTip&quot;:false},{&quot;x&quot;:1.78,&quot;y&quot;:60,&quot;yt&quot;:&quot;60%&quot;,&quot;tt&quot;:&quot;1.8 weeks after release&quot;,&quot;live&quot;:false,&quot;noTip&quot;:false},{&quot;x&quot;:2.78,&quot;y&quot;:68,&quot;yt&quot;:&quot;68%&quot;,&quot;tt&quot;:&quot;2.8 weeks after release&quot;,&quot;live&quot;:false,&quot;noTip&quot;:false},{&quot;x&quot;:3.78,&quot;y&quot;:76,&quot;yt&quot;:&quot;76%&quot;,&quot;tt&quot;:&quot;3.8 weeks after release&quot;,&quot;live&quot;:false,&quot;noTip&quot;:false},{&quot;x&quot;:4.78,&quot;y&quot;:80,&quot;yt&quot;:&quot;80%&quot;,&quot;tt&quot;:&quot;4.8 weeks after release&quot;,&quot;live&quot;:false,&quot;noTip&quot;:false},{&quot;x&quot;:5.78,&quot;y&quot;:85,&quot;yt&quot;:&quot;85%&quot;,&quot;tt&quot;:&quot;5.8 weeks after release&quot;,&quot;live&quot;:false,&quot;noTip&quot;:false},{&quot;x&quot;:6.78,&quot;y&quot;:87,&quot;yt&quot;:&quot;87%&quot;,&quot;tt&quot;:&quot;6.8 weeks after release&quot;,&quot;live&quot;:false,&quot;noTip&quot;:false},{&quot;x&quot;:7.78,&quot;y&quot;:89,&quot;yt&quot;:&quot;89%&quot;,&quot;tt&quot;:&quot;7.8 weeks after release&quot;,&quot;live&quot;:false,&quot;noTip&quot;:false}]}],&quot;xMax&quot;:8,&quot;yMax&quot;:100,&quot;yTicks&quot;:[[0,&quot;0%&quot;],[25,&quot;25%&quot;],[50,&quot;50%&quot;],[75,&quot;75%&quot;],[100,&quot;100%&quot;]],&quot;xTicks&quot;:[[0,&quot;Release&quot;],[2,&quot;2 wk&quot;],[4,&quot;4 wk&quot;],[6,&quot;6 wk&quot;],[8,&quot;8 wk&quot;]],&quot;aria&quot;:&quot;Adoption of 11.5, 11.4, 11.3 by weeks since release. The table view has every number.&quot;,&quot;note&quot;:&quot;The last point on each line is today, part way through the week.&quot;,&quot;legendAlways&quot;:false}">
+                    <div class="chart">
+                      <div class="legend"><span><i class="key s1"></i>11.5, released Nov 10</span><span><i class="key s2"></i>11.4, released Oct 13</span><span><i class="key s3"></i>11.3, released Sep 1</span></div><svg viewBox="0 0 720 250" width="720" height="250" role="img" aria-label="Adoption of 11.5, 11.4, 11.3 by weeks since release. The table view has every number."><line x1="44" x2="596" y1="218" y2="218" class="baseline"></line><text x="36" y="222" text-anchor="end">0%</text><line x1="44" x2="596" y1="167" y2="167" class="gridline"></line><text x="36" y="171" text-anchor="end">25%</text><line x1="44" x2="596" y1="116" y2="116" class="gridline"></line><text x="36" y="120" text-anchor="end">50%</text><line x1="44" x2="596" y1="65" y2="65" class="gridline"></line><text x="36" y="69" text-anchor="end">75%</text><line x1="44" x2="596" y1="14" y2="14" class="gridline"></line><text x="36" y="18" text-anchor="end">100%</text><text x="44" y="240" text-anchor="middle">Release</text><text x="182" y="240" text-anchor="middle">2 wk</text><text x="320" y="240" text-anchor="middle">4 wk</text><text x="458" y="240" text-anchor="middle">6 wk</text><text x="596" y="240" text-anchor="middle">8 wk</text><path d="M44.0,218.0 L97.8,136.4 L166.8,107.8 L205.5,97.6" class="series s1" fill="none"></path><circle cx="205.46" cy="97.64" r="4" class="end s1 live"></circle><path d="M44.0,218.0 L97.8,134.4 L166.8,107.8 L235.8,79.3 L304.8,69.1 L373.8,54.8 L442.8,46.6 L481.5,42.6" class="series s2" fill="none"></path><circle cx="481.46" cy="42.56" r="4" class="end s2 live"></circle><path d="M44.0,218.0 L97.8,126.2 L166.8,95.6 L235.8,79.3 L304.8,63.0 L373.8,54.8 L442.8,44.6 L511.8,40.5 L580.8,36.4" class="series s3" fill="none"></path><circle cx="580.82" cy="36.44" r="4" class="end s3"></circle><text x="589.82" y="40.44" class="series-label">11.3  89%</text><text x="490.46" y="55.44" class="series-label">11.4  86%</text><text x="214.46" y="101.64" class="series-label">11.5  59%</text><line y1="14" y2="218" class="crosshair" visibility="hidden"></line><rect x="44" y="14" width="552" height="204" fill="transparent" data-hit="line"></rect></svg><p class="chart-note">The last point on each line is today, part way through the week.</p>
+                    </div>
+                  </div>
+                  <div hidden="" class="table-wrap">
+                    <table>
+                      <caption class="sr-only">Adoption by weeks since release</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col"><span class="th-inner"><span>Release</span></span></th>
+                          <th scope="col" class="num"><span class="th-inner"><span>Weeks since release</span></span></th>
+                          <th scope="col" class="num"><span class="th-inner"><span>On this release or newer</span></span></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>11.5</td>
+                          <td class="num">0.8</td>
+                          <td class="num">40%</td>
+                        </tr>
+                        <tr>
+                          <td>11.5</td>
+                          <td class="num">1.8</td>
+                          <td class="num">54%</td>
+                        </tr>
+                        <tr>
+                          <td>11.5</td>
+                          <td class="num">2.3 (today)</td>
+                          <td class="num">59%</td>
+                        </tr>
+                        <tr>
+                          <td>11.4</td>
+                          <td class="num">0.8</td>
+                          <td class="num">41%</td>
+                        </tr>
+                        <tr>
+                          <td>11.4</td>
+                          <td class="num">1.8</td>
+                          <td class="num">54%</td>
+                        </tr>
+                        <tr>
+                          <td>11.4</td>
+                          <td class="num">2.8</td>
+                          <td class="num">68%</td>
+                        </tr>
+                        <tr>
+                          <td>11.4</td>
+                          <td class="num">3.8</td>
+                          <td class="num">73%</td>
+                        </tr>
+                        <tr>
+                          <td>11.4</td>
+                          <td class="num">4.8</td>
+                          <td class="num">80%</td>
+                        </tr>
+                        <tr>
+                          <td>11.4</td>
+                          <td class="num">5.8</td>
+                          <td class="num">84%</td>
+                        </tr>
+                        <tr>
+                          <td>11.4</td>
+                          <td class="num">6.3 (today)</td>
+                          <td class="num">86%</td>
+                        </tr>
+                        <tr>
+                          <td>11.3</td>
+                          <td class="num">0.8</td>
+                          <td class="num">45%</td>
+                        </tr>
+                        <tr>
+                          <td>11.3</td>
+                          <td class="num">1.8</td>
+                          <td class="num">60%</td>
+                        </tr>
+                        <tr>
+                          <td>11.3</td>
+                          <td class="num">2.8</td>
+                          <td class="num">68%</td>
+                        </tr>
+                        <tr>
+                          <td>11.3</td>
+                          <td class="num">3.8</td>
+                          <td class="num">76%</td>
+                        </tr>
+                        <tr>
+                          <td>11.3</td>
+                          <td class="num">4.8</td>
+                          <td class="num">80%</td>
+                        </tr>
+                        <tr>
+                          <td>11.3</td>
+                          <td class="num">5.8</td>
+                          <td class="num">85%</td>
+                        </tr>
+                        <tr>
+                          <td>11.3</td>
+                          <td class="num">6.8</td>
+                          <td class="num">87%</td>
+                        </tr>
+                        <tr>
+                          <td>11.3</td>
+                          <td class="num">7.8</td>
+                          <td class="num">89%</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">How long does a release take to reach a quarter, half and three quarters of sites?<button type="button" class="define-btn" data-define="adoption_milestones" aria-label="How is &quot;Adoption milestones&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></h2>
+                  <p class="card-sub">"Not yet" means the release has not got there.</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="table-wrap">
+                  <table>
+                    <caption class="sr-only">Weeks to reach each share of active sites</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col"><span class="th-inner"><span>Release</span></span></th>
+                        <th scope="col"><span class="th-inner"><span>Released</span></span></th>
+                        <th scope="col" class="num"><span class="th-inner"><span>Age</span></span></th>
+                        <th scope="col" class="num"><span class="th-inner"><span>To reach 25%</span></span></th>
+                        <th scope="col" class="num"><span class="th-inner"><span>To reach 50%</span></span></th>
+                        <th scope="col" class="num"><span class="th-inner"><span>To reach 75%</span></span></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">11.5</th>
+                        <td>Nov 10</td>
+                        <td class="num">2.3 weeks</td>
+                        <td class="num">0.5 weeks</td>
+                        <td class="num">1.5 weeks</td>
+                        <td class="num">Not yet</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">11.4</th>
+                        <td>Oct 13</td>
+                        <td class="num">6.3 weeks</td>
+                        <td class="num">0.5 weeks</td>
+                        <td class="num">1.5 weeks</td>
+                        <td class="num">4.1 weeks</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">11.3</th>
+                        <td>Sep 1</td>
+                        <td class="num">7.8 weeks</td>
+                        <td class="num">0.4 weeks</td>
+                        <td class="num">1.1 weeks</td>
+                        <td class="num">3.7 weeks</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+          <!-- /region:adoption --></div>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="tab-panel-check" aria-labelledby="tab-check" tabindex="0" hidden>
+          <div class="stack rel-panel" data-region="check"><!-- region:check -->
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Did a release hurt anyone?<button type="button" class="define-btn" data-define="release_check" aria-label="How is &quot;Release check&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></h2>
+                  <p class="card-sub">A smoke alarm, not proof. Sites that updated in the first 28 days after each release, followed for 14 days. Releases newer than 42 days aren't compared yet.</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="table-wrap">
+                  <table>
+                    <caption class="sr-only">Release check</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col"><span class="th-inner"><span>Release</span></span></th>
+                        <th scope="col" class="num"><span class="th-inner"><span>Updated in the first 28 days</span></span></th>
+                        <th scope="col" class="num"><span class="th-inner"><span>Deactivated within 14 days</span></span></th>
+                        <th scope="col" class="num"><span class="th-inner"><span>Went quiet within 14 days</span></span></th>
+                        <th scope="col" class="num"><span class="th-inner"><span>Moved back to an older release</span></span></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">11.4</th>
+                        <td class="num">240</td>
+                        <td class="num">1% (0 to 3%)</td>
+                        <td class="num">1% (0 to 3%)</td>
+                        <td class="num">0% (0 to 2%)</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">11.3</th>
+                        <td class="num">120</td>
+                        <td class="num">4% (2 to 9%)</td>
+                        <td class="num">0% (0 to 3%)</td>
+                        <td class="num">0% (0 to 3%)</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">11.2</th>
+                        <td class="num">35</td>
+                        <td class="num">Not enough data yet</td>
+                        <td class="num">Not enough data yet</td>
+                        <td class="num">Not enough data yet</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="muted rel-note">Rates need 100 updated sites and show a 95% range. Reactivations within 48 hours are not counted as deactivations.</p>
+              </div>
+            </section>
+          <!-- /region:check --></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="nav-scrim" id="nav-scrim" hidden></div>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-inner" id="drawer-body"></div>
+  </aside>
+
+  <div class="modal" id="access-log" role="dialog" aria-modal="true" aria-labelledby="access-log-title" hidden>
+    <div class="modal-card">
+      <div class="card-head">
+        <h2 class="card-title" id="access-log-title">Access log</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Close">&times;</button>
+      </div>
+      <p class="muted">Who looked at or exported personal data, newest first.</p>
+      <div class="table-wrap" id="access-log-body"></div>
+    </div>
+  </div>
+
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="assets/static-api.js"></script>
+  <script src="assets/glossary.js"></script>
+  <script src="assets/screens.js"></script>
+  <script src="assets/pages/releases.js"></script>
+</body>
+</html>

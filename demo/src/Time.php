@@ -12,7 +12,8 @@ final class Time
 
     public static function now(): int
     {
-        return self::$frozen ?? time();
+        // PSP_NOW pins the clock, so two runs of the seed and export can be compared exactly.
+        return self::$frozen ?? ((int) getenv('PSP_NOW') ?: time());
     }
 
     public static function iso(?int $ts = null): string

@@ -1,0 +1,835 @@
+<!doctype html>
+<!--
+  TEMPLATE for a screen. Copy this file to <name>.html and fill in the marked parts.
+  Everything outside "PAGE CONTENT" is the shell and is the same on every screen. Do not change it,
+  except the title and which nav link has aria-current="page".
+
+  The pieces of a screen, top to bottom:
+    1. <title>               "<Page name> · Product Success"
+    2. CSS                   tokens, base, components (always, in this order), then the page's own file
+    3. nav                   the link of this page gets aria-current="page"
+    4. PAGE CONTENT          the markup of the default screen, written by hand, inside <div class="page">
+    5. scripts               static-api, glossary, screens, then the page's own script
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Style guide · Product Success</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <link rel="stylesheet" href="assets/pages/styleguide.css">
+</head>
+<body>
+  <a class="skip" href="#view">Skip to the page</a>
+
+  <div class="topbar">
+    <button type="button" class="btn" id="nav-toggle" aria-controls="sidebar" aria-expanded="false">Menu</button>
+    <span class="brand-name">Product Success</span>
+    <span class="demo-badge">Demo data</span>
+  </div>
+
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Console">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Product Success</span>
+      </div>
+
+      <nav class="nav" aria-label="Pages">
+        <div class="nav-group">
+          <h2 class="nav-heading">Support</h2>
+          <a class="nav-link" href="customers.html">Customers</a>
+        </div>
+        <div class="nav-group">
+          <h2 class="nav-heading">Product insights</h2>
+          <!-- Put aria-current="page" on this page's link. Detail pages mark their parent (Languages for language.html). -->
+          <a class="nav-link" href="overview.html">Overview</a>
+          <a class="nav-link" href="releases.html">Releases</a>
+          <a class="nav-link" href="php.html">PHP</a>
+          <a class="nav-link" href="wordpress.html">WordPress</a>
+          <a class="nav-link" href="languages.html">Languages</a>
+          <a class="nav-link" href="features.html">Features</a>
+          <a class="nav-link" href="integrations.html">Integrations</a>
+          <a class="nav-link" href="onboarding.html">Onboarding</a>
+          <a class="nav-link" href="activations.html">Activations</a>
+        </div>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="segmented" role="group" aria-label="Viewing as">
+          <button type="button" data-role="support" aria-pressed="true">Support</button>
+          <button type="button" data-role="pm" aria-pressed="false">Product</button>
+        </div>
+        <label class="switch" title="Refresh every few seconds, for watching the simulator">
+          <input type="checkbox" id="live">
+          <span>Live</span>
+        </label>
+        <button type="button" class="btn" id="open-access-log">Access log</button>
+        <p class="demo-note"><span class="demo-badge" title="Every person, site and number here is invented">Demo data</span></p>
+      </div>
+    </aside>
+
+    <main id="view" tabindex="-1" aria-live="off">
+      <div class="page">
+        <header class="page-header">
+          <nav aria-label="Breadcrumb"><ol class="crumbs">
+            <li><a href="overview.html">Insights</a></li>
+            <li><span aria-current="page">Style guide</span></li>
+          </ol></nav>
+          <h1 tabindex="-1">Style guide</h1>
+          <p class="page-purpose">Every shared component with sample data. Not part of the product; this page is for people building the console.</p>
+        </header>
+
+        <div class="filter-bar" role="group" aria-label="Filters">
+          <label class="field">
+            <span>Product</span>
+            <select data-fk="filter-product" data-param="product">
+              <option value="all" selected>All products</option>
+              <option value="tl">Thrive Leads</option>
+              <option value="ta">Thrive Apprentice</option>
+              <option value="tqb">Thrive Quiz Builder</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Segment</span>
+            <select data-fk="filter-segment" data-param="segment">
+              <option value="" selected>All active sites</option>
+              <optgroup label="Release">
+                <option value="release:11.5">On 11.5 (240)</option>
+                <option value="release:11.4">On 11.4 (100)</option>
+              </optgroup>
+              <optgroup label="Language">
+                <option value="lang:de" disabled>Site in German (under 50 sites)</option>
+              </optgroup>
+            </select>
+          </label>
+          <label class="field">
+            <span>Period</span>
+            <select data-fk="period" data-param="period">
+              <option value="4">Last 4 weeks</option>
+              <option value="12" selected>Last 12 weeks</option>
+              <option value="26">Last 26 weeks</option>
+            </select>
+          </label>
+          <div class="filter-actions">
+            <button type="button" class="btn" data-fk="copy-link" data-action="copy-link">Copy link</button>
+            <button type="button" class="btn" data-fk="export-table" data-action="export">Export table</button>
+          </div>
+        </div>
+
+        <div data-region="coverage"><!-- region:coverage -->
+          <div class="coverage">
+            <div class="coverage-line"><span><strong>Based on about 410 opted-in production sites.</strong> Opted-in sites run newer PHP and update faster than the rest, so read these as a best case.</span><button type="button" class="define-btn" data-define="sample" aria-label="How is &quot;Sample&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button><button type="button" class="coverage-toggle" aria-expanded="false" aria-controls="coverage-funnel">Who's in the data</button></div>
+            <div class="coverage-funnel" id="coverage-funnel" hidden="">
+              <p>Of about 1,250 sites asked, 31% shared product data, 62% chose Help me succeed and 7% said no thanks.</p>
+              <p>62% of the sites in this data chose Help me succeed; the rest share anonymous product data only.</p>
+              <p>There is no census yet, so every number comes from opted-in sites.</p>
+            </div>
+          </div>
+        <!-- /region:coverage --></div>
+
+        <div class="tabs" role="tablist" aria-label="Style guide sections" data-param="tab">
+          <button type="button" role="tab" class="tab" id="tab-versions" data-fk="tab-versions" data-value="versions" aria-selected="true" aria-controls="tab-panel-versions" tabindex="0">Versions</button>
+          <button type="button" role="tab" class="tab" id="tab-adoption" data-fk="tab-adoption" data-value="adoption" aria-selected="false" aria-controls="tab-panel-adoption" tabindex="-1">Adoption</button>
+          <button type="button" role="tab" class="tab" id="tab-states" data-fk="tab-states" data-value="states" aria-selected="false" aria-controls="tab-panel-states" tabindex="-1">States</button>
+        </div>
+
+        <div data-region="panels"><!-- region:panels -->
+          <div class="tab-panel" role="tabpanel" id="tab-panel-versions" aria-labelledby="tab-versions" tabindex="0">
+            <div class="tiles">
+              <div class="tile">
+                <div class="tile-label"><span>On the latest release</span><button type="button" class="define-btn" data-define="latest_release" aria-label="How is &quot;Latest release&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></div>
+                <div class="tile-value">59%</div>
+                <div class="tile-note">Thrive Leads 11.5</div>
+              </div>
+              <div class="tile">
+                <div class="tile-label"><span>Active sites</span><button type="button" class="define-btn" data-define="active_site" aria-label="How is &quot;Active site&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></div>
+                <div class="tile-value">410</div>
+                <div class="tile-note">About, rounded to 5</div>
+              </div>
+              <div class="tile">
+                <div class="tile-label"><span>Auto-updates on</span><button type="button" class="define-btn" data-define="auto_updates" aria-label="How is &quot;Auto-updates&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></div>
+                <div class="tile-value">71%</div>
+                <div class="tile-note">Of active sites</div>
+              </div>
+              <div class="tile">
+                <div class="tile-label"><span>On PHP with no security fixes</span><button type="button" class="define-btn" data-define="unsupported_php" aria-label="How is &quot;Unsupported PHP&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></div>
+                <div class="tile-value is-hidden">fewer than 10</div>
+                <div class="tile-note">Hidden to protect small groups</div>
+              </div>
+            </div>
+            <div class="card-grid">
+              <section class="card">
+                <div class="card-head is-link">
+                  <div>
+                    <h2 class="card-title">Which release are sites on?<button type="button" class="define-btn" data-define="latest_release" aria-label="How is &quot;Latest release&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></h2>
+                    <p class="card-sub">Share of active sites. 11.4.1 counts as 11.4.</p>
+                  </div>
+                  <div class="card-actions"><a class="view-all" href="releases.html">View all →</a></div>
+                </div>
+                <div class="card-body">
+                  <ul class="bars">
+                    <li>
+                      <div class="bar-row" data-tip="[&quot;59%&quot;,&quot;11.5: 240 sites&quot;]">
+                        <div class="bar-name"><span>11.5</span><span class="badge">Latest</span><span class="bar-sub">Released Oct 20</span></div>
+                        <div class="bar-track" aria-hidden="true">
+                          <div class="bar-fill" style="width: 98.33333333333333%">
+                          </div>
+                        </div>
+                        <div class="bar-value">59%<small>240</small></div>
+                      </div>
+                    </li>
+                    <li>
+                      <div class="bar-row" data-tip="[&quot;24%&quot;,&quot;11.4: 100 sites&quot;]">
+                        <div class="bar-name"><span>11.4</span><span class="bar-sub">Released Sep 2</span></div>
+                        <div class="bar-track" aria-hidden="true">
+                          <div class="bar-fill" style="width: 40%">
+                          </div>
+                        </div>
+                        <div class="bar-value">24%<small>100</small></div>
+                      </div>
+                    </li>
+                    <li>
+                      <div class="bar-row" data-tip="[&quot;9%&quot;,&quot;11.3: 35 sites&quot;]">
+                        <div class="bar-name"><span>11.3</span><span class="badge">2 behind</span><span class="bar-sub">Released Jul 21</span></div>
+                        <div class="bar-track" aria-hidden="true">
+                          <div class="bar-fill" style="width: 15%">
+                          </div>
+                        </div>
+                        <div class="bar-value">9%<small>35</small></div>
+                      </div>
+                    </li>
+                    <li>
+                      <div class="bar-row is-hidden">
+                        <div class="bar-name"><span>11.2</span><span class="badge">3 behind</span><span class="bar-sub">Released Jun 10</span></div>
+                        <div class="bar-track" aria-hidden="true">
+                        </div>
+                        <div class="bar-value">fewer than 10</div>
+                      </div>
+                    </li>
+                    <li>
+                      <div class="bar-row is-other" data-tip="[&quot;8%&quot;,&quot;Other: 35 sites&quot;]">
+                        <div class="bar-name"><span>Other</span></div>
+                        <div class="bar-track" aria-hidden="true">
+                          <div class="bar-fill is-other" style="width: 13.333333333333334%">
+                          </div>
+                        </div>
+                        <div class="bar-value">8%<small>35</small></div>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </section>
+              <section class="card">
+                <div class="card-head is-link">
+                  <div>
+                    <h2 class="card-title">Which features are set up, and used?<button type="button" class="define-btn" data-define="in_use" aria-label="How is &quot;In use&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></h2>
+                    <p class="card-sub">Share of active sites, on one scale.</p>
+                  </div>
+                  <div class="card-actions"><a class="view-all" href="features.html">View all →</a></div>
+                </div>
+                <div class="card-body">
+                  <div class="stack">
+                    <div class="legend" aria-hidden="true"><span><i class="key outer"></i>Set up</span><span><i class="key inner"></i>In use</span></div>
+                    <ul class="bars">
+                      <li><button type="button" class="bar-row is-select" data-tip="[&quot;Lightbox&quot;,&quot;Set up: 46%&quot;]" data-sg-toast="A row that opens a detail page"><div class="bar-name"><span>Lightbox</span></div>
+                        <div class="bar-track" aria-hidden="true">
+                          <div class="bar-fill outer" style="width: 92%">
+                          </div>
+                          <div class="bar-fill inner" style="width: 57.99999999999999%">
+                          </div>
+                        </div>
+                        <div class="bar-value">46%<small>29% in use</small></div></button></li>
+                      <li><button type="button" class="bar-row is-select" data-tip="[&quot;Slide-in&quot;,&quot;Set up: 32%&quot;]" data-sg-toast="A row that opens a detail page"><div class="bar-name"><span>Slide-in</span></div>
+                        <div class="bar-track" aria-hidden="true">
+                          <div class="bar-fill outer" style="width: 64%">
+                          </div>
+                          <div class="bar-fill inner" style="width: 40%">
+                          </div>
+                        </div>
+                        <div class="bar-value">32%<small>20% in use</small></div></button></li>
+                      <li><button type="button" class="bar-row is-select" data-tip="[&quot;Ribbon&quot;,&quot;Set up: 12%&quot;]" data-sg-toast="A row that opens a detail page"><div class="bar-name"><span>Ribbon</span></div>
+                        <div class="bar-track" aria-hidden="true">
+                          <div class="bar-fill outer" style="width: 24%">
+                          </div>
+                        </div>
+                        <div class="bar-value">12%<small>set up only</small></div></button></li>
+                      <li><button type="button" class="bar-row is-select is-hidden" data-sg-toast="A row that opens a detail page"><div class="bar-name"><span>Screen filler</span></div>
+                        <div class="bar-track" aria-hidden="true">
+                        </div>
+                        <div class="bar-value">fewer than 10</div></button></li>
+                    </ul>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="tab-panel-adoption" aria-labelledby="tab-adoption" tabindex="0" hidden="">
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">How fast are releases adopted?</h2>
+                  <p class="card-sub">Share of active sites on each release or newer, by weeks since it shipped.</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="view-toggle">
+                  <div class="view-toggle-bar">
+                    <div class="segmented" role="group" aria-label="Show as"><button type="button" data-vt="chart" data-fk="vt-chart" aria-pressed="true">Chart</button><button type="button" data-vt="table" data-fk="vt-table" aria-pressed="false">Table</button></div>
+                  </div>
+                  <div class="chart" data-chart="line" data-spec="{&quot;series&quot;:[{&quot;name&quot;:&quot;11.5&quot;,&quot;legend&quot;:&quot;11.5, released Oct 20&quot;,&quot;points&quot;:[{&quot;x&quot;:0,&quot;y&quot;:0,&quot;yt&quot;:&quot;0%&quot;,&quot;tt&quot;:&quot;0.0 weeks after release&quot;,&quot;live&quot;:false,&quot;noTip&quot;:true},{&quot;x&quot;:1,&quot;y&quot;:18,&quot;yt&quot;:&quot;18%&quot;,&quot;tt&quot;:&quot;1.0 weeks after release&quot;,&quot;live&quot;:false,&quot;noTip&quot;:false},{&quot;x&quot;:2,&quot;y&quot;:33,&quot;yt&quot;:&quot;33%&quot;,&quot;tt&quot;:&quot;2.0 weeks after release&quot;,&quot;live&quot;:false,&quot;noTip&quot;:false},{&quot;x&quot;:3,&quot;y&quot;:46,&quot;yt&quot;:&quot;46%&quot;,&quot;tt&quot;:&quot;3.0 weeks after release&quot;,&quot;live&quot;:false,&quot;noTip&quot;:false},{&quot;x&quot;:4,&quot;y&quot;:55,&quot;yt&quot;:&quot;55%&quot;,&quot;tt&quot;:&quot;4.0 weeks after release&quot;,&quot;live&quot;:false,&quot;noTip&quot;:false},{&quot;x&quot;:5,&quot;y&quot;:59,&quot;yt&quot;:&quot;59%&quot;,&quot;tt&quot;:&quot;5.0 weeks after release&quot;,&quot;live&quot;:true,&quot;noTip&quot;:false}]},{&quot;name&quot;:&quot;11.4&quot;,&quot;legend&quot;:&quot;11.4, released Sep 2&quot;,&quot;points&quot;:[{&quot;x&quot;:0,&quot;y&quot;:0,&quot;yt&quot;:&quot;0%&quot;,&quot;tt&quot;:&quot;0.0 weeks after release&quot;,&quot;live&quot;:false,&quot;noTip&quot;:true},{&quot;x&quot;:1,&quot;y&quot;:12,&quot;yt&quot;:&quot;12%&quot;,&quot;tt&quot;:&quot;1.0 weeks after release&quot;,&quot;live&quot;:false,&quot;noTip&quot;:false},{&quot;x&quot;:2,&quot;y&quot;:22,&quot;yt&quot;:&quot;22%&quot;,&quot;tt&quot;:&quot;2.0 weeks after release&quot;,&quot;live&quot;:false,&quot;noTip&quot;:false},{&quot;x&quot;:4,&quot;y&quot;:38,&quot;yt&quot;:&quot;38%&quot;,&quot;tt&quot;:&quot;4.0 weeks after release&quot;,&quot;live&quot;:false,&quot;noTip&quot;:false},{&quot;x&quot;:6,&quot;y&quot;:51,&quot;yt&quot;:&quot;51%&quot;,&quot;tt&quot;:&quot;6.0 weeks after release&quot;,&quot;live&quot;:false,&quot;noTip&quot;:false},{&quot;x&quot;:8,&quot;y&quot;:60,&quot;yt&quot;:&quot;60%&quot;,&quot;tt&quot;:&quot;8.0 weeks after release&quot;,&quot;live&quot;:false,&quot;noTip&quot;:false}]},{&quot;name&quot;:&quot;11.3&quot;,&quot;legend&quot;:&quot;11.3, released Jul 21&quot;,&quot;points&quot;:[{&quot;x&quot;:0,&quot;y&quot;:0,&quot;yt&quot;:&quot;0%&quot;,&quot;tt&quot;:&quot;0.0 weeks after release&quot;,&quot;live&quot;:false,&quot;noTip&quot;:true},{&quot;x&quot;:1,&quot;y&quot;:9,&quot;yt&quot;:&quot;9%&quot;,&quot;tt&quot;:&quot;1.0 weeks after release&quot;,&quot;live&quot;:false,&quot;noTip&quot;:false},{&quot;x&quot;:2,&quot;y&quot;:15,&quot;yt&quot;:&quot;15%&quot;,&quot;tt&quot;:&quot;2.0 weeks after release&quot;,&quot;live&quot;:false,&quot;noTip&quot;:false},{&quot;x&quot;:4,&quot;y&quot;:29,&quot;yt&quot;:&quot;29%&quot;,&quot;tt&quot;:&quot;4.0 weeks after release&quot;,&quot;live&quot;:false,&quot;noTip&quot;:false},{&quot;x&quot;:6,&quot;y&quot;:41,&quot;yt&quot;:&quot;41%&quot;,&quot;tt&quot;:&quot;6.0 weeks after release&quot;,&quot;live&quot;:false,&quot;noTip&quot;:false},{&quot;x&quot;:8,&quot;y&quot;:48,&quot;yt&quot;:&quot;48%&quot;,&quot;tt&quot;:&quot;8.0 weeks after release&quot;,&quot;live&quot;:false,&quot;noTip&quot;:false}]}],&quot;xMax&quot;:8,&quot;yMax&quot;:100,&quot;yTicks&quot;:[[0,&quot;0%&quot;],[25,&quot;25%&quot;],[50,&quot;50%&quot;],[75,&quot;75%&quot;],[100,&quot;100%&quot;]],&quot;xTicks&quot;:[[0,&quot;Release&quot;],[2,&quot;2 wk&quot;],[4,&quot;4 wk&quot;],[6,&quot;6 wk&quot;],[8,&quot;8 wk&quot;]],&quot;aria&quot;:&quot;Adoption of 11.5, 11.4, 11.3 by weeks since release. The table view has every number.&quot;,&quot;note&quot;:&quot;The last point on each line is today, part way through the week.&quot;,&quot;legendAlways&quot;:false}">
+                    <div class="chart">
+                      <div class="legend"><span><i class="key s1"></i>11.5, released Oct 20</span><span><i class="key s2"></i>11.4, released Sep 2</span><span><i class="key s3"></i>11.3, released Jul 21</span></div><svg viewBox="0 0 720 250" width="720" height="250" role="img" aria-label="Adoption of 11.5, 11.4, 11.3 by weeks since release. The table view has every number."><line x1="44" x2="596" y1="218" y2="218" class="baseline"></line><text x="36" y="222" text-anchor="end">0%</text><line x1="44" x2="596" y1="167" y2="167" class="gridline"></line><text x="36" y="171" text-anchor="end">25%</text><line x1="44" x2="596" y1="116" y2="116" class="gridline"></line><text x="36" y="120" text-anchor="end">50%</text><line x1="44" x2="596" y1="65" y2="65" class="gridline"></line><text x="36" y="69" text-anchor="end">75%</text><line x1="44" x2="596" y1="14" y2="14" class="gridline"></line><text x="36" y="18" text-anchor="end">100%</text><text x="44" y="240" text-anchor="middle">Release</text><text x="182" y="240" text-anchor="middle">2 wk</text><text x="320" y="240" text-anchor="middle">4 wk</text><text x="458" y="240" text-anchor="middle">6 wk</text><text x="596" y="240" text-anchor="middle">8 wk</text><path d="M44.0,218.0 L113.0,181.3 L182.0,150.7 L251.0,124.2 L320.0,105.8 L389.0,97.6" class="series s1" fill="none"></path><circle cx="389" cy="97.64" r="4" class="end s1 live"></circle><path d="M44.0,218.0 L113.0,193.5 L182.0,173.1 L320.0,140.5 L458.0,114.0 L596.0,95.6" class="series s2" fill="none"></path><circle cx="596" cy="95.6" r="4" class="end s2"></circle><path d="M44.0,218.0 L113.0,199.6 L182.0,187.4 L320.0,158.8 L458.0,134.4 L596.0,120.1" class="series s3" fill="none"></path><circle cx="596" cy="120.08" r="4" class="end s3"></circle><text x="605" y="99.6" class="series-label">11.4  60%</text><text x="398" y="114.6" class="series-label">11.5  59%</text><text x="605" y="129.6" class="series-label">11.3  48%</text><line y1="14" y2="218" class="crosshair" visibility="hidden"></line><rect x="44" y="14" width="552" height="204" fill="transparent" data-hit="line"></rect></svg><p class="chart-note">The last point on each line is today, part way through the week.</p>
+                    </div>
+                  </div>
+                  <div hidden="" class="table-wrap">
+                    <table>
+                      <caption class="sr-only">Adoption by weeks since release</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col"><span class="th-inner"><span>Release</span></span></th>
+                          <th scope="col" class="num"><span class="th-inner"><span>Weeks since release</span></span></th>
+                          <th scope="col" class="num"><span class="th-inner"><span>On this release or newer</span></span></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>11.5</td>
+                          <td class="num">1.0</td>
+                          <td class="num">18%</td>
+                        </tr>
+                        <tr>
+                          <td>11.5</td>
+                          <td class="num">2.0</td>
+                          <td class="num">33%</td>
+                        </tr>
+                        <tr>
+                          <td>11.5</td>
+                          <td class="num">3.0</td>
+                          <td class="num">46%</td>
+                        </tr>
+                        <tr>
+                          <td>11.5</td>
+                          <td class="num">4.0</td>
+                          <td class="num">55%</td>
+                        </tr>
+                        <tr>
+                          <td>11.5</td>
+                          <td class="num">5.0 (today)</td>
+                          <td class="num">59%</td>
+                        </tr>
+                        <tr>
+                          <td>11.4</td>
+                          <td class="num">1.0</td>
+                          <td class="num">12%</td>
+                        </tr>
+                        <tr>
+                          <td>11.4</td>
+                          <td class="num">2.0</td>
+                          <td class="num">22%</td>
+                        </tr>
+                        <tr>
+                          <td>11.4</td>
+                          <td class="num">4.0</td>
+                          <td class="num">38%</td>
+                        </tr>
+                        <tr>
+                          <td>11.4</td>
+                          <td class="num">6.0</td>
+                          <td class="num">51%</td>
+                        </tr>
+                        <tr>
+                          <td>11.4</td>
+                          <td class="num">8.0</td>
+                          <td class="num">60%</td>
+                        </tr>
+                        <tr>
+                          <td>11.3</td>
+                          <td class="num">1.0</td>
+                          <td class="num">9%</td>
+                        </tr>
+                        <tr>
+                          <td>11.3</td>
+                          <td class="num">2.0</td>
+                          <td class="num">15%</td>
+                        </tr>
+                        <tr>
+                          <td>11.3</td>
+                          <td class="num">4.0</td>
+                          <td class="num">29%</td>
+                        </tr>
+                        <tr>
+                          <td>11.3</td>
+                          <td class="num">6.0</td>
+                          <td class="num">41%</td>
+                        </tr>
+                        <tr>
+                          <td>11.3</td>
+                          <td class="num">8.0</td>
+                          <td class="num">48%</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Weekly activations and deactivations<button type="button" class="define-btn" data-define="activated" aria-label="How is &quot;Activated&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></h2>
+                  <p class="card-sub">Activations above the line, deactivations below. Dashed lines are releases.</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="view-toggle">
+                  <div class="view-toggle-bar">
+                    <div class="segmented" role="group" aria-label="Show as"><button type="button" data-vt="chart" data-fk="vt-chart" aria-pressed="true">Chart</button><button type="button" data-vt="table" data-fk="vt-table" aria-pressed="false">Table</button></div>
+                  </div>
+                  <div class="chart" data-chart="columns" data-spec="{&quot;columns&quot;:[{&quot;label&quot;:&quot;Sep 7&quot;,&quot;up&quot;:150,&quot;down&quot;:45,&quot;tt&quot;:&quot;Week of Sep 7&quot;,&quot;tl&quot;:[&quot;Activated: 150&quot;,&quot;120 first seen, 30 came back&quot;,&quot;Deactivated: 45&quot;,&quot;Net change: +105&quot;]},{&quot;label&quot;:&quot;Sep 14&quot;,&quot;up&quot;:165,&quot;down&quot;:50,&quot;tt&quot;:&quot;Week of Sep 14&quot;,&quot;tl&quot;:[&quot;Activated: 165&quot;,&quot;130 first seen, 35 came back&quot;,&quot;Deactivated: 50&quot;,&quot;Net change: +115&quot;]},{&quot;label&quot;:&quot;Sep 21&quot;,&quot;up&quot;:140,&quot;down&quot;:40,&quot;tt&quot;:&quot;Week of Sep 21&quot;,&quot;tl&quot;:[&quot;Activated: 140&quot;,&quot;110 first seen, 30 came back&quot;,&quot;Deactivated: 40&quot;,&quot;Net change: +100&quot;,&quot;Released: 11.4.1&quot;]},{&quot;label&quot;:&quot;Sep 28&quot;,&quot;up&quot;:180,&quot;down&quot;:55,&quot;tt&quot;:&quot;Week of Sep 28&quot;,&quot;tl&quot;:[&quot;Activated: 180&quot;,&quot;145 first seen, 35 came back&quot;,&quot;Deactivated: 55&quot;,&quot;Net change: +125&quot;]},{&quot;label&quot;:&quot;Oct 5&quot;,&quot;up&quot;:175,&quot;down&quot;:60,&quot;tt&quot;:&quot;Week of Oct 5&quot;,&quot;tl&quot;:[&quot;Activated: 175&quot;,&quot;140 first seen, 35 came back&quot;,&quot;Deactivated: 60&quot;,&quot;Net change: +115&quot;]},{&quot;label&quot;:&quot;Oct 12&quot;,&quot;up&quot;:160,&quot;down&quot;:45,&quot;tt&quot;:&quot;Week of Oct 12&quot;,&quot;tl&quot;:[&quot;Activated: 160&quot;,&quot;130 first seen, 30 came back&quot;,&quot;Deactivated: 45&quot;,&quot;Net change: +115&quot;]},{&quot;label&quot;:&quot;Oct 19&quot;,&quot;up&quot;:190,&quot;down&quot;:50,&quot;tt&quot;:&quot;Week of Oct 19&quot;,&quot;tl&quot;:[&quot;Activated: 190&quot;,&quot;150 first seen, 40 came back&quot;,&quot;Deactivated: 50&quot;,&quot;Net change: +140&quot;,&quot;Released: 11.5&quot;]},{&quot;label&quot;:&quot;Oct 26&quot;,&quot;up&quot;:205,&quot;down&quot;:65,&quot;tt&quot;:&quot;Week of Oct 26&quot;,&quot;tl&quot;:[&quot;Activated: 205&quot;,&quot;165 first seen, 40 came back&quot;,&quot;Deactivated: 65&quot;,&quot;Net change: +140&quot;]},{&quot;label&quot;:&quot;Nov 2&quot;,&quot;up&quot;:185,&quot;down&quot;:55,&quot;tt&quot;:&quot;Week of Nov 2&quot;,&quot;tl&quot;:[&quot;Activated: 185&quot;,&quot;150 first seen, 35 came back&quot;,&quot;Deactivated: 55&quot;,&quot;Net change: +130&quot;]},{&quot;label&quot;:&quot;Nov 9&quot;,&quot;up&quot;:170,&quot;down&quot;:50,&quot;tt&quot;:&quot;Week of Nov 9&quot;,&quot;tl&quot;:[&quot;Activated: 170&quot;,&quot;135 first seen, 35 came back&quot;,&quot;Deactivated: 50&quot;,&quot;Net change: +120&quot;]},{&quot;label&quot;:&quot;Nov 16&quot;,&quot;up&quot;:195,&quot;down&quot;:60,&quot;tt&quot;:&quot;Week of Nov 16&quot;,&quot;tl&quot;:[&quot;Activated: 195&quot;,&quot;155 first seen, 40 came back&quot;,&quot;Deactivated: 60&quot;,&quot;Net change: +135&quot;]},{&quot;label&quot;:&quot;Nov 23&quot;,&quot;up&quot;:210,&quot;down&quot;:70,&quot;tt&quot;:&quot;Week of Nov 23&quot;,&quot;tl&quot;:[&quot;Activated: 210&quot;,&quot;170 first seen, 40 came back&quot;,&quot;Deactivated: 70&quot;,&quot;Net change: +140&quot;]}],&quot;markers&quot;:[{&quot;at&quot;:2.142857142857143,&quot;label&quot;:&quot;11.4.1&quot;},{&quot;at&quot;:6.142857142857143,&quot;label&quot;:&quot;11.5&quot;}],&quot;upLabel&quot;:&quot;Activated&quot;,&quot;downLabel&quot;:&quot;Deactivated&quot;,&quot;aria&quot;:&quot;Activations and deactivations each week for Thrive Leads, the last 12 weeks. The table view has every number.&quot;,&quot;markerLegend&quot;:&quot;&quot;}">
+                    <div class="chart">
+                      <div class="legend"><span><i class="key s1"></i>Activated</span><span><i class="key s2"></i>Deactivated</span><span><i class="key release"></i>Release</span></div><svg viewBox="0 0 720 280" width="720" height="280" role="img" aria-label="Activations and deactivations each week for Thrive Leads, the last 12 weeks. The table view has every number."><line x1="44" x2="636" y1="26" y2="26" class="gridline"></line><text x="36" y="30" text-anchor="end">250</text><line x1="44" x2="636" y1="82" y2="82" class="gridline"></line><text x="36" y="86" text-anchor="end">125</text><line x1="44" x2="636" y1="138" y2="138" class="baseline"></line><text x="36" y="142" text-anchor="end">0</text><line x1="44" x2="636" y1="194" y2="194" class="gridline"></line><text x="36" y="198" text-anchor="end">125</text><line x1="44" x2="636" y1="250" y2="250" class="gridline"></line><text x="36" y="254" text-anchor="end">250</text><text x="68.67" y="270" text-anchor="middle">Sep 7</text><text x="167.33" y="270" text-anchor="middle">Sep 21</text><text x="266" y="270" text-anchor="middle">Oct 5</text><text x="364.67" y="270" text-anchor="middle">Oct 19</text><text x="463.33" y="270" text-anchor="middle">Nov 2</text><text x="562" y="270" text-anchor="middle">Nov 16</text><rect y="26" height="224" width="49.33" class="col-hover" visibility="hidden"></rect><path d="M55.67,137 V74.8 Q55.67,70.8 59.67,70.8 H77.67 Q81.67,70.8 81.67,74.8 V137 Z" class="col s1"></path><path d="M55.67,139 V154.16 Q55.67,158.16 59.67,158.16 H77.67 Q81.67,158.16 81.67,154.16 V139 Z" class="col s2"></path><path d="M105,137 V68.08 Q105,64.08 109,64.08 H127 Q131,64.08 131,68.08 V137 Z" class="col s1"></path><path d="M105,139 V156.4 Q105,160.4 109,160.4 H127 Q131,160.4 131,156.4 V139 Z" class="col s2"></path><path d="M154.33,137 V79.28 Q154.33,75.28 158.33,75.28 H176.33 Q180.33,75.28 180.33,79.28 V137 Z" class="col s1"></path><path d="M154.33,139 V151.92 Q154.33,155.92 158.33,155.92 H176.33 Q180.33,155.92 180.33,151.92 V139 Z" class="col s2"></path><path d="M203.67,137 V61.36 Q203.67,57.36 207.67,57.36 H225.67 Q229.67,57.36 229.67,61.36 V137 Z" class="col s1"></path><path d="M203.67,139 V158.64 Q203.67,162.64 207.67,162.64 H225.67 Q229.67,162.64 229.67,158.64 V139 Z" class="col s2"></path><path d="M253,137 V63.6 Q253,59.6 257,59.6 H275 Q279,59.6 279,63.6 V137 Z" class="col s1"></path><path d="M253,139 V160.88 Q253,164.88 257,164.88 H275 Q279,164.88 279,160.88 V139 Z" class="col s2"></path><path d="M302.33,137 V70.32 Q302.33,66.32 306.33,66.32 H324.33 Q328.33,66.32 328.33,70.32 V137 Z" class="col s1"></path><path d="M302.33,139 V154.16 Q302.33,158.16 306.33,158.16 H324.33 Q328.33,158.16 328.33,154.16 V139 Z" class="col s2"></path><path d="M351.67,137 V56.88 Q351.67,52.88 355.67,52.88 H373.67 Q377.67,52.88 377.67,56.88 V137 Z" class="col s1"></path><path d="M351.67,139 V156.4 Q351.67,160.4 355.67,160.4 H373.67 Q377.67,160.4 377.67,156.4 V139 Z" class="col s2"></path><path d="M401,137 V50.16 Q401,46.16 405,46.16 H423 Q427,46.16 427,50.16 V137 Z" class="col s1"></path><path d="M401,139 V163.12 Q401,167.12 405,167.12 H423 Q427,167.12 427,163.12 V139 Z" class="col s2"></path><path d="M450.33,137 V59.12 Q450.33,55.12 454.33,55.12 H472.33 Q476.33,55.12 476.33,59.12 V137 Z" class="col s1"></path><path d="M450.33,139 V158.64 Q450.33,162.64 454.33,162.64 H472.33 Q476.33,162.64 476.33,158.64 V139 Z" class="col s2"></path><path d="M499.67,137 V65.84 Q499.67,61.84 503.67,61.84 H521.67 Q525.67,61.84 525.67,65.84 V137 Z" class="col s1"></path><path d="M499.67,139 V156.4 Q499.67,160.4 503.67,160.4 H521.67 Q525.67,160.4 525.67,156.4 V139 Z" class="col s2"></path><path d="M549,137 V54.64 Q549,50.64 553,50.64 H571 Q575,50.64 575,54.64 V137 Z" class="col s1"></path><path d="M549,139 V160.88 Q549,164.88 553,164.88 H571 Q575,164.88 575,160.88 V139 Z" class="col s2"></path><path d="M598.33,137 V47.92 Q598.33,43.92 602.33,43.92 H620.33 Q624.33,43.92 624.33,47.92 V137 Z" class="col s1"></path><path d="M598.33,139 V165.36 Q598.33,169.36 602.33,169.36 H620.33 Q624.33,169.36 624.33,165.36 V139 Z" class="col s2"></path><line x1="149.71" x2="149.71" y1="22" y2="250" class="release-line"></line><text x="149.71" y="17" class="release-label">11.4.1</text><line x1="347.05" x2="347.05" y1="22" y2="250" class="release-line"></line><text x="347.05" y="17" class="release-label">11.5</text><text x="644" y="130" class="series-label">Activated</text><text x="644" y="155" class="series-label">Deactivated</text><rect x="44" y="26" width="49.33" height="224" fill="transparent" data-hit="col" data-i="0"></rect><rect x="93.33" y="26" width="49.33" height="224" fill="transparent" data-hit="col" data-i="1"></rect><rect x="142.67" y="26" width="49.33" height="224" fill="transparent" data-hit="col" data-i="2"></rect><rect x="192" y="26" width="49.33" height="224" fill="transparent" data-hit="col" data-i="3"></rect><rect x="241.33" y="26" width="49.33" height="224" fill="transparent" data-hit="col" data-i="4"></rect><rect x="290.67" y="26" width="49.33" height="224" fill="transparent" data-hit="col" data-i="5"></rect><rect x="340" y="26" width="49.33" height="224" fill="transparent" data-hit="col" data-i="6"></rect><rect x="389.33" y="26" width="49.33" height="224" fill="transparent" data-hit="col" data-i="7"></rect><rect x="438.67" y="26" width="49.33" height="224" fill="transparent" data-hit="col" data-i="8"></rect><rect x="488" y="26" width="49.33" height="224" fill="transparent" data-hit="col" data-i="9"></rect><rect x="537.33" y="26" width="49.33" height="224" fill="transparent" data-hit="col" data-i="10"></rect><rect x="586.67" y="26" width="49.33" height="224" fill="transparent" data-hit="col" data-i="11"></rect></svg></div>
+                  </div>
+                  <div hidden="" class="table-wrap">
+                    <table>
+                      <caption class="sr-only">Activations by week</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col"><span class="th-inner"><span>Week</span></span></th>
+                          <th scope="col" class="num"><span class="th-inner"><span>Activated</span><button type="button" class="define-btn" data-define="activated" aria-label="How is &quot;Activated&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></span></th>
+                          <th scope="col" class="num"><span class="th-inner"><span>First seen</span><button type="button" class="define-btn" data-define="first_seen" aria-label="How is &quot;First seen&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></span></th>
+                          <th scope="col" class="num"><span class="th-inner"><span>Came back</span><button type="button" class="define-btn" data-define="came_back" aria-label="How is &quot;Came back&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></span></th>
+                          <th scope="col" class="num"><span class="th-inner"><span>Deactivated</span><button type="button" class="define-btn" data-define="deactivated" aria-label="How is &quot;Deactivated&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></span></th>
+                          <th scope="col" class="num"><span class="th-inner"><span>Net change</span><button type="button" class="define-btn" data-define="net_change" aria-label="How is &quot;Net change&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></span></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <th scope="row">Week of Sep 7</th>
+                          <td class="num">150</td>
+                          <td class="num">120</td>
+                          <td class="num">30</td>
+                          <td class="num">45</td>
+                          <td class="num">+105</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">Week of Sep 14</th>
+                          <td class="num">165</td>
+                          <td class="num">130</td>
+                          <td class="num">35</td>
+                          <td class="num">50</td>
+                          <td class="num">+115</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">Week of Sep 21</th>
+                          <td class="num">140</td>
+                          <td class="num">110</td>
+                          <td class="num">30</td>
+                          <td class="num">40</td>
+                          <td class="num">+100</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">Week of Sep 28</th>
+                          <td class="num">180</td>
+                          <td class="num">145</td>
+                          <td class="num">35</td>
+                          <td class="num">55</td>
+                          <td class="num">+125</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">Week of Oct 5</th>
+                          <td class="num">175</td>
+                          <td class="num">140</td>
+                          <td class="num">35</td>
+                          <td class="num">60</td>
+                          <td class="num">+115</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">Week of Oct 12</th>
+                          <td class="num">160</td>
+                          <td class="num">130</td>
+                          <td class="num">30</td>
+                          <td class="num">45</td>
+                          <td class="num">+115</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">Week of Oct 19</th>
+                          <td class="num">190</td>
+                          <td class="num">150</td>
+                          <td class="num">40</td>
+                          <td class="num">50</td>
+                          <td class="num">+140</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">Week of Oct 26</th>
+                          <td class="num">205</td>
+                          <td class="num">165</td>
+                          <td class="num">40</td>
+                          <td class="num">65</td>
+                          <td class="num">+140</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">Week of Nov 2</th>
+                          <td class="num">185</td>
+                          <td class="num">150</td>
+                          <td class="num">35</td>
+                          <td class="num">55</td>
+                          <td class="num">+130</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">Week of Nov 9</th>
+                          <td class="num">170</td>
+                          <td class="num">135</td>
+                          <td class="num">35</td>
+                          <td class="num">50</td>
+                          <td class="num">+120</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">Week of Nov 16</th>
+                          <td class="num">195</td>
+                          <td class="num">155</td>
+                          <td class="num">40</td>
+                          <td class="num">60</td>
+                          <td class="num">+135</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">Week of Nov 23</th>
+                          <td class="num">210</td>
+                          <td class="num">170</td>
+                          <td class="num">40</td>
+                          <td class="num">70</td>
+                          <td class="num">+140</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="tab-panel-states" aria-labelledby="tab-states" tabindex="0" hidden="">
+            <div class="card-grid">
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <h2 class="card-title">Empty</h2>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="state"><span class="state-icon" aria-hidden="true">i</span><p>No integrations are connected yet.</p>
+                  </div>
+                </div>
+              </section>
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <h2 class="card-title">Not enough data</h2>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="state"><span class="state-icon" aria-hidden="true">…</span><strong>Not enough data yet</strong><p>A rate needs 100 sites in the group. This group has about 60.</p>
+                  </div>
+                </div>
+              </section>
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <h2 class="card-title">Error</h2>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="state is-error" role="alert"><span class="state-icon" aria-hidden="true">!</span><strong>That didn't load</strong><p>The demo server did not answer.</p><button type="button" class="btn" data-sg-toast="Trying again">Try again</button></div>
+                </div>
+              </section>
+            </div>
+          </div>
+        <!-- /region:panels --></div>
+
+        <section class="card" data-region="services"><!-- region:services -->
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Which services do sites use?<button type="button" class="define-btn" data-define="retirement_check" aria-label="How is &quot;Retirement check&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></h2>
+              <p class="card-sub">3 services cover 80% of live use. 1 is a candidate to retire.</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="table-wrap has-foot has-click">
+              <table>
+                <caption class="sr-only">Integrations</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" aria-sort="none" data-sort-type="text"><span class="th-inner"><button type="button" class="sort" data-fk="sort-name">Service<span class="sort-mark" aria-hidden="true">↕</span></button></span></th>
+                    <th scope="col" class="num" aria-sort="none" data-sort-type="number"><span class="th-inner"><button type="button" class="sort" data-fk="sort-connected">Connected<span class="sort-mark" aria-hidden="true">↕</span></button><button type="button" class="define-btn" data-define="set_up" aria-label="How is &quot;Set up&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></span></th>
+                    <th scope="col" class="num" aria-sort="descending" data-sort-type="number"><span class="th-inner"><button type="button" class="sort active" data-fk="sort-live">Used on a live form<span class="sort-mark" aria-hidden="true">▼</span></button><button type="button" class="define-btn" data-define="used_live_form" aria-label="How is &quot;Used on a live form&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></span></th>
+                    <th scope="col" class="num" aria-sort="none" data-sort-type="number"><span class="th-inner"><button type="button" class="sort" data-fk="sort-used12">Used in 12 months<span class="sort-mark" aria-hidden="true">↕</span></button><button type="button" class="define-btn" data-define="used_12m" aria-label="How is &quot;Used in the last 12 months&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></span></th>
+                    <th scope="col" class="num" aria-sort="none" data-sort-type="number"><span class="th-inner"><button type="button" class="sort" data-fk="sort-volume">Share of volume<span class="sort-mark" aria-hidden="true">↕</span></button><button type="button" class="define-btn" data-define="share_of_volume" aria-label="How is &quot;Share of volume&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></span></th>
+                    <th scope="col" class="num"><span class="th-inner"><span>Relied on alone</span><button type="button" class="define-btn" data-define="relied_alone" aria-label="How is &quot;Relied on alone&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="is-click">
+                    <th scope="row" data-sort="Kit (ConvertKit)"><a class="row-link" href="styleguide.html?tab=versions&amp;service=Kit%20(ConvertKit)">Kit (ConvertKit)</a></th>
+                    <td class="num" data-sort="38">38%</td>
+                    <td class="num" data-sort="27">27%</td>
+                    <td class="num" data-sort="31">31%</td>
+                    <td class="num" data-sort="41">41%</td>
+                    <td class="num">about 25</td>
+                  </tr>
+                  <tr class="is-click">
+                    <th scope="row" data-sort="Mailchimp"><a class="row-link" href="styleguide.html?tab=versions&amp;service=Mailchimp">Mailchimp</a></th>
+                    <td class="num" data-sort="29">29%</td>
+                    <td class="num" data-sort="21">21%</td>
+                    <td class="num" data-sort="25">25%</td>
+                    <td class="num" data-sort="38">38%</td>
+                    <td class="num">about 15</td>
+                  </tr>
+                  <tr class="is-click">
+                    <th scope="row" data-sort="AWeber"><a class="row-link" href="styleguide.html?tab=versions&amp;service=AWeber">AWeber</a></th>
+                    <td class="num" data-sort="6">6%</td>
+                    <td class="num" data-sort="3">3%</td>
+                    <td class="num" data-sort="4">4%</td>
+                    <td class="num" data-sort="21">21%</td>
+                    <td class="num">fewer than 10</td>
+                  </tr>
+                  <tr class="is-click">
+                    <th scope="row" data-sort="Sendy"><a class="row-link" href="styleguide.html?tab=versions&amp;service=Sendy">Sendy</a></th>
+                    <td class="num" data-sort="1">1%</td>
+                    <td class="num">fewer than 10</td>
+                    <td class="num" data-sort="1">1%</td>
+                    <td class="num" data-sort="0">0%</td>
+                    <td class="num">none</td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <th scope="row">All services</th>
+                    <td class="num">62%</td>
+                    <td class="num">45%</td>
+                    <td class="num">55%</td>
+                    <td class="num">100%</td>
+                    <td class="num">about 40</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        <!-- /region:services --></section>
+
+        <section class="sg-section" data-region="bars"><!-- region:bars -->
+          <h2>Bar list, small multiples</h2>
+          <p class="sg-note">Bars on one scale across cards so they compare honestly. A share of 1 to 9 sites shows "fewer than 10".</p>
+          <div class="card-grid">
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Thrive Leads</h2>
+                </div>
+              </div>
+              <div class="card-body">
+                <ul class="bars">
+                  <li>
+                    <div class="bar-row" data-tip="[&quot;52%&quot;,&quot;PHP 8.3: 210 sites&quot;]">
+                      <div class="bar-name"><span>PHP 8.3</span><span class="bar-sub"><span class="status status-good"><span class="status-icon" aria-hidden="true">✓</span>Supported</span></span></div>
+                      <div class="bar-track" aria-hidden="true">
+                        <div class="bar-fill" style="width: 86.66666666666667%">
+                        </div>
+                      </div>
+                      <div class="bar-value">52%<small>210</small></div>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="bar-row" data-tip="[&quot;27%&quot;,&quot;PHP 8.2: 110 sites&quot;]">
+                      <div class="bar-name"><span>PHP 8.2</span><span class="bar-sub"><span class="status status-good"><span class="status-icon" aria-hidden="true">✓</span>Supported</span></span></div>
+                      <div class="bar-track" aria-hidden="true">
+                        <div class="bar-fill" style="width: 45%">
+                        </div>
+                      </div>
+                      <div class="bar-value">27%<small>110</small></div>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="bar-row" data-tip="[&quot;14%&quot;,&quot;PHP 8.1: 55 sites&quot;]">
+                      <div class="bar-name"><span>PHP 8.1</span><span class="bar-sub"><span class="status status-warning"><span class="status-icon" aria-hidden="true">!</span>Security fixes only</span></span></div>
+                      <div class="bar-track" aria-hidden="true">
+                        <div class="bar-fill" style="width: 23.333333333333332%">
+                        </div>
+                      </div>
+                      <div class="bar-value">14%<small>55</small></div>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="bar-row is-hidden">
+                      <div class="bar-name"><span>PHP 7.4</span><span class="bar-sub"><span class="status status-critical"><span class="status-icon" aria-hidden="true">×</span>End of life</span></span></div>
+                      <div class="bar-track" aria-hidden="true">
+                      </div>
+                      <div class="bar-value">fewer than 10</div>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="bar-row is-other" data-tip="[&quot;7%&quot;,&quot;Other: 30 sites&quot;]">
+                      <div class="bar-name"><span>Other</span></div>
+                      <div class="bar-track" aria-hidden="true">
+                        <div class="bar-fill is-other" style="width: 11.666666666666666%">
+                        </div>
+                      </div>
+                      <div class="bar-value">7%<small>30</small></div>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </section>
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Thrive Apprentice</h2>
+                </div>
+              </div>
+              <div class="card-body">
+                <ul class="bars">
+                  <li>
+                    <div class="bar-row" data-tip="[&quot;41%&quot;,&quot;PHP 8.3: 110 sites&quot;]">
+                      <div class="bar-name"><span>PHP 8.3</span><span class="bar-sub"><span class="status status-good"><span class="status-icon" aria-hidden="true">✓</span>Supported</span></span></div>
+                      <div class="bar-track" aria-hidden="true">
+                        <div class="bar-fill" style="width: 68.33333333333333%">
+                        </div>
+                      </div>
+                      <div class="bar-value">41%<small>110</small></div>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="bar-row" data-tip="[&quot;30%&quot;,&quot;PHP 8.2: 80 sites&quot;]">
+                      <div class="bar-name"><span>PHP 8.2</span><span class="bar-sub"><span class="status status-good"><span class="status-icon" aria-hidden="true">✓</span>Supported</span></span></div>
+                      <div class="bar-track" aria-hidden="true">
+                        <div class="bar-fill" style="width: 50%">
+                        </div>
+                      </div>
+                      <div class="bar-value">30%<small>80</small></div>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="bar-row" data-tip="[&quot;18%&quot;,&quot;PHP 8.1: 50 sites&quot;]">
+                      <div class="bar-name"><span>PHP 8.1</span><span class="bar-sub"><span class="status status-warning"><span class="status-icon" aria-hidden="true">!</span>Security fixes only</span></span></div>
+                      <div class="bar-track" aria-hidden="true">
+                        <div class="bar-fill" style="width: 30%">
+                        </div>
+                      </div>
+                      <div class="bar-value">18%<small>50</small></div>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="bar-row is-hidden">
+                      <div class="bar-name"><span>PHP 7.4</span><span class="bar-sub"><span class="status status-critical"><span class="status-icon" aria-hidden="true">×</span>End of life</span></span></div>
+                      <div class="bar-track" aria-hidden="true">
+                      </div>
+                      <div class="bar-value">fewer than 10</div>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="bar-row is-other" data-tip="[&quot;11%&quot;,&quot;Other: 30 sites&quot;]">
+                      <div class="bar-name"><span>Other</span></div>
+                      <div class="bar-track" aria-hidden="true">
+                        <div class="bar-fill is-other" style="width: 18.333333333333332%">
+                        </div>
+                      </div>
+                      <div class="bar-value">11%<small>30</small></div>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </section>
+          </div>
+        <!-- /region:bars --></section>
+
+        <section class="sg-section" data-region="status"><!-- region:status -->
+          <h2>Status, badges, callouts</h2>
+          <p class="sg-note">Status always has an icon and a label. The accent marks what needs a decision.</p>
+          <div class="sg-row"><span class="status status-good"><span class="status-icon" aria-hidden="true">✓</span>Supported</span><span class="status status-warning"><span class="status-icon" aria-hidden="true">!</span>Security fixes only</span><span class="status status-serious"><span class="status-icon" aria-hidden="true">‖</span>Deactivated</span><span class="status status-critical"><span class="status-icon" aria-hidden="true">×</span>End of life</span><span class="status status-neutral"><span class="status-icon" aria-hidden="true">?</span>Unknown</span><span class="badge">Latest</span><span class="badge">2 behind</span><span class="badge accent">Needs attention</span></div>
+          <div class="callout"><span class="callout-text">PHP 8.1 loses security fixes on Jan 1. Sites on unsupported PHP go from 18% to 44%.</span><a href="php.html?tab=whatif">See why →</a></div>
+          <div class="callout is-quiet"><span class="callout-text">All clear. Nothing changed that needs a decision this week.</span></div>
+        <!-- /region:status --></section>
+
+        <section class="sg-section" data-region="defs"><!-- region:defs -->
+          <h2>Definitions, toasts, buttons</h2>
+          <p class="sg-note">Select the ? to read how a measure is counted. Esc closes it.</p>
+          <div class="sg-row"><span>4-week deactivation rate <button type="button" class="define-btn" data-define="deactivation_rate_4w" aria-label="How is &quot;4-week deactivation rate&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></span><span>Fewer than 10 <button type="button" class="define-btn" data-define="fewer_than_10" aria-label="How is &quot;Fewer than 10&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></span><button type="button" class="btn" data-sg-toast="Link copied">Show a toast</button><button type="button" class="btn" data-sg-toast="undo">Toast with Undo</button><button type="button" class="btn btn-primary">Primary (one per page)</button><button type="button" class="btn-link">Text link button</button><div class="segmented" role="group" aria-label="Example"><button type="button" data-fk="seg-Example-dashboard" aria-pressed="true" data-param="seg" data-value="dashboard">Dashboard</button><button type="button" data-fk="seg-Example-site" aria-pressed="false" data-param="seg" data-value="site">Site</button></div>
+          </div>
+        <!-- /region:defs --></section>
+
+        <section class="sg-section">
+          <h2>Color tokens</h2>
+          <p class="sg-note">Data colors are separate from the accent. The accent never colors a data mark.</p>
+          <div class="sg-swatches">
+            <div class="sg-swatch"><i style="background: var(--bg)"></i>--bg</div>
+            <div class="sg-swatch"><i style="background: var(--surface)"></i>--surface</div>
+            <div class="sg-swatch"><i style="background: var(--surface-2)"></i>--surface-2</div>
+            <div class="sg-swatch"><i style="background: var(--surface-3)"></i>--surface-3</div>
+            <div class="sg-swatch"><i style="background: var(--border)"></i>--border</div>
+            <div class="sg-swatch"><i style="background: var(--border-strong)"></i>--border-strong</div>
+            <div class="sg-swatch"><i style="background: var(--text)"></i>--text</div>
+            <div class="sg-swatch"><i style="background: var(--text-2)"></i>--text-2</div>
+            <div class="sg-swatch"><i style="background: var(--text-3)"></i>--text-3</div>
+            <div class="sg-swatch"><i style="background: var(--accent)"></i>--accent</div>
+            <div class="sg-swatch"><i style="background: var(--accent-soft)"></i>--accent-soft</div>
+          </div>
+          <div class="sg-swatches">
+            <div class="sg-swatch"><i style="background: var(--series-1)"></i>--series-1</div>
+            <div class="sg-swatch"><i style="background: var(--series-2)"></i>--series-2</div>
+            <div class="sg-swatch"><i style="background: var(--series-3)"></i>--series-3</div>
+            <div class="sg-swatch"><i style="background: var(--ord-light)"></i>--ord-light</div>
+            <div class="sg-swatch"><i style="background: var(--ord-dark)"></i>--ord-dark</div>
+            <div class="sg-swatch"><i style="background: var(--good)"></i>--good</div>
+            <div class="sg-swatch"><i style="background: var(--warning)"></i>--warning</div>
+            <div class="sg-swatch"><i style="background: var(--serious)"></i>--serious</div>
+            <div class="sg-swatch"><i style="background: var(--critical)"></i>--critical</div>
+            <div class="sg-swatch"><i style="background: var(--neutral)"></i>--neutral</div>
+          </div>
+        </section>
+
+        <section class="sg-section">
+          <h2>Type scale</h2>
+          <p class="sg-note">Sizes 12, 13, 14, 16, 20 and 28; weights 400, 500 and 600.</p>
+          <div class="sg-type">
+            <div style="font-size: 28px; font-weight: 600">28 semibold, 410 sites</div>
+            <div style="font-size: 20px; font-weight: 600">20 semibold, page title</div>
+            <div style="font-size: 16px; font-weight: 600">16 semibold, card title</div>
+            <div>14 regular, body text and table cells</div>
+            <div class="muted" style="font-size: 13px">13 regular, notes and filters</div>
+            <div class="muted" style="font-size: 12px">12 regular, chart labels and captions</div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="nav-scrim" id="nav-scrim" hidden></div>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-inner" id="drawer-body"></div>
+  </aside>
+
+  <div class="modal" id="access-log" role="dialog" aria-modal="true" aria-labelledby="access-log-title" hidden>
+    <div class="modal-card">
+      <div class="card-head">
+        <h2 class="card-title" id="access-log-title">Access log</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Close">&times;</button>
+      </div>
+      <p class="muted">Who looked at or exported personal data, newest first.</p>
+      <div class="table-wrap" id="access-log-body"></div>
+    </div>
+  </div>
+
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="assets/static-api.js"></script>
+  <script src="assets/glossary.js"></script>
+  <script src="assets/screens.js"></script>
+  <script src="assets/pages/styleguide.js"></script>
+</body>
+</html>

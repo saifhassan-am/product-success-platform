@@ -199,7 +199,7 @@ cron();
 showStage($endpoint);
 pause($delay);
 
-say('9. Riley upgrades PHP from 8.1 to 8.3', 'The daily check on an admin page notices it. The profile is overwritten in place; no history is kept.');
+say('9. Riley upgrades PHP from 8.1 to 8.3', 'The daily check on an admin page notices it. The profile is overwritten in place; no history is kept. Versions are sent to two numbers.');
 WP_Shim::$site['logged_in_admin'] = true;
 WP_Shim::$site['php_version'] = '8.3.27';
 Thrive_Success_Client::on_admin_load();

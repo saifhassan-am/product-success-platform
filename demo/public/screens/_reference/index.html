@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product Success Console (demo)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="pages/customers.css">
+  <link rel="stylesheet" href="pages/activations.css">
+  <link rel="stylesheet" href="pages/overview.css">
+  <link rel="stylesheet" href="pages/releases.css">
+  <link rel="stylesheet" href="pages/onboarding.css">
+  <link rel="stylesheet" href="pages/php.css">
+  <link rel="stylesheet" href="pages/wordpress.css">
+  <link rel="stylesheet" href="pages/languages.css">
+  <link rel="stylesheet" href="pages/features.css">
+  <link rel="stylesheet" href="pages/integrations.css">
+  <link rel="stylesheet" href="pages/_styleguide.css">
+</head>
+<body>
+  <a class="skip" href="#view">Skip to the page</a>
+
+  <div class="topbar">
+    <button type="button" class="btn" id="nav-toggle" aria-controls="sidebar" aria-expanded="false">Menu</button>
+    <span class="brand-name">Product Success</span>
+    <span class="demo-badge">Demo data</span>
+  </div>
+
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Console">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Product Success</span>
+      </div>
+
+      <nav class="nav" aria-label="Pages">
+        <div class="nav-group">
+          <h2 class="nav-heading">Support</h2>
+          <a class="nav-link" href="#/customers" data-route="customers">Customers</a>
+        </div>
+        <div class="nav-group">
+          <h2 class="nav-heading">Product insights</h2>
+          <a class="nav-link" href="#/insights" data-route="insights" data-exact>Overview</a>
+          <a class="nav-link" href="#/insights/releases" data-route="insights/releases">Releases</a>
+          <a class="nav-link" href="#/insights/php" data-route="insights/php">PHP</a>
+          <a class="nav-link" href="#/insights/wordpress" data-route="insights/wordpress">WordPress</a>
+          <a class="nav-link" href="#/insights/languages" data-route="insights/languages">Languages</a>
+          <a class="nav-link" href="#/insights/features" data-route="insights/features">Features</a>
+          <a class="nav-link" href="#/insights/integrations" data-route="insights/integrations">Integrations</a>
+          <a class="nav-link" href="#/insights/onboarding" data-route="insights/onboarding">Onboarding</a>
+          <a class="nav-link" href="#/activations" data-route="activations">Activations</a>
+        </div>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="segmented" role="group" aria-label="Viewing as">
+          <button type="button" data-role="support" aria-pressed="true">Support</button>
+          <button type="button" data-role="pm" aria-pressed="false">Product</button>
+        </div>
+        <label class="switch" title="Refresh every few seconds, for watching the simulator">
+          <input type="checkbox" id="live">
+          <span>Live</span>
+        </label>
+        <button type="button" class="btn" id="open-access-log">Access log</button>
+        <p class="demo-note"><span class="demo-badge" title="Every person, site and number here is invented">Demo data</span></p>
+      </div>
+    </aside>
+
+    <main id="view" tabindex="-1" aria-live="off">
+      <noscript><p class="page-note">This console needs JavaScript.</p></noscript>
+    </main>
+  </div>
+
+  <div class="nav-scrim" id="nav-scrim" hidden></div>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-inner" id="drawer-body"></div>
+  </aside>
+
+  <div class="modal" id="access-log" role="dialog" aria-modal="true" aria-labelledby="access-log-title" hidden>
+    <div class="modal-card">
+      <div class="card-head">
+        <h2 class="card-title" id="access-log-title">Access log</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Close">&times;</button>
+      </div>
+      <p class="muted">Who looked at or exported personal data, newest first.</p>
+      <div class="table-wrap" id="access-log-body"></div>
+    </div>
+  </div>
+
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="../assets/static-api.js"></script>
+  <script src="core.js"></script>
+  <script src="glossary.js"></script>
+  <script src="pages/customers.js"></script>
+  <script src="pages/activations.js"></script>
+  <script src="pages/overview.js"></script>
+  <script src="pages/releases.js"></script>
+  <script src="pages/onboarding.js"></script>
+  <script src="pages/php.js"></script>
+  <script src="pages/wordpress.js"></script>
+  <script src="pages/languages.js"></script>
+  <script src="pages/features.js"></script>
+  <script src="pages/integrations.js"></script>
+  <script src="pages/_styleguide.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+[
+  { "name": "Spanish, All products (default)", "ref": "_reference/index.html#/insights/languages/es?product=all", "screen": "language.html?code=es&product=all" },
+  { "name": "Spanish, Thrive Leads", "ref": "_reference/index.html#/insights/languages/es?product=tl", "screen": "language.html?code=es&product=tl" },
+  { "name": "Spanish, sort kept", "ref": "_reference/index.html#/insights/languages/es?product=all&sort=label&dir=asc", "screen": "language.html?code=es&product=all&sort=label&dir=asc" },
+  { "name": "German, All products", "ref": "_reference/index.html#/insights/languages/de?product=all", "screen": "language.html?code=de&product=all" },
+  { "name": "English, Thrive Quiz Builder", "ref": "_reference/index.html#/insights/languages/en?product=tqb", "screen": "language.html?code=en&product=tqb" },
+  { "name": "No page for this language (German in Quiz Builder)", "ref": "_reference/index.html#/insights/languages/de?product=tqb", "screen": "language.html?code=de&product=tqb" },
+  { "name": "No page for this language (unknown code)", "ref": "_reference/index.html#/insights/languages/xx?product=all", "screen": "language.html?code=xx&product=all" }
+]

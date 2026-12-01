@@ -1,0 +1,18 @@
+/* Overview page styles. Tokens only. */
+.ov-attention { display: grid; gap: 8px; }
+.ov-h2 { font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 4px; }
+.ov-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 899px) { .ov-grid { grid-template-columns: 1fr; } }
+.ov-body { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.ov-headline { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
+.ov-value { font-size: 28px; font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.ov-label { font-size: 14px; color: var(--text-2); flex: 1 1 160px; min-width: 0; }
+.ov-compare { font-size: 13px; color: var(--text-3); }
+.ov-rows { list-style: none; margin: 0; padding: 8px 0 0; border-top: 1px solid var(--border); display: grid; gap: 4px; }
+.ov-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 4px; padding: 8px 0; align-items: baseline; }
+.ov-row-label { font-size: 14px; min-width: 0; overflow-wrap: anywhere; }
+.ov-row-value { font-size: 13px; color: var(--text-2); text-align: right; font-variant-numeric: tabular-nums; }
+.ov-track { grid-column: 1 / -1; height: 4px; background: var(--surface-2); border-radius: 2px; overflow: hidden; }
+.ov-track i { display: block; height: 100%; background: var(--series-1); border-radius: 0 4px 4px 0; }
+.ov-title-end { white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
+.ov-grid .card-title { display: block; }

@@ -22,7 +22,7 @@ if (!is_dir($out) && !mkdir($out, 0777, true)) {
 
 require dirname(__DIR__) . '/src/bootstrap.php';
 
-Time::freeze(time());
+Time::freeze(Time::now());
 $products = array_column(Console::products(), 'code');
 
 // Load today's list once per product, the way the console does on open. That's
@@ -62,8 +62,44 @@ foreach ($products as $p) {
     }
     $write("$p.json", ['summary' => Console::summary($p), 'rows' => $rows]);
     $write("$p-sites.json", $sites);
+
+    // Insights is already aggregated and rounded, so the browser copy gets the same
+    // published bundles the server returns, one per segment.
+    $insights = ['' => Insights::bundle($p, null)];
+    foreach (Insights::segmentKeys($p) as $key) {
+        $insights[$key] = Insights::bundle($p, $key);
+    }
+    $write("$p-insights.json", $insights);
     $counts[] = count($rows) . " $p";
 }
+
+// The Activations page: one published bundle per product choice and period.
+$activations = [];
+foreach (array_merge(['all'], $products) as $code) {
+    foreach (Activations::PERIODS as $weeks) {
+        $activations["$code|$weeks"] = Activations::bundle($code, $weeks);
+    }
+}
+$write('activations.json', $activations);
+
+// The published views behind the redesigned pages: views/{name}.json holds one bundle per
+// allowed parameter combination, keyed by the canonical key (parameter names in alphabetical
+// order, name=value joined by &, empty values included). views/index.json tells the browser
+// which parameters each view takes, so it can validate a request the way the server does.
+if (!is_dir("$out/views") && !mkdir("$out/views", 0777, true)) {
+    fwrite(STDERR, "Can't create $out/views\n");
+    exit(1);
+}
+$viewFiles = [];
+$viewCount = 0;
+foreach (Views::all() as $v) {
+    $viewFiles[$v['name']][$v['key']] = Views::get($v['name'], $v['query']);
+    $viewCount++;
+}
+foreach ($viewFiles as $name => $bundles) {
+    $write("views/$name.json", $bundles);
+}
+$write('views/index.json', Views::catalog());
 
 $write('meta.json', [
     'generated_at' => Time::iso(),
@@ -72,4 +108,4 @@ $write('meta.json', [
     'access_log' => $accessLog,
 ]);
 
-echo 'Exported ' . implode(', ', $counts) . " sites to $out\n";
+echo 'Exported ' . implode(', ', $counts) . " sites and $viewCount published views to $out\n";

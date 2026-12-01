@@ -45,7 +45,7 @@ final class Console
 
         $rows = Db::all(
             "SELECT sp.*, i.tier, i.account_id, i.registered_at,
-                    p.site_name, p.site_url, p.php_version, p.wp_version, p.db_version, p.locale, p.multisite, p.environment,
+                    p.site_name, p.site_url, p.php_version, p.wp_version, p.db_version, p.locale, p.admin_locale, p.multisite, p.environment,
                     p.theme, p.ttb_active, p.thrive_products, p.dashboard_version, p.other_plugins, p.last_admin_seen_at,
                     p.consent_version, p.updated_at AS profile_updated_at,
                     a.name AS account_name, a.email AS account_email, a.plan, a.help_consent
@@ -610,7 +610,7 @@ final class Console
         $timeline = [];
         foreach (Db::all(
             "SELECT name, occurred_at, properties FROM events WHERE install_id = ? AND product = ?
-             AND name IN ('plugin_activated', 'plugin_deactivated', 'plugin_uninstalled', 'plugin_updated', 'backfill') ORDER BY occurred_at DESC LIMIT 40",
+             AND name IN ('plugin_activated', 'plugin_deactivated', 'plugin_uninstalled', 'plugin_updated', 'backfill', 'deactivation_answer') ORDER BY occurred_at DESC LIMIT 40",
             [$installId, $product]
         ) as $e) {
             $timeline[] = ['at' => $e['occurred_at'], 'kind' => 'event', 'text' => self::describeEvent($product, $e['name'], json_decode($e['properties'], true) ?: [])];
@@ -700,6 +700,8 @@ final class Console
                 'wp_version' => $r['wp_version'],
                 'db_version' => $r['db_version'],
                 'locale' => $r['locale'],
+                'admin_locale' => $r['admin_locale'],
+                'auto_updates' => $r['auto_updates'] === null ? null : (int) $r['auto_updates'] === 1,
                 'multisite' => (bool) $r['multisite'],
                 'environment' => $r['environment'],
                 'theme' => $r['theme'],
@@ -720,7 +722,8 @@ final class Console
         $labels = Products::get($product)['labels'];
         return match ($name) {
             'plugin_activated' => 'Plugin activated' . (!empty($props['version']) ? " ({$props['version']})" : ''),
-            'plugin_deactivated' => 'Plugin deactivated' . (!empty($props['reason']) ? ": {$props['reason']}" : ''),
+            'plugin_deactivated' => 'Plugin deactivated',
+            'deactivation_answer' => 'Answered the deactivation question: ' . (Products::DEACTIVATION_REASONS[$props['reason'] ?? ''][0] ?? 'Something else.'),
             'plugin_uninstalled' => 'Plugin uninstalled',
             'plugin_updated' => 'Updated to ' . ($props['version'] ?? '?'),
             'backfill' => 'Joined tracking with existing progress (backfilled)',

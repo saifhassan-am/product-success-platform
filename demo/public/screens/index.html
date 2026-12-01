@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Screens · Product Success</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <style>
+    /* The catalog is a plain page on the same tokens: no sidebar, one column. */
+    .catalog { max-width: 960px; margin: 0 auto; padding: 32px 24px 64px; display: grid; gap: 20px; }
+    .catalog-list { display: grid; gap: 0; }
+    .catalog-row { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr) auto; gap: 4px 16px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--border); }
+    .catalog-row:first-child { border-top: 0; }
+    .catalog-row h3 { font-size: 14px; }
+    .catalog-row .states { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+    .catalog-row .ref { white-space: nowrap; }
+    .catalog-row p { color: var(--text-3); font-size: 13px; grid-column: 1; }
+    @media (max-width: 699px) {
+      .catalog { padding: 20px 16px 48px; }
+      .catalog-row { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#catalog">Skip to the list</a>
+  <main class="catalog" id="catalog" tabindex="-1">
+    <header class="page-header">
+      <h1>Product Success Console: HTML and CSS screens</h1>
+      <p class="page-purpose">One screen for every page of the console, as real markup to read, copy and build from. Each link below opens the screen in one state. Every person, site and number is invented.</p>
+    </header>
+
+    <section class="card">
+      <div class="card-head"><div><h2 class="card-title">Support</h2></div></div>
+      <div class="catalog-list">
+        <div class="catalog-row">
+          <div><h3><a href="customers.html">Customers</a></h3><p>Thrive Leads, Today's focus, Support role</p></div>
+          <div class="states"><a href="customers.html?product=ta">Thrive Apprentice</a><a href="customers.html?product=tqb">Quiz Builder</a></div>
+          <a class="ref" href="_reference/index.html#/customers">In the console</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><div><h2 class="card-title">Product insights</h2></div></div>
+      <div class="catalog-list">
+        <div class="catalog-row">
+          <div><h3><a href="overview.html">Overview</a></h3><p>All products</p></div>
+          <div class="states"></div>
+          <a class="ref" href="_reference/index.html#/insights">In the console</a>
+        </div>
+        <div class="catalog-row">
+          <div><h3><a href="releases.html">Releases</a></h3><p>Thrive Leads, Versions tab</p></div>
+          <div class="states"><a href="releases.html?product=tl&amp;tab=adoption">Adoption</a><a href="releases.html?product=tl&amp;tab=check">Release check</a><a href="releases.html?product=ta">Thrive Apprentice</a></div>
+          <a class="ref" href="_reference/index.html#/insights/releases">In the console</a>
+        </div>
+        <div class="catalog-row">
+          <div><h3><a href="php.html">PHP</a></h3><p>All products, Versions tab</p></div>
+          <div class="states"><a href="php.html?product=tl">Thrive Leads</a><a href="php.html?product=all&amp;tab=whatif">What if we raise the minimum?</a><a href="php.html?product=all&amp;tab=byproduct">By product</a></div>
+          <a class="ref" href="_reference/index.html#/insights/php">In the console</a>
+        </div>
+        <div class="catalog-row">
+          <div><h3><a href="wordpress.html">WordPress</a></h3><p>All products, Versions tab</p></div>
+          <div class="states"><a href="wordpress.html?product=tl">Thrive Leads</a><a href="wordpress.html?product=all&amp;tab=whatif">What if we raise the minimum?</a><a href="wordpress.html?product=all&amp;tab=byproduct">By product</a></div>
+          <a class="ref" href="_reference/index.html#/insights/wordpress">In the console</a>
+        </div>
+        <div class="catalog-row">
+          <div><h3><a href="languages.html">Languages</a></h3><p>All products</p></div>
+          <div class="states"><a href="languages.html?product=tl">Thrive Leads</a><a href="language.html?code=es">One language: Spanish</a></div>
+          <a class="ref" href="_reference/index.html#/insights/languages">In the console</a>
+        </div>
+        <div class="catalog-row">
+          <div><h3><a href="features.html">Features</a></h3><p>Thrive Leads, Last 4 weeks</p></div>
+          <div class="states"><a href="features.html?product=tl&amp;period=12">Last 12 weeks</a><a href="features.html?product=ta">Thrive Apprentice</a><a href="feature.html?key=popup">One feature: Popup</a></div>
+          <a class="ref" href="_reference/index.html#/insights/features">In the console</a>
+        </div>
+        <div class="catalog-row">
+          <div><h3><a href="integrations.html">Integrations</a></h3><p>Thrive Leads, Last 12 months</p></div>
+          <div class="states"><a href="integrations.html?product=tl&amp;period=12">Last 12 weeks</a><a href="integrations.html?product=ta">Thrive Apprentice</a><a href="integration.html?key=mailchimp">One service: Mailchimp</a></div>
+          <a class="ref" href="_reference/index.html#/insights/integrations">In the console</a>
+        </div>
+        <div class="catalog-row">
+          <div><h3><a href="onboarding.html">Onboarding</a></h3><p>Thrive Leads, by release at activation</p></div>
+          <div class="states"><a href="onboarding.html?product=tl&amp;by=php">By PHP</a><a href="onboarding.html?product=tl&amp;by=language">By language</a><a href="onboarding.html?product=tl&amp;by=month">By activation month</a><a href="onboarding.html?product=ta">Thrive Apprentice</a><a href="onboarding.html?product=tqb">Quiz Builder</a></div>
+          <a class="ref" href="_reference/index.html#/insights/onboarding?product=tl">In the console</a>
+        </div>
+        <div class="catalog-row">
+          <div><h3><a href="activations.html">Activations</a></h3><p>All products, Last 12 weeks</p></div>
+          <div class="states"><a href="activations.html?product=tl">Thrive Leads</a><a href="activations.html?period=26">Last 26 weeks</a></div>
+          <a class="ref" href="_reference/index.html#/activations">In the console</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><div><h2 class="card-title">Also</h2></div></div>
+      <div class="catalog-list">
+        <div class="catalog-row">
+          <div><h3><a href="deactivation-question.html">Deactivation question</a></h3><p>The question shown when someone deactivates a product</p></div>
+          <div class="states"><a href="deactivation-question.html?product=tl">Thrive Leads</a><a href="deactivation-question.html?product=ta">Thrive Apprentice</a><a href="deactivation-question.html?product=tqb">Quiz Builder</a></div>
+          <a class="ref" href="../console/survey.html">In the console</a>
+        </div>
+        <div class="catalog-row">
+          <div><h3><a href="styleguide.html">Styleguide</a></h3><p>Every shared component, in use</p></div>
+          <div class="states"></div>
+          <a class="ref" href="_reference/index.html#/_styleguide">In the console</a>
+        </div>
+      </div>
+    </section>
+
+    <p class="footnote">The console these screens are checked against: <a href="_reference/index.html">_reference/</a>, the JavaScript-rendered console on the same frozen data. To check a screen: <code>node demo/bin/compare-screens.mjs</code>.</p>
+  </main>
+  <script src="assets/static-api.js"></script>
+  <script src="assets/glossary.js"></script>
+  <script src="assets/screens.js"></script>
+  <script>Screens.ready();</script>
+</body>
+</html>

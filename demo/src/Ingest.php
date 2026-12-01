@@ -6,9 +6,9 @@
 final class Ingest
 {
     private const MAX_EVENTS = 200;
-    private const LIFECYCLE = ['plugin_activated', 'plugin_deactivated', 'plugin_uninstalled', 'plugin_updated', 'heartbeat', 'backfill'];
+    private const LIFECYCLE = ['plugin_activated', 'plugin_deactivated', 'plugin_uninstalled', 'plugin_updated', 'heartbeat', 'backfill', 'deactivation_answer'];
     private const PROFILE_FIELDS = [
-        'php_version', 'wp_version', 'db_version', 'locale', 'multisite', 'environment', 'theme', 'ttb_active',
+        'php_version', 'wp_version', 'db_version', 'locale', 'admin_locale', 'multisite', 'environment', 'theme', 'ttb_active',
         'thrive_products', 'dashboard_version', 'other_plugins', 'consent_version',
     ];
     private const IDENTIFIED_FIELDS = ['site_name', 'site_url'];
@@ -111,6 +111,17 @@ final class Ingest
         }
         $occurred = Time::parseOrFail((string) ($event['occurred_at'] ?? ''));
         $props = is_array($event['properties'] ?? null) ? $event['properties'] : [];
+        if ($name === 'deactivation_answer') {
+            // Only Help me succeed sites add their answer to the site's record. Everyone
+            // else's answer is anonymous and never reaches this endpoint.
+            if ($install['tier'] !== 'identified') {
+                throw new InvalidArgumentException('Only Help me succeed sites add deactivation answers to their record.');
+            }
+            if (!isset(Products::DEACTIVATION_REASONS[(string) ($props['reason'] ?? '')])) {
+                throw new InvalidArgumentException('Unknown deactivation reason.');
+            }
+            $props = ['reason' => (string) $props['reason']];
+        }
 
         $inserted = Db::run(
             'INSERT OR IGNORE INTO events (event_id, install_id, product, name, occurred_at, received_at, properties) VALUES (?, ?, ?, ?, ?, ?, ?)',

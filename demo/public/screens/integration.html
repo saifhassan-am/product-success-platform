@@ -1,0 +1,340 @@
+<!doctype html>
+<!--
+  TEMPLATE for a screen. Copy this file to <name>.html and fill in the marked parts.
+  Everything outside "PAGE CONTENT" is the shell and is the same on every screen. Do not change it,
+  except the title and which nav link has aria-current="page".
+
+  The pieces of a screen, top to bottom:
+    1. <title>               "<Page name> · Product Success"
+    2. CSS                   tokens, base, components (always, in this order), then the page's own file
+    3. nav                   the link of this page gets aria-current="page"
+    4. PAGE CONTENT          the markup of the default screen, written by hand, inside <div class="page">
+    5. scripts               static-api, glossary, screens, then the page's own script
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mailchimp (Thrive Leads) · Product Success</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <link rel="stylesheet" href="assets/pages/features.css">
+  <link rel="stylesheet" href="assets/pages/integrations.css">
+</head>
+<body>
+  <a class="skip" href="#view">Skip to the page</a>
+
+  <div class="topbar">
+    <button type="button" class="btn" id="nav-toggle" aria-controls="sidebar" aria-expanded="false">Menu</button>
+    <span class="brand-name">Product Success</span>
+    <span class="demo-badge">Demo data</span>
+  </div>
+
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Console">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Product Success</span>
+      </div>
+
+      <nav class="nav" aria-label="Pages">
+        <div class="nav-group">
+          <h2 class="nav-heading">Support</h2>
+          <a class="nav-link" href="customers.html">Customers</a>
+        </div>
+        <div class="nav-group">
+          <h2 class="nav-heading">Product insights</h2>
+          <!-- Put aria-current="page" on this page's link. Detail pages mark their parent (Languages for language.html). -->
+          <a class="nav-link" href="overview.html">Overview</a>
+          <a class="nav-link" href="releases.html">Releases</a>
+          <a class="nav-link" href="php.html">PHP</a>
+          <a class="nav-link" href="wordpress.html">WordPress</a>
+          <a class="nav-link" href="languages.html">Languages</a>
+          <a class="nav-link" href="features.html">Features</a>
+          <a class="nav-link" href="integrations.html" aria-current="page">Integrations</a>
+          <a class="nav-link" href="onboarding.html">Onboarding</a>
+          <a class="nav-link" href="activations.html">Activations</a>
+        </div>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="segmented" role="group" aria-label="Viewing as">
+          <button type="button" data-role="support" aria-pressed="true">Support</button>
+          <button type="button" data-role="pm" aria-pressed="false">Product</button>
+        </div>
+        <label class="switch" title="Refresh every few seconds, for watching the simulator">
+          <input type="checkbox" id="live">
+          <span>Live</span>
+        </label>
+        <button type="button" class="btn" id="open-access-log">Access log</button>
+        <p class="demo-note"><span class="demo-badge" title="Every person, site and number here is invented">Demo data</span></p>
+      </div>
+    </aside>
+
+    <main id="view" tabindex="-1" aria-live="off">
+      <div class="page">
+        <header class="page-header" data-region="head"><!-- region:head -->
+          <nav aria-label="Breadcrumb">
+            <ol class="crumbs">
+              <li><a href="overview.html">Insights</a></li>
+              <li><a href="integrations.html?product=tl">Integrations</a></li>
+              <li><span aria-current="page">Mailchimp</span></li>
+            </ol>
+          </nav>
+          <h1 tabindex="-1">Mailchimp</h1>
+          <p class="page-purpose">Email services in Thrive Leads. How many sites connect it, how much is sent through it, and whether it's working.</p>
+        <!-- /region:head --></header>
+
+        <div data-region="back"><!-- region:back --><a class="btn-link feat-back" href="integrations.html?product=tl">← Back to Integrations</a><!-- /region:back --></div>
+
+        <div data-region="bar"><!-- region:bar -->
+          <div class="filter-bar" role="group" aria-label="Filters"><label class="field"><span>Product</span><select data-fk="filter-product"><option value="tl" selected="">Thrive Leads</option><option value="ta">Thrive Apprentice</option><option value="tqb">Thrive Quiz Builder</option></select></label><label class="field"><span>Segment</span><select data-fk="filter-segment" data-param="segment" disabled=""><option value="" selected="">All active sites</option><optgroup label="Release"><option value="release:11.5">On 11.5 (245)</option><option value="release:11.4">On 11.4 (115)</option></optgroup><optgroup label="PHP"><option value="php:8.3">PHP 8.3 (120)</option><option value="php:8.2">PHP 8.2 (105)</option><option value="php:8.4">PHP 8.4 (85)</option><option value="php:8.1">PHP 8.1 (70)</option></optgroup><optgroup label="Site language"><option value="language:en">Site in English (295)</option></optgroup><optgroup label="Dashboard language"><option value="dashboard_language:en">Dashboard in English (300)</option></optgroup><optgroup label="Theme"><option value="theme_group:other">Using another theme (215)</option><option value="theme_group:ttb">Using Thrive Theme Builder (195)</option></optgroup><optgroup label="Started"><option value="started:established">Started earlier (260)</option><option value="started:new">Started in the last 90 days (155)</option></optgroup></select><span class="field-reason">A segment narrows the table and the live-use summary. Volume, retirement checks and integration pages always cover all active sites.</span></label><label class="field"><span>Period</span><select data-fk="filter-period" data-param="period"><option value="4">Last 4 weeks</option><option value="12">Last 12 weeks</option><option value="26">Last 26 weeks</option><option value="52" selected="">Last 12 months</option></select><span class="field-note">Nov 24, 2025 to Nov 22, 2026</span></label><div class="filter-actions"><button type="button" class="btn" data-fk="copy-link" data-action="copy-link">Copy link</button></div>
+          </div>
+        <!-- /region:bar --></div>
+
+        <div data-region="coverage"><!-- region:coverage -->
+          <div class="coverage">
+            <div class="coverage-line"><span><strong>Based on about 410 opted-in production sites.</strong> Opted-in sites run newer PHP and update faster than the rest, so read these as a best case.</span><button type="button" class="define-btn" data-define="sample" aria-label="How is &quot;Sample&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button><button type="button" class="coverage-toggle" aria-expanded="false" aria-controls="coverage-funnel">Who's in the data</button></div>
+            <div class="coverage-funnel" id="coverage-funnel" hidden="">
+              <p>Of about 1,380 sites asked, 11% shared product data, 28% chose Help me succeed and 61% said no thanks.</p>
+              <p>73% of the sites in this data chose Help me succeed; the rest share anonymous product data only.</p>
+              <p>There is no census yet, so every number comes from opted-in sites.</p>
+            </div>
+          </div>
+        <!-- /region:coverage --></div>
+
+        <div class="tiles int-tiles" data-region="tiles"><!-- region:tiles -->
+          <div class="tile">
+            <div class="tile-label"><span>Connected now</span><button type="button" class="define-btn" data-define="connected" aria-label="How is &quot;Connected&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></div>
+            <div class="tile-value">25%</div>
+            <div class="tile-note">About 105 sites</div>
+          </div>
+          <div class="tile">
+            <div class="tile-label"><span>Used by a live form now</span><button type="button" class="define-btn" data-define="used_live_form" aria-label="How is &quot;Used on a live form&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></div>
+            <div class="tile-value">15%</div>
+            <div class="tile-note">About 60 sites</div>
+          </div>
+          <div class="tile">
+            <div class="tile-label"><span>Used by a live form, last 12 months</span><button type="button" class="define-btn" data-define="used_period" aria-label="How is &quot;Used in the period&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></div>
+            <div class="tile-value">20%</div>
+            <div class="tile-note">About 80 sites</div>
+          </div>
+          <div class="tile">
+            <div class="tile-label"><span>Share of volume, last 12 months</span><button type="button" class="define-btn" data-define="share_of_volume" aria-label="How is &quot;Share of volume&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></div>
+            <div class="tile-value">17%</div>
+            <div class="tile-note">Its 10 largest sites send about 87% of it</div>
+          </div>
+          <div class="tile">
+            <div class="tile-label"><span>Used of those connected</span><button type="button" class="define-btn" data-define="used_of_connected" aria-label="How is &quot;Used, of those connected&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></div>
+            <div class="tile-value">60%</div>
+            <div class="tile-note">Of the sites that connect it</div>
+          </div>
+          <div class="tile">
+            <div class="tile-label"><span>Relied on alone now</span><button type="button" class="define-btn" data-define="relied_alone" aria-label="How is &quot;Relied on alone&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></div>
+            <div class="tile-value">About 40</div>
+            <div class="tile-note">Sites with no other service in live use</div>
+          </div>
+        <!-- /region:tiles --></div>
+
+        <section class="card" data-region="work"><!-- region:work -->
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Is it working?<button type="button" class="define-btn" data-define="failing_sites" aria-label="How is &quot;Sites where it's failing&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></h2>
+              <p class="card-sub">Sites where more than half of what the product sent to it failed. Counted in sites, so one big site with a broken connection counts once.</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="int-work">
+              <p class="int-work-lead"><strong>Last week, it was failing on about 10 sites.</strong> Usually none.</p>
+              <p class="int-work-kind">Most often: the service rejected the sign-in.</p>
+              <h3 class="int-strip-title">The last 12 weeks, by the week starting</h3>
+              <ol class="int-strip" aria-label="Sites where it's failing, the last 12 weeks">
+                <li class="int-strip-cell"><span class="int-strip-week">Aug 31</span><span class="int-strip-value">None</span></li>
+                <li class="int-strip-cell"><span class="int-strip-week">Sep 7</span><span class="int-strip-value">None</span></li>
+                <li class="int-strip-cell"><span class="int-strip-week">Sep 14</span><span class="int-strip-value">None</span></li>
+                <li class="int-strip-cell"><span class="int-strip-week">Sep 21</span><span class="int-strip-value">None</span></li>
+                <li class="int-strip-cell"><span class="int-strip-week">Sep 28</span><span class="int-strip-value">None</span></li>
+                <li class="int-strip-cell"><span class="int-strip-week">Oct 5</span><span class="int-strip-value">None</span></li>
+                <li class="int-strip-cell"><span class="int-strip-week">Oct 12</span><span class="int-strip-value">None</span></li>
+                <li class="int-strip-cell"><span class="int-strip-week">Oct 19</span><span class="int-strip-value">None</span></li>
+                <li class="int-strip-cell"><span class="int-strip-week">Oct 26</span><span class="int-strip-value">None</span></li>
+                <li class="int-strip-cell"><span class="int-strip-week">Nov 2</span><span class="int-strip-value">None</span></li>
+                <li class="int-strip-cell"><span class="int-strip-week">Nov 9</span><span class="int-strip-value">None</span></li>
+                <li class="int-strip-cell is-alert"><span class="int-strip-week">Nov 16</span><span class="int-strip-value">About 10</span></li>
+              </ol>
+            </div>
+          </div>
+        <!-- /region:work --></section>
+
+        <section class="card" data-region="retire"><!-- region:retire -->
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Is it a candidate to retire?<button type="button" class="define-btn" data-define="retirement_check" aria-label="How is &quot;Retirement check&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></h2>
+              <p class="card-sub">A reading of usage, not advice. Usage cannot see everything.</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="int-ret">
+              <div class="int-verdict"><strong class="int-verdict-text">Not a candidate.</strong><span class="muted int-sample">Based on opted-in sites, about 40% of those asked. Volume counted for 4 months so far.</span></div>
+              <ul class="int-crits" aria-label="The three criteria">
+                <li class="int-crit is-not-met"><span class="int-crit-state"><span class="int-crit-icon" aria-hidden="true">×</span><strong>Not met</strong></span><span class="int-crit-text">Used on a live form in the last 12 months by under 2% of active sites</span></li>
+                <li class="int-crit is-not-met"><span class="int-crit-state"><span class="int-crit-icon" aria-hidden="true">×</span><strong>Not met</strong></span><span class="int-crit-text">Under 2% of the product's volume in the last 12 months went to it</span></li>
+                <li class="int-crit is-not-met"><span class="int-crit-state"><span class="int-crit-icon" aria-hidden="true">×</span><strong>Not met</strong></span><span class="int-crit-text">Relied on alone by fewer than 10 sites</span></li>
+              </ul>
+              <div class="int-impact">
+                <h3>Who would be affected</h3>
+                <p>About 80 sites used it in the last 12 months. About 60 Help me succeed accounts could be told in advance.</p>
+              </div>
+              <div class="int-limits">
+                <h3>What usage cannot see</h3>
+                <p>Usage data can't see partner contracts, support load or the agencies that would leave. Check the list below before deciding.</p>
+                <p class="int-check-intro">Check these before deciding:</p>
+                <ul class="int-checklist">
+                  <li>Support tickets about it in the last 12 months</li>
+                  <li>Partner or contract terms</li>
+                  <li>A migration path to another service</li>
+                  <li>How much notice the affected accounts get</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        <!-- /region:retire --></section>
+
+        <section class="card" data-region="byproduct"><!-- region:byproduct -->
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Which products use it?</h2>
+              <p class="card-sub">Each product whose catalog has this service. Always now and the last 12 months, whatever the period.</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="table-wrap">
+              <table>
+                <caption class="sr-only">By product</caption>
+                <thead>
+                  <tr>
+                    <th scope="col"><span class="th-inner"><span>Product</span></span></th>
+                    <th scope="col" class="num"><span class="th-inner"><span>Connected</span></span></th>
+                    <th scope="col" class="num"><span class="th-inner"><span>In live use</span><button type="button" class="define-btn" data-define="used_live_form" aria-label="How is &quot;Used on a live form&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></span></th>
+                    <th scope="col" class="num"><span class="th-inner"><span>Used in the last 12 months</span><button type="button" class="define-btn" data-define="used_12m" aria-label="How is &quot;Used in the last 12 months&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row"><span>Thrive Leads <span class="badge">This page</span></span></th>
+                    <td class="num"><span>25%<span class="cell-sub">about 105 sites</span></span></td>
+                    <td class="num"><span>15%<span class="cell-sub">about 60 sites</span></span></td>
+                    <td class="num"><span>20%<span class="cell-sub">about 80 sites</span></span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><a href="integration.html?key=mailchimp&amp;product=tqb">Thrive Quiz Builder</a></th>
+                    <td class="num"><span>18%<span class="cell-sub">about 20 sites</span></span></td>
+                    <td class="num">fewer than 10</td>
+                    <td class="num"><span>14%<span class="cell-sub">about 15 sites</span></span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        <!-- /region:byproduct --></section>
+
+        <section class="card" data-region="alongside"><!-- region:alongside -->
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">What is it used alongside?<button type="button" class="define-btn" data-define="used_alongside" aria-label="How is &quot;Used alongside&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></h2>
+              <p class="card-sub">Share of the sites that connect this now that also connect the other.</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <ul class="bars">
+              <li><a class="bar-row is-select" href="integration.html?key=kit&amp;product=tl" data-tip="[&quot;15%&quot;,&quot;Kit (ConvertKit): 15 sites&quot;]"><div class="bar-name"><span>Kit (ConvertKit)</span></div>
+                <div class="bar-track" aria-hidden="true">
+                  <div class="bar-fill" style="width: 75%">
+                  </div>
+                </div>
+                <div class="bar-value">15%<small>15</small></div></a></li>
+              <li><a class="bar-row is-select" href="integration.html?key=mailerlite&amp;product=tl" data-tip="[&quot;15%&quot;,&quot;MailerLite: 15 sites&quot;]"><div class="bar-name"><span>MailerLite</span></div>
+                <div class="bar-track" aria-hidden="true">
+                  <div class="bar-fill" style="width: 75%">
+                  </div>
+                </div>
+                <div class="bar-value">15%<small>15</small></div></a></li>
+            </ul>
+          </div>
+        <!-- /region:alongside --></section>
+
+        <section class="card" data-region="newer"><!-- region:newer -->
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">How do newer and older sites compare?<button type="button" class="define-btn" data-define="newer_vs_older" aria-label="How is &quot;Newer vs older sites&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></h2>
+              <p class="card-sub">Context only. It never decides anything. Connected and used now.</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="stack">
+              <div class="table-wrap">
+                <table>
+                  <caption class="sr-only">Newer and older sites</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col"><span class="th-inner"><span>Sites</span></span></th>
+                      <th scope="col" class="num"><span class="th-inner"><span>Sites in group</span></span></th>
+                      <th scope="col" class="num"><span class="th-inner"><span>Connected</span></span></th>
+                      <th scope="col" class="num"><span class="th-inner"><span>Used by a live form</span></span></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Activated in the last 90 days</th>
+                      <td class="num">About 155</td>
+                      <td class="num">24%</td>
+                      <td class="num">15%</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Activated 91 to 365 days ago</th>
+                      <td class="num">About 135</td>
+                      <td class="num">27%</td>
+                      <td class="num">15%</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="muted feat-caveat">Older sites have had longer to set things up.</p>
+            </div>
+          </div>
+        <!-- /region:newer --></section>
+      </div>
+    </main>
+  </div>
+
+  <div class="nav-scrim" id="nav-scrim" hidden></div>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-inner" id="drawer-body"></div>
+  </aside>
+
+  <div class="modal" id="access-log" role="dialog" aria-modal="true" aria-labelledby="access-log-title" hidden>
+    <div class="modal-card">
+      <div class="card-head">
+        <h2 class="card-title" id="access-log-title">Access log</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Close">&times;</button>
+      </div>
+      <p class="muted">Who looked at or exported personal data, newest first.</p>
+      <div class="table-wrap" id="access-log-body"></div>
+    </div>
+  </div>
+
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="assets/static-api.js"></script>
+  <script src="assets/glossary.js"></script>
+  <script src="assets/screens.js"></script>
+  <script src="assets/pages/integration.js"></script>
+</body>
+</html>

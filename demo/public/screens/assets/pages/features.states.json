@@ -1,0 +1,13 @@
+[
+  { "name": "Thrive Leads, Last 4 weeks (default)", "ref": "_reference/index.html#/insights/features?product=tl", "screen": "features.html?product=tl" },
+  { "name": "Thrive Leads, Last 12 weeks", "ref": "_reference/index.html#/insights/features?product=tl&period=12", "screen": "features.html?product=tl&period=12" },
+  { "name": "Thrive Leads, Last 26 weeks", "ref": "_reference/index.html#/insights/features?product=tl&period=26", "screen": "features.html?product=tl&period=26" },
+  { "name": "Thrive Leads, Last 12 months", "ref": "_reference/index.html#/insights/features?product=tl&period=52", "screen": "features.html?product=tl&period=52" },
+  { "name": "Thrive Leads, a segment", "ref": "_reference/index.html#/insights/features?product=tl&segment=php:8.3", "screen": "features.html?product=tl&segment=php:8.3" },
+  { "name": "Thrive Leads, a segment and Last 12 weeks", "ref": "_reference/index.html#/insights/features?product=tl&period=12&segment=release:11.5", "screen": "features.html?product=tl&period=12&segment=release:11.5" },
+  { "name": "Thrive Apprentice", "ref": "_reference/index.html#/insights/features?product=ta", "screen": "features.html?product=ta" },
+  { "name": "Quiz Builder", "ref": "_reference/index.html#/insights/features?product=tqb", "screen": "features.html?product=tqb" },
+  { "name": "A search", "ref": "_reference/index.html#/insights/features?product=tl&q=pop", "screen": "features.html?product=tl&q=pop" },
+  { "name": "A search with no match", "ref": "_reference/index.html#/insights/features?product=tl&q=zzz", "screen": "features.html?product=tl&q=zzz" },
+  { "name": "Thrive Leads, sorted by set up, Last 12 weeks", "ref": "_reference/index.html#/insights/features?product=tl&period=12&sort=set_up&dir=desc", "screen": "features.html?product=tl&period=12&sort=set_up&dir=desc" }
+]

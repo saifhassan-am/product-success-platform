@@ -53,6 +53,86 @@
     return siteData.get(code);
   }
 
+  // The published Insights tables, one bundle per segment, exactly as the server returns them.
+  const insightData = new Map();
+  function loadInsights(code) {
+    if (!insightData.has(code)) insightData.set(code, getJson(`${code}-insights.json`));
+    return insightData.get(code);
+  }
+
+  // The published views behind the redesigned pages: views/index.json says which parameters each
+  // view takes, and views/{name}.json holds one bundle per allowed combination, keyed by the
+  // canonical key (parameter names in alphabetical order, name=value joined by &, empty values
+  // included). The checks and messages mirror src/Views.php.
+  const viewData = new Map();
+  let viewIndex = null;
+  function loadView(name) {
+    if (!viewData.has(name)) viewData.set(name, getJson(`views/${name}.json`));
+    return viewData.get(name);
+  }
+  async function viewBundle(name, url) {
+    viewIndex ??= getJson('views/index.json');
+    const index = await viewIndex;
+    if (!Object.prototype.hasOwnProperty.call(index, name)) fail(`Unknown view '${name}'.`);
+    const def = index[name];
+    const param = (k) => (url.searchParams.get(k) || '').trim();
+    const parts = [];
+    // Parameters join in alphabetical order: period, product, segment.
+    if (def.periods && def.periods.length) {
+      const period = param('period') || String(def.default_period);
+      if (!def.periods.map(String).includes(period)) fail('The period is 4, 12 or 26 weeks, or 12 months.');
+      parts.push(`period=${period}`);
+    }
+    let product = param('product');
+    if (def.products.length) {
+      product = product || def.default_product;
+      if (!def.products.includes(product)) fail('This view is per product. Pick one product.');
+      parts.push(`product=${product}`);
+    }
+    let segment = '';
+    if (def.segment) {
+      segment = param('segment');
+      if (segment !== '' && product === 'all') fail('Segments are only available for one product at a time.');
+      parts.push(`segment=${segment}`);
+    }
+    const bundles = await loadView(name);
+    const bundle = Object.prototype.hasOwnProperty.call(bundles, parts.join('&')) ? bundles[parts.join('&')] : null;
+    return bundle || fail("That segment isn't available. Segments need at least 50 active sites.");
+  }
+
+  // The Activations page: one published bundle per product choice and period. Comments
+  // a reader removes are dropped from every bundle for the rest of the visit.
+  let activationData = null;
+  const removedComments = new Set();
+  function loadActivations() {
+    activationData ??= getJson('activations.json');
+    return activationData;
+  }
+  function withoutRemoved(b) {
+    if (!removedComments.size) return b;
+    const comments = {};
+    for (const [key, list] of Object.entries(b.comments)) comments[key] = { ...list, items: list.items.filter((c) => !removedComments.has(c.id)) };
+    return { ...b, comments };
+  }
+  async function removeComment(id, role) {
+    const all = await loadActivations();
+    let hit = null;
+    let product = null;
+    for (const b of Object.values(all)) {
+      for (const list of Object.values(b.comments)) hit ??= list.items.find((c) => c.id === id) || null;
+      if (hit) { product = (b.products.find((p) => p.name === hit.product) || {}).code; break; }
+    }
+    if (!hit || removedComments.has(id)) fail('That comment has already been removed.');
+    // Identical comments for the same product show once, so they go together (as on the server).
+    for (const b of Object.values(all)) {
+      for (const list of Object.values(b.comments)) {
+        for (const c of list.items) if (c.product === hit.product && c.text === hit.text) removedComments.add(c.id);
+      }
+    }
+    audit(meta.actors[role], 'removed_comment', `comment ${id} (${product})`);
+    return { removed: id };
+  }
+
   // The clock starts at the moment the data was exported and runs from there,
   // so "3 days ago" stays true no matter when someone opens the page.
   function now() {
@@ -210,6 +290,8 @@
   async function productFor(url) {
     await loadMeta();
     const code = (url.searchParams.get('product') || '').trim() || 'tl';
+    // The Activations page and the published views also take "all", to cover every product.
+    if (code === 'all' && (url.pathname.includes('/api/v1/console/activations') || url.pathname.includes('/api/v1/console/views/'))) return code;
     if (!meta.products.some((p) => p.code === code)) fail(`Unknown product '${code}'.`);
     return code;
   }
@@ -220,6 +302,7 @@
     const route = url.pathname.slice(url.pathname.indexOf('/api/v1/'));
     const role = roleIn === 'pm' ? 'pm' : 'support';
     const code = await productFor(url);
+    let m = null;
 
     if (method === 'GET' && route === '/api/v1/console/products') {
       return { products: meta.products, role, actor: meta.actors[role] };
@@ -231,10 +314,28 @@
       const v = url.searchParams.get('view');
       return worklist(await loadProduct(code), ['today', 'stuck', 'all'].includes(v) ? v : 'today', filters(url), role);
     }
+    if (method === 'GET' && route === '/api/v1/console/insights') {
+      const bundles = await loadInsights(code);
+      const segment = (url.searchParams.get('segment') || '').trim();
+      return bundles[segment] || fail("That segment isn't available. Segments need at least 50 active sites.");
+    }
+    m = route.match(/^\/api\/v1\/console\/views\/([^/]+)$/);
+    if (m && method === 'GET') {
+      return viewBundle(m[1], url);
+    }
+    if (method === 'GET' && route === '/api/v1/console/activations') {
+      const weeks = url.searchParams.get('weeks') || '12';
+      const b = (await loadActivations())[`${code}|${weeks}`];
+      return b ? withoutRemoved(b) : fail('The period is 4, 12 or 26 weeks, or 12 months.');
+    }
+    m = route.match(/^\/api\/v1\/console\/activations\/comments\/(\d+)\/remove$/);
+    if (m && method === 'POST') {
+      return removeComment(Number(m[1]), role);
+    }
     if (method === 'GET' && route === '/api/v1/console/access-log') {
       return { entries: accessLog.slice(0, 50) };
     }
-    let m = route.match(/^\/api\/v1\/console\/sites\/([0-9a-f-]{36})$/);
+    m = route.match(/^\/api\/v1\/console\/sites\/([0-9a-f-]{36})$/);
     if (m && method === 'GET') {
       return site(code, m[1], role);
     }

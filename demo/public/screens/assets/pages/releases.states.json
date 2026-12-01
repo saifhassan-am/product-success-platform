@@ -1,0 +1,11 @@
+[
+  {"name": "Thrive Leads, Versions (default)", "ref": "_reference/index.html#/insights/releases?product=tl", "screen": "releases.html?product=tl"},
+  {"name": "Thrive Leads, Adoption", "ref": "_reference/index.html#/insights/releases?product=tl&tab=adoption", "screen": "releases.html?product=tl&tab=adoption"},
+  {"name": "Thrive Leads, Release check", "ref": "_reference/index.html#/insights/releases?product=tl&tab=check", "screen": "releases.html?product=tl&tab=check"},
+  {"name": "Thrive Apprentice, Versions", "ref": "_reference/index.html#/insights/releases?product=ta", "screen": "releases.html?product=ta"},
+  {"name": "Thrive Apprentice, Adoption", "ref": "_reference/index.html#/insights/releases?product=ta&tab=adoption", "screen": "releases.html?product=ta&tab=adoption"},
+  {"name": "Quiz Builder, Versions", "ref": "_reference/index.html#/insights/releases?product=tqb", "screen": "releases.html?product=tqb"},
+  {"name": "Quiz Builder, Adoption", "ref": "_reference/index.html#/insights/releases?product=tqb&tab=adoption", "screen": "releases.html?product=tqb&tab=adoption"},
+  {"name": "Thrive Leads, segment On 11.5", "ref": "_reference/index.html#/insights/releases?product=tl&segment=release%3A11.5", "screen": "releases.html?product=tl&segment=release%3A11.5"},
+  {"name": "Thrive Leads, Adoption with segment (disabled)", "ref": "_reference/index.html#/insights/releases?product=tl&tab=adoption&segment=release%3A11.5", "screen": "releases.html?product=tl&tab=adoption&segment=release%3A11.5"}
+]

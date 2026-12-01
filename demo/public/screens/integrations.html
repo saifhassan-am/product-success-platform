@@ -1,0 +1,292 @@
+<!doctype html>
+<!--
+  TEMPLATE for a screen. Copy this file to <name>.html and fill in the marked parts.
+  Everything outside "PAGE CONTENT" is the shell and is the same on every screen. Do not change it,
+  except the title and which nav link has aria-current="page".
+
+  The pieces of a screen, top to bottom:
+    1. <title>               "<Page name> · Product Success"
+    2. CSS                   tokens, base, components (always, in this order), then the page's own file
+    3. nav                   the link of this page gets aria-current="page"
+    4. PAGE CONTENT          the markup of the default screen, written by hand, inside <div class="page">
+    5. scripts               static-api, glossary, screens, then the page's own script
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Integrations · Product Success</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <link rel="stylesheet" href="assets/pages/features.css">
+  <link rel="stylesheet" href="assets/pages/integrations.css">
+</head>
+<body>
+  <a class="skip" href="#view">Skip to the page</a>
+
+  <div class="topbar">
+    <button type="button" class="btn" id="nav-toggle" aria-controls="sidebar" aria-expanded="false">Menu</button>
+    <span class="brand-name">Product Success</span>
+    <span class="demo-badge">Demo data</span>
+  </div>
+
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Console">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Product Success</span>
+      </div>
+
+      <nav class="nav" aria-label="Pages">
+        <div class="nav-group">
+          <h2 class="nav-heading">Support</h2>
+          <a class="nav-link" href="customers.html">Customers</a>
+        </div>
+        <div class="nav-group">
+          <h2 class="nav-heading">Product insights</h2>
+          <!-- Put aria-current="page" on this page's link. Detail pages mark their parent (Languages for language.html). -->
+          <a class="nav-link" href="overview.html">Overview</a>
+          <a class="nav-link" href="releases.html">Releases</a>
+          <a class="nav-link" href="php.html">PHP</a>
+          <a class="nav-link" href="wordpress.html">WordPress</a>
+          <a class="nav-link" href="languages.html">Languages</a>
+          <a class="nav-link" href="features.html">Features</a>
+          <a class="nav-link" href="integrations.html" aria-current="page">Integrations</a>
+          <a class="nav-link" href="onboarding.html">Onboarding</a>
+          <a class="nav-link" href="activations.html">Activations</a>
+        </div>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="segmented" role="group" aria-label="Viewing as">
+          <button type="button" data-role="support" aria-pressed="true">Support</button>
+          <button type="button" data-role="pm" aria-pressed="false">Product</button>
+        </div>
+        <label class="switch" title="Refresh every few seconds, for watching the simulator">
+          <input type="checkbox" id="live">
+          <span>Live</span>
+        </label>
+        <button type="button" class="btn" id="open-access-log">Access log</button>
+        <p class="demo-note"><span class="demo-badge" title="Every person, site and number here is invented">Demo data</span></p>
+      </div>
+    </aside>
+
+    <main id="view" tabindex="-1" aria-live="off">
+      <div class="page">
+        <header class="page-header">
+          <nav aria-label="Breadcrumb"><ol class="crumbs">
+            <li><a href="overview.html">Insights</a></li>
+            <li><span aria-current="page">Integrations</span></li>
+          </ol></nav>
+          <h1 tabindex="-1">Integrations</h1>
+          <p class="page-purpose" data-region="purpose"><!-- region:purpose -->Email services that Thrive Leads sites connect, and how much each one is used.<!-- /region:purpose --></p>
+        </header>
+
+        <div data-region="bar"><!-- region:bar -->
+          <div class="filter-bar" role="group" aria-label="Filters"><label class="field"><span>Product</span><select data-fk="filter-product" data-param="product"><option value="tl" selected="">Thrive Leads</option><option value="ta">Thrive Apprentice</option><option value="tqb">Thrive Quiz Builder</option></select></label><label class="field"><span>Segment</span><select data-fk="filter-segment" data-param="segment"><option value="" selected="">All active sites</option><optgroup label="Release"><option value="release:11.5">On 11.5 (245)</option><option value="release:11.4">On 11.4 (115)</option></optgroup><optgroup label="PHP"><option value="php:8.3">PHP 8.3 (120)</option><option value="php:8.2">PHP 8.2 (105)</option><option value="php:8.4">PHP 8.4 (85)</option><option value="php:8.1">PHP 8.1 (70)</option></optgroup><optgroup label="Site language"><option value="language:en">Site in English (295)</option></optgroup><optgroup label="Dashboard language"><option value="dashboard_language:en">Dashboard in English (300)</option></optgroup><optgroup label="Theme"><option value="theme_group:other">Using another theme (215)</option><option value="theme_group:ttb">Using Thrive Theme Builder (195)</option></optgroup><optgroup label="Started"><option value="started:established">Started earlier (260)</option><option value="started:new">Started in the last 90 days (155)</option></optgroup></select></label><label class="field"><span>Period</span><select data-fk="filter-period" data-param="period"><option value="4">Last 4 weeks</option><option value="12">Last 12 weeks</option><option value="26">Last 26 weeks</option><option value="52" selected="">Last 12 months</option></select><span class="field-note">Nov 24, 2025 to Nov 22, 2026</span></label><div class="filter-actions"><button type="button" class="btn" data-fk="copy-link" data-action="copy-link">Copy link</button><button type="button" class="btn" data-fk="export-table" data-action="export">Export table</button></div>
+          </div>
+        <!-- /region:bar --></div>
+
+        <div data-region="coverage"><!-- region:coverage -->
+          <div class="coverage">
+            <div class="coverage-line"><span><strong>Based on about 410 opted-in production sites.</strong> Opted-in sites run newer PHP and update faster than the rest, so read these as a best case.</span><button type="button" class="define-btn" data-define="sample" aria-label="How is &quot;Sample&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button><button type="button" class="coverage-toggle" aria-expanded="false" aria-controls="coverage-funnel">Who's in the data</button></div>
+            <div class="coverage-funnel" id="coverage-funnel" hidden="">
+              <p>Of about 1,380 sites asked, 11% shared product data, 28% chose Help me succeed and 61% said no thanks.</p>
+              <p>73% of the sites in this data chose Help me succeed; the rest share anonymous product data only.</p>
+              <p>There is no census yet, so every number comes from opted-in sites.</p>
+            </div>
+          </div>
+        <!-- /region:coverage --></div>
+
+        <div class="int-summary" data-region="summary"><!-- region:summary -->
+          <p class="int-summary-line"><strong>5 services cover 80% of live use. ActiveCampaign has the largest share of volume we can show (24%). 1 is a candidate to retire.</strong> <button type="button" class="define-btn" data-define="retirement_check" aria-label="How is &quot;Retirement check&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></p>
+          <p class="muted int-summary-names">Cover 80%: Mailchimp, ActiveCampaign, Kit (ConvertKit), MailerLite, AWeber. Candidates: Drip.</p>
+        <!-- /region:summary --></div>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title" data-region="title"><!-- region:title -->Which email services do sites use?<!-- /region:title --></h2>
+              <p class="card-sub" data-region="sub"><!-- region:sub -->33% of sites have no service connected. Sorted by used by a live form, highest first, until you pick another column. Select a row to open it. Each column names its time: "now," the last 12 months, last week (the week of Nov 16), or the retirement check's 12 months.<!-- /region:sub --></p>
+            </div>
+          </div>
+          <div class="card-body" data-region="body"><!-- region:body -->
+            <div class="stack">
+              <p class="muted int-volume-note">Volume counted for 4 months so far.</p>
+              <div class="table-wrap has-click int-table">
+                <table>
+                  <caption class="sr-only">Email services</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col" aria-sort="none" data-sort-type="text"><span class="th-inner"><button type="button" class="sort" data-fk="sort-name">Service<span class="sort-mark" aria-hidden="true">↕</span></button></span></th>
+                      <th scope="col" class="num" aria-sort="none" data-sort-type="number"><span class="th-inner"><button type="button" class="sort" data-fk="sort-connected">Connected now<span class="sort-mark" aria-hidden="true">↕</span></button><button type="button" class="define-btn" data-define="connected" aria-label="How is &quot;Connected&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></span></th>
+                      <th scope="col" class="num" aria-sort="descending" data-sort-type="number"><span class="th-inner"><button type="button" class="sort active" data-fk="sort-used">Used by a live form now<span class="sort-mark" aria-hidden="true">▼</span></button><button type="button" class="define-btn" data-define="used_live_form" aria-label="How is &quot;Used on a live form&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></span></th>
+                      <th scope="col" class="num" aria-sort="none" data-sort-type="number"><span class="th-inner"><button type="button" class="sort" data-fk="sort-used_period">Used by a live form, last 12 months<span class="sort-mark" aria-hidden="true">↕</span></button><button type="button" class="define-btn" data-define="used_period" aria-label="How is &quot;Used in the period&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></span></th>
+                      <th scope="col" class="num" aria-sort="none" data-sort-type="number"><span class="th-inner"><button type="button" class="sort" data-fk="sort-volume">Share of volume, last 12 months<span class="sort-mark" aria-hidden="true">↕</span></button><button type="button" class="define-btn" data-define="share_of_volume" aria-label="How is &quot;Share of volume&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></span></th>
+                      <th scope="col" class="num" aria-sort="none" data-sort-type="number"><span class="th-inner"><button type="button" class="sort" data-fk="sort-failing">Sites where it's failing, last week<span class="sort-mark" aria-hidden="true">↕</span></button><button type="button" class="define-btn" data-define="failing_sites" aria-label="How is &quot;Sites where it's failing&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></span></th>
+                      <th scope="col" class="num" aria-sort="none" data-sort-type="number"><span class="th-inner"><button type="button" class="sort" data-fk="sort-alone">Relied on alone now<span class="sort-mark" aria-hidden="true">↕</span></button><button type="button" class="define-btn" data-define="relied_alone" aria-label="How is &quot;Relied on alone&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></span></th>
+                      <th scope="col" aria-sort="none" data-sort-type="number"><span class="th-inner"><button type="button" class="sort" data-fk="sort-check">Retirement check, 12 months<span class="sort-mark" aria-hidden="true">↕</span></button><button type="button" class="define-btn" data-define="retirement_check" aria-label="How is &quot;Retirement check&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></span></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="is-click" data-i="0">
+                      <th scope="row" data-sort="Mailchimp"><a class="row-link" href="integration.html?key=mailchimp&amp;product=tl&amp;sort=used&amp;dir=desc">Mailchimp</a></th>
+                      <td class="num" data-sort="105"><span>25%<span class="cell-sub">about 105 sites</span></span></td>
+                      <td class="num" data-sort="60"><span>15%<span class="cell-sub">about 60 sites</span></span></td>
+                      <td class="num" data-sort="80"><span>20%<span class="cell-sub">about 80 sites</span></span></td>
+                      <td class="num" data-sort="17">17%</td>
+                      <td class="num" data-sort="10">About 10 sites</td>
+                      <td class="num" data-sort="40">About 40 sites</td>
+                      <td data-sort="0"><span class="muted">Not a candidate</span></td>
+                    </tr>
+                    <tr class="is-click" data-i="1">
+                      <th scope="row" data-sort="ActiveCampaign"><a class="row-link" href="integration.html?key=activecampaign&amp;product=tl&amp;sort=used&amp;dir=desc">ActiveCampaign</a></th>
+                      <td class="num" data-sort="55"><span>13%<span class="cell-sub">about 55 sites</span></span></td>
+                      <td class="num" data-sort="40"><span>10%<span class="cell-sub">about 40 sites</span></span></td>
+                      <td class="num" data-sort="50"><span>12%<span class="cell-sub">about 50 sites</span></span></td>
+                      <td class="num" data-sort="24">24%</td>
+                      <td class="num" data-sort="5">fewer than 10</td>
+                      <td class="num" data-sort="25">About 25 sites</td>
+                      <td data-sort="0"><span class="muted">Not a candidate</span></td>
+                    </tr>
+                    <tr class="is-click" data-i="2">
+                      <th scope="row" data-sort="Kit (ConvertKit)"><a class="row-link" href="integration.html?key=kit&amp;product=tl&amp;sort=used&amp;dir=desc">Kit (ConvertKit)</a></th>
+                      <td class="num" data-sort="60"><span>15%<span class="cell-sub">about 60 sites</span></span></td>
+                      <td class="num" data-sort="30"><span>7%<span class="cell-sub">about 30 sites</span></span></td>
+                      <td class="num" data-sort="50"><span>12%<span class="cell-sub">about 50 sites</span></span></td>
+                      <td class="num" data-sort="7">7%</td>
+                      <td class="num" data-sort="5">fewer than 10</td>
+                      <td class="num" data-sort="20">About 20 sites</td>
+                      <td data-sort="0"><span class="muted">Not a candidate</span></td>
+                    </tr>
+                    <tr class="is-click" data-i="3">
+                      <th scope="row" data-sort="MailerLite"><a class="row-link" href="integration.html?key=mailerlite&amp;product=tl&amp;sort=used&amp;dir=desc">MailerLite</a></th>
+                      <td class="num" data-sort="50"><span>12%<span class="cell-sub">about 50 sites</span></span></td>
+                      <td class="num" data-sort="30"><span>7%<span class="cell-sub">about 30 sites</span></span></td>
+                      <td class="num" data-sort="40"><span>9%<span class="cell-sub">about 40 sites</span></span></td>
+                      <td class="num" data-sort="10">10%</td>
+                      <td class="num" data-sort="0">None</td>
+                      <td class="num" data-sort="15">About 15 sites</td>
+                      <td data-sort="0"><span class="muted">Not a candidate</span></td>
+                    </tr>
+                    <tr class="is-click" data-i="4">
+                      <th scope="row" data-sort="AWeber"><a class="row-link" href="integration.html?key=aweber&amp;product=tl&amp;sort=used&amp;dir=desc">AWeber</a></th>
+                      <td class="num" data-sort="35"><span>8%<span class="cell-sub">about 35 sites</span></span></td>
+                      <td class="num" data-sort="20"><span>5%<span class="cell-sub">about 20 sites</span></span></td>
+                      <td class="num" data-sort="30"><span>7%<span class="cell-sub">about 30 sites</span></span></td>
+                      <td class="num" data-sort="-2"><span>Hidden <button type="button" class="define-btn" data-define="volume_hidden" aria-label="How is &quot;Hidden&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></span></td>
+                      <td class="num" data-sort="0">None</td>
+                      <td class="num" data-sort="15">About 15 sites</td>
+                      <td data-sort="0"><span class="muted">Not a candidate</span></td>
+                    </tr>
+                    <tr class="is-click" data-i="5">
+                      <th scope="row" data-sort="FluentCRM"><a class="row-link" href="integration.html?key=fluentcrm&amp;product=tl&amp;sort=used&amp;dir=desc">FluentCRM</a></th>
+                      <td class="num" data-sort="25"><span>6%<span class="cell-sub">about 25 sites</span></span></td>
+                      <td class="num" data-sort="15"><span>4%<span class="cell-sub">about 15 sites</span></span></td>
+                      <td class="num" data-sort="25"><span>6%<span class="cell-sub">about 25 sites</span></span></td>
+                      <td class="num" data-sort="-2"><span>Hidden <button type="button" class="define-btn" data-define="volume_hidden" aria-label="How is &quot;Hidden&quot; counted?" aria-expanded="false" aria-haspopup="dialog" title="How is this counted?">?</button></span></td>
+                      <td class="num" data-sort="0">None</td>
+                      <td class="num" data-sort="15">About 15 sites</td>
+                      <td data-sort="0"><span class="muted">Not a candidate</span></td>
+                    </tr>
+                    <tr class="is-click" data-i="6">
+                      <th scope="row" data-sort="Brevo"><a class="row-link" href="integration.html?key=brevo&amp;product=tl&amp;sort=used&amp;dir=desc">Brevo</a></th>
+                      <td class="num" data-sort="30"><span>7%<span class="cell-sub">about 30 sites</span></span></td>
+                      <td class="num" data-sort="10"><span>3%<span class="cell-sub">about 10 sites</span></span></td>
+                      <td class="num" data-sort="25"><span>6%<span class="cell-sub">about 25 sites</span></span></td>
+                      <td class="num" data-sort="-2">fewer than 10</td>
+                      <td class="num" data-sort="0">None</td>
+                      <td class="num" data-sort="5">fewer than 10</td>
+                      <td data-sort="0"><span class="muted">Not a candidate</span></td>
+                    </tr>
+                    <tr class="is-click" data-i="7">
+                      <th scope="row" data-sort="GetResponse"><a class="row-link" href="integration.html?key=getresponse&amp;product=tl&amp;sort=used&amp;dir=desc">GetResponse</a></th>
+                      <td class="num" data-sort="20"><span>5%<span class="cell-sub">about 20 sites</span></span></td>
+                      <td class="num" data-sort="10"><span>3%<span class="cell-sub">about 10 sites</span></span></td>
+                      <td class="num" data-sort="20"><span>4%<span class="cell-sub">about 20 sites</span></span></td>
+                      <td class="num" data-sort="-2">fewer than 10</td>
+                      <td class="num" data-sort="0">None</td>
+                      <td class="num" data-sort="5">fewer than 10</td>
+                      <td data-sort="0"><span class="muted">Not a candidate</span></td>
+                    </tr>
+                    <tr class="is-click" data-i="8">
+                      <th scope="row" data-sort="Constant Contact"><a class="row-link" href="integration.html?key=constantcontact&amp;product=tl&amp;sort=used&amp;dir=desc">Constant Contact</a></th>
+                      <td class="num" data-sort="10"><span>3%<span class="cell-sub">about 10 sites</span></span></td>
+                      <td class="num" data-sort="10"><span>2%<span class="cell-sub">about 10 sites</span></span></td>
+                      <td class="num" data-sort="10"><span>3%<span class="cell-sub">about 10 sites</span></span></td>
+                      <td class="num" data-sort="-2">fewer than 10</td>
+                      <td class="num" data-sort="0">None</td>
+                      <td class="num" data-sort="5">fewer than 10</td>
+                      <td data-sort="0"><span class="muted">Not a candidate</span></td>
+                    </tr>
+                    <tr class="is-click" data-i="9">
+                      <th scope="row" data-sort="HubSpot"><a class="row-link" href="integration.html?key=hubspot&amp;product=tl&amp;sort=used&amp;dir=desc">HubSpot</a></th>
+                      <td class="num" data-sort="10"><span>3%<span class="cell-sub">about 10 sites</span></span></td>
+                      <td class="num" data-sort="5">fewer than 10</td>
+                      <td class="num" data-sort="5">fewer than 10</td>
+                      <td class="num" data-sort="-2">fewer than 10</td>
+                      <td class="num" data-sort="0">None</td>
+                      <td class="num" data-sort="5">fewer than 10</td>
+                      <td data-sort="0"><span class="muted">Not a candidate</span></td>
+                    </tr>
+                    <tr class="is-click" data-i="10">
+                      <th scope="row" data-sort="Drip"><a class="row-link" href="integration.html?key=drip&amp;product=tl&amp;sort=used&amp;dir=desc">Drip</a></th>
+                      <td class="num" data-sort="5">fewer than 10</td>
+                      <td class="num" data-sort="5">fewer than 10</td>
+                      <td class="num" data-sort="5">fewer than 10</td>
+                      <td class="num" data-sort="-2">fewer than 10</td>
+                      <td class="num" data-sort="0">None</td>
+                      <td class="num" data-sort="5">fewer than 10</td>
+                      <td data-sort="1"><span class="badge">Candidate to retire</span></td>
+                    </tr>
+                    <tr class="is-click" data-i="11">
+                      <th scope="row" data-sort="Klaviyo"><a class="row-link" href="integration.html?key=klaviyo&amp;product=tl&amp;sort=used&amp;dir=desc">Klaviyo</a></th>
+                      <td class="num" data-sort="5">fewer than 10</td>
+                      <td class="num" data-sort="5">fewer than 10</td>
+                      <td class="num" data-sort="5">fewer than 10</td>
+                      <td class="num" data-sort="-2">fewer than 10</td>
+                      <td class="num" data-sort="0">None</td>
+                      <td class="num" data-sort="5">fewer than 10</td>
+                      <td data-sort="0"><span class="muted">Not a candidate</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          <!-- /region:body --></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="nav-scrim" id="nav-scrim" hidden></div>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-inner" id="drawer-body"></div>
+  </aside>
+
+  <div class="modal" id="access-log" role="dialog" aria-modal="true" aria-labelledby="access-log-title" hidden>
+    <div class="modal-card">
+      <div class="card-head">
+        <h2 class="card-title" id="access-log-title">Access log</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Close">&times;</button>
+      </div>
+      <p class="muted">Who looked at or exported personal data, newest first.</p>
+      <div class="table-wrap" id="access-log-body"></div>
+    </div>
+  </div>
+
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="assets/static-api.js"></script>
+  <script src="assets/glossary.js"></script>
+  <script src="assets/screens.js"></script>
+  <script src="assets/pages/integrations.js"></script>
+</body>
+</html>

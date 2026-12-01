@@ -35,7 +35,11 @@ cp -R screenshots "$OUT/spec/"
 # Demo: seed, export to JSON, and the browser-only console
 PSP_DB="$TMP/demo.sqlite" php demo/bin/seed.php > /dev/null
 PSP_DB="$TMP/demo.sqlite" php demo/bin/export-static.php "$OUT/demo/data"
-cp demo/public/console/app.css demo/public/console/app.js demo/public/console/static-api.js "$OUT/demo/"
+cp demo/public/console/app.css demo/public/console/core.js demo/public/console/glossary.js demo/public/console/static-api.js demo/public/console/survey.html "$OUT/demo/"
+cp -R demo/public/console/pages "$OUT/demo/"
 php site/demo-index.php demo/public/console/index.html > "$OUT/demo/index.html"
+
+# Hand-built HTML/CSS screens: their own frozen data and the reference console come with them.
+cp -R demo/public/screens "$OUT/screens"
 
 echo "Built $OUT/. Preview it with: php -S 127.0.0.1:8788 -t $OUT"

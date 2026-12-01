@@ -96,7 +96,7 @@ a { color: var(--accent-ink); text-underline-offset: 2px; }
 .shot a { display: block; }
 .shot img { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); }
 .shot figcaption { margin-top: 10px; font-size: 13.5px; color: var(--ink-3); }
-.points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0 0 40px; padding: 0; list-style: none; }
+.points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 0 0 40px; padding: 0; list-style: none; }
 .points strong { display: block; margin-bottom: 4px; }
 .points span { color: var(--ink-2); font-size: 15px; }
 .foot { border-top: 1px solid var(--border); padding-top: 20px; font-size: 13.5px; color: var(--ink-3); }

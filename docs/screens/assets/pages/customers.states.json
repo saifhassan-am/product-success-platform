@@ -1,0 +1,12 @@
+[
+  { "name": "Thrive Leads, Today's focus (default)", "ref": "_reference/index.html#/customers?product=tl&view=today", "screen": "customers.html?product=tl&view=today" },
+  { "name": "Thrive Leads, All stuck", "ref": "_reference/index.html#/customers?product=tl&view=stuck", "screen": "customers.html?product=tl&view=stuck" },
+  { "name": "Thrive Leads, All opted-in sites", "ref": "_reference/index.html#/customers?product=tl&view=all", "screen": "customers.html?product=tl&view=all" },
+  { "name": "Thrive Apprentice", "ref": "_reference/index.html#/customers?product=ta&view=today", "screen": "customers.html?product=ta&view=today" },
+  { "name": "Quiz Builder", "ref": "_reference/index.html#/customers?product=tqb&view=today", "screen": "customers.html?product=tqb&view=today" },
+  { "name": "Stage filter (stage 3, All stuck)", "ref": "_reference/index.html#/customers?product=tl&view=stuck&stage=3", "screen": "customers.html?product=tl&view=stuck&stage=3" },
+  { "name": "Health filter (slipping, All opted-in)", "ref": "_reference/index.html#/customers?product=tl&view=all&health=slipping", "screen": "customers.html?product=tl&view=all&health=slipping" },
+  { "name": "Search", "ref": "_reference/index.html#/customers?product=tl&view=all&q=travel", "screen": "customers.html?product=tl&view=all&q=travel" },
+  { "name": "Sort by Recently active", "ref": "_reference/index.html#/customers?product=tl&view=today&sort=recent", "screen": "customers.html?product=tl&view=today&sort=recent" },
+  { "name": "No sites match (empty state)", "ref": "_reference/index.html#/customers?product=tl&view=today&q=zzzznomatch", "screen": "customers.html?product=tl&view=today&q=zzzznomatch" }
+]

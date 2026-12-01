@@ -1,0 +1,9 @@
+[
+  { "name": "Thrive Leads, default", "ref": "_reference/index.html#/insights/onboarding?product=tl", "screen": "onboarding.html?product=tl" },
+  { "name": "Thrive Leads, by PHP", "ref": "_reference/index.html#/insights/onboarding?product=tl&by=php", "screen": "onboarding.html?product=tl&by=php" },
+  { "name": "Thrive Leads, by language", "ref": "_reference/index.html#/insights/onboarding?product=tl&by=language", "screen": "onboarding.html?product=tl&by=language" },
+  { "name": "Thrive Leads, by activation month", "ref": "_reference/index.html#/insights/onboarding?product=tl&by=month", "screen": "onboarding.html?product=tl&by=month" },
+  { "name": "Thrive Leads, by theme", "ref": "_reference/index.html#/insights/onboarding?product=tl&by=theme", "screen": "onboarding.html?product=tl&by=theme" },
+  { "name": "Thrive Apprentice", "ref": "_reference/index.html#/insights/onboarding?product=ta", "screen": "onboarding.html?product=ta" },
+  { "name": "Quiz Builder", "ref": "_reference/index.html#/insights/onboarding?product=tqb", "screen": "onboarding.html?product=tqb" }
+]
